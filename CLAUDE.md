@@ -58,9 +58,9 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (57 books, 1,847 letters)
+## Current Library (58 books, 1,887 letters)
 
-### Technology Wing (21 books, 649 letters)
+### Technology Wing (22 books, 689 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Universal Machine (WebAssembly) | 40 | wasm.md |
@@ -84,6 +84,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 | Letters on the Living Database (Supabase & Full-Stack) | 46 | supabase.md |
 | Letters on the Word That Writes Words (Rust Macros) | 33 | macros.md |
 | Letters on the Sovereign Workshop (Payload CMS) | 40 | payload.md |
+| Letters on the Composition of Minds (Compound AI & Startups) | 40 | compound-ai.md |
 
 ### Science Wing (10 books, 341 letters)
 | Book | Letters | File |
