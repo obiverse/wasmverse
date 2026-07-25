@@ -58,7 +58,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (58 books, 1,887 letters)
+## Current Library (59 books, 1,993 letters)
 
 ### Technology Wing (22 books, 689 letters)
 | Book | Letters | File |
@@ -109,7 +109,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 | Letters on the Money in the Air (Mobile Money & MoMo, Cameroon) | 36 | momo.md |
 | Letters on the One Tongue of Trade (Flutterwave) | 36 | flutterwave.md |
 
-### Building Wing (6 books, 168 letters)
+### Building Wing (7 books, 274 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Sovereign Enterprise (Entrepreneurship) | 35 | enterprise.md |
@@ -118,6 +118,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 | Letters on the Healing of the Body (Public Health) | 35 | health.md |
 | Letters on the Map of the Earth (Surveying & GIS) | 30 | earth.md |
 | oTrade — Market Price Intelligence (Product Vision) | 8 | otrade.md |
+| Letters on the Master Builder (Founder's MBA + Human Action) | 106 | master-builder.md |
 
 ### Making Wing (5 books, 188 letters)
 | Book | Letters | File |

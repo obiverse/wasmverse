@@ -996,6 +996,21 @@
       "description": "The age of AI belongs not to the largest mind but to the best-composed one. From the single weight to the sovereign pipeline: what a model actually is, why the giant fails the four chains that bind every serious buyer, Knuth's seven laws of composition, and the open-source workshop — Ollama, small specialised organs, vector wells, deterministic verifiers, the auditable trace — that runs on metal you own. Then the company itself: the wedge, the moat that is not the model, value pricing, the sovereign stack, and ninety days to a certified pilot. Grounded in the palaver tree, the griot's genealogy, the mother tongue, and the data-protection walls of Nigeria, Kenya, and South Africa. The builder finishes able to compose, own, certify, and sell intelligence — a sovereign of the AI age, not its consumer.",
       "category": "Technology",
       "next": ["claude-ai", "thought"]
+    },
+    {
+      "id": "master-builder",
+      "title": "Letters on the Master Builder",
+      "subtitle": "A Treatise on Building a Software Firm into a Digital Construction Giant, from the First Commission to the Institution That Outlives Its Founder",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/master-builder.md",
+      "symbol": "sankofa",
+      "accent": "#b07d3c",
+      "letters": 106,
+      "parts": 15,
+      "topic": "Building a Software Firm (Founder's MBA)",
+      "description": "The MBA for the software founder, taught from first principles in the voice of Euler, grounded in the barey ton — the masons' guild that has maintained the Great Mosque of Djenné for seven centuries — and rooted in the bedrock of Mises' Human Action. Building software is no longer the bottleneck; building an institution that repeatedly solves expensive problems is. One hundred illustrated letters carry the builder from engineer to owner: the nature of value and the four springs, the flow of money where firms die, the four houses (services, products, platforms, infrastructure) and the ladder between them, the software factory and its compounding margin, product thinking and the vertical OS (HospitalOS, GovOS), certainty as the true product, marketing as teaching and sales as diagnosis, finance and outcome-pricing, the guild of people, the moat that is not the code, the flywheel, the vital metrics, and the scaling to a nation-building giant — ending in succession, the passing on of the guild. A final part lays bare the praxeological bedrock: human action removing felt uneasiness, subjective value, the entrepreneur who bears uncertainty, economic calculation, roundabout production (the factory), and the market as a process of discovery. For the founder building a firm the rest of their life can depend on. From the first client to the institution that outlives its founder.",
+      "category": "Building",
+      "next": ["enterprise", "wealth"]
     }
   ]
 }
