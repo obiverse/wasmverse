@@ -2,6 +2,7 @@
 # Deploy a GitHub Pages site with no Actions (free): check, push, wait for the Pages build,
 # tell IndexNow exactly which pages changed, then audit the live site.
 # The site is docs/ at https://obiverse.github.io/wasmverse; IndexNow uses the host's root key (obiverse.github.io repo).
+# The audit starts from this site's sitemap, since the host's robots.txt names only the parent's.
 #   sh tools/deploy.sh            PSI_KEY=… adds Core Web Vitals (free key: Google Cloud → PageSpeed Insights API)
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -27,4 +28,4 @@ sleep 30   # the CDN catches up
 
 urls=$(node tools/seo.mjs docs/seo.config.mjs --changed "$base")
 if [ -n "$KEY" ] && [ -n "$urls" ]; then node tools/seo/cli.mjs indexnow "$ORIGIN" "$KEY" $urls; else echo "IndexNow: no page changed"; fi
-node tools/seo/cli.mjs audit "$ORIGIN" ${PSI_KEY:+--psi --psi-key "$PSI_KEY"}
+node tools/seo/cli.mjs audit "$ORIGIN/sitemap.xml" ${PSI_KEY:+--psi --psi-key "$PSI_KEY"}
