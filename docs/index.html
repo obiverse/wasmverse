@@ -167,7 +167,15 @@
      ═══════════════════════════════════════════════ -->
 <section class="lab-section" id="laboratory">
   <p class="lv-eyebrow">See it run</p>
-  <h2 class="lv-h2">Three simulations, live in the page</h2>
+  <h2 class="lv-h2">The same 64 numbers. Two ways to sort them.</h2>
+  <div class="race" id="race">
+    <figure class="race-lane"><canvas aria-hidden="true"></canvas><figcaption><b>Bubble sort</b><span><span data-n>0</span> steps</span></figcaption></figure>
+    <figure class="race-lane"><canvas aria-hidden="true"></canvas><figcaption><b>Quicksort</b><span><span data-n>0</span> steps</span></figcaption></figure>
+  </div>
+  <p class="race-note"><button class="lv-btn race-go" id="race-go" type="button" hidden>Start the race</button>
+    <span>Rust compiled to WebAssembly, 26&nbsp;KB, running on your device. Why one is so much faster is
+    <a href="read.html?book=algorithms#letter-20-on-comparison-sorts-and-the-information-bound">Letter 20 of the Algorithms book</a>.</span></p>
+  <h3 class="lab-more">Three more to try, inside the letters</h3>
   <div class="lab-grid">
     <a class="lab-card" href="read.html?book=wasm#letter-38-on-knuth-the-art-and-the-visible-machine">
       <div class="lab-icon">&#9654;</div>
@@ -347,6 +355,11 @@
 </div>
 
 <script type="module" src="js/library.js"></script>
+<script type="module">
+import { mountRace } from './js/race.js';
+const race = document.getElementById('race');
+if (race) mountRace(race).catch(() => race.classList.add('race-off'));
+</script>
 <script type="module" src="js/search.js"></script>
 <script type="module" src="js/theme-global.js"></script>
 <script src="pwa.js"></script>
