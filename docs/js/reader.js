@@ -1295,7 +1295,8 @@ function saveReadingProgress(chaptersRead, totalChapters) {
 
   // Chapter 1 is the Preface: entering chapter 3 means Letter 1 is finished.
   // Only then is there something worth keeping — offer sign-in, once per device.
-  if (chaptersRead === 3 && !_sovereignPromptShown && !nostr.isConnected()) {
+  // A deep link can land on chapter 3 at once; three minutes on the page says a letter was read.
+  if (chaptersRead >= 3 && performance.now() > 180000 && !_sovereignPromptShown && !nostr.isConnected()) {
     _sovereignPromptShown = true;
     _showSovereignPrompt();
   }

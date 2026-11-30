@@ -7,12 +7,12 @@
 
 /* ── shared pieces ─────────────────────────────── */
 .lv-eyebrow {
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0;
   color: var(--gold);
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.6rem;
 }
 .lv-h2, .lv-paths h2 {
   font-family: var(--font-display);

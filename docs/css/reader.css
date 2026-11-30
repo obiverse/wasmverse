@@ -1777,10 +1777,9 @@ p:hover .margin-add-btn { opacity: 0.6; }
   animation: heroReveal 1s 0.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .hero-eyebrow {
-  font-family: var(--font-code);
-  font-size: 0.74rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
   color: var(--gold);
   margin: 0 0 1rem;
   opacity: 0; animation: heroReveal 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1843,3 +1842,9 @@ p:hover .margin-add-btn { opacity: 0.6; }
   .chapter { max-width: calc(var(--content-max) * 0.8); }
 }
 [data-theme="parchment"] .enter-scroll, [data-theme="sepia"] .enter-scroll, [data-theme="dawn"] .enter-scroll { color: #fffaf0; }
+
+/* Literata stands taller than Crimson did: the stored 1.9 reads double-spaced. Scaled, the default
+   lands near 1.7, as the face was drawn for; the Height slider still moves it. */
+body { line-height: calc(var(--line-height, 1.85) * 0.9); }
+/* The initial sits beside the salutation; the letter's first paragraph begins clear of it. */
+.chapter > p:first-of-type + p { clear: left; }

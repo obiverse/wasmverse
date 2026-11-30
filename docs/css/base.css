@@ -21,16 +21,15 @@
   --accent-crimson: #8b3a3a;
   --sidebar-w: 300px;
   --content-max: 72ch;
-  --font-body: 'Crimson Pro', 'Georgia', serif;
-  --font-heading: 'Cormorant Garamond', 'Palatino', serif;
-  /* Playfair Display — grand editorial serif for hero titles and book covers */
-  --font-display: 'Playfair Display', 'Palatino', serif;
-  /* Ubuntu — humanist sans designed with African language support as a core goal
-     (Ubuntu = Nguni Bantu: "I am because we are"). Clean, warm, purpose-built. */
-  --font-ui: 'Ubuntu', system-ui, sans-serif;
-  --font-code: 'JetBrains Mono', 'Consolas', monospace;
-  /* Aliases for compatibility */
-  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  /* Two voices, as in a well-made book. Literata, drawn for reading on screens, speaks the letters;
+     Inter, drawn for interfaces, speaks the labels and buttons. Mono is for code and nothing else. */
+  --font-body: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --font-heading: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-code: var(--font-ui);   /* was a monospace for labels: labels are interface */
+  --font-mono: var(--font-ui);
+  --font-true-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --surface: #0f0f1e; /* same as --bg-elevated */
 }
 
@@ -530,3 +529,10 @@ body {
 /* Auth + Zap UX animations */
 @keyframes lv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 .zap-amt:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Monospace only where characters must line up: code, the diagrams drawn in characters, keys and ids. */
+pre, code, kbd, samp, .chapter pre, .chapter code, .search-kbd, .nostr-pubkey, .portal-pubkey-display,
+.portal-tile-id, .nostr-paste-input { font-family: var(--font-true-mono); }
+/* Inter's figures line up in tables and counters */
+body { font-optical-sizing: auto; }
+.card-meta, .spine-n, [data-n], .portal-stat-n, .ctrl-count { font-variant-numeric: tabular-nums; }
