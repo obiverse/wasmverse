@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="css/search.css">
 <link rel="stylesheet" href="css/theme-toggle.css">
 <link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/front.css">
 </head>
 <body>
 
@@ -59,31 +60,33 @@
      ═══════════════════════════════════════════════ -->
 <nav class="site-nav" aria-label="Site navigation">
   <a class="site-nav-brand" href="index.html">◈ LETTERVERSE</a>
-  <a class="site-nav-link active" href="index.html">Library</a>
-  <span class="site-nav-sep">·</span>
+  <a class="site-nav-link active" href="#library">Library</a>
   <a class="site-nav-link" href="community.html">Community</a>
+  <button class="identity-btn" id="identity-btn" aria-label="Sign in with your sovereign identity">
+    <span class="identity-dot" id="identity-dot">·</span>
+    <span id="identity-label">Connect</span>
+  </button>
 </nav>
 
 <!-- ═══════════════════════════════════════════════
      HERO — Compact temple entrance
      ═══════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-left">
+<section class="hero lv-hero">
+  <div class="lv-hero-text">
+    <p class="lv-eyebrow" id="lv-count">A free library &middot; reads offline</p>
     <h1>The Letterverse</h1>
-    <p class="tagline">Treatises in the manner of Euler, for builders who love the universe</p>
-    <div class="identity-bar">
-      <button class="identity-btn" id="identity-btn" aria-label="Connect your sovereign identity">
-        <span class="identity-dot" id="identity-dot">·</span>
-        <span id="identity-label">Connect</span>
-      </button>
+    <p class="lv-lead">Letters that teach technology, science, money and enterprise from first principles, in the manner of Euler, grounded in African life. Every letter is free, forever.</p>
+    <div class="lv-ctas">
+      <a class="lv-btn" href="#" id="quiz-trigger">Find your path</a>
+      <a class="lv-btn-quiet" href="#library">Browse the library &rarr;</a>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-support-label">PATRONAGE</div>
-    <canvas id="hero-zap-qr"></canvas>
-    <a href="#" data-lightning="letterverse@breez.tips" class="hero-zap-addr">&#9889;&ensp;letterverse@breez.tips</a>
-    <p class="hero-support-sub">Every letter is free, forever</p>
-  </div>
+  <a class="lv-letter" href="read.html?book=bitcoin#letter-1-on-barter-and-the-double-coincidence-of-wants" aria-label="Read Letter 1 of Letters on the Sovereignty of Value">
+    <span class="lv-letter-book">Letters on the Sovereignty of Value &middot; Letter 1</span>
+    <span class="lv-letter-title">On Barter and the Double Coincidence of Wants</span>
+    <span class="lv-letter-body"><em>Dear Reader,</em><br>Imagine a small village with a market square. Three people arrive on a Tuesday morning. The fisherman has a basket of fresh trout. The baker has loaves of rye bread. The cobbler has a fine pair of leather boots.</span>
+    <span class="lv-letter-go">Read this letter &rarr;</span>
+  </a>
 </section>
 
 <!-- ═══════════════════════════════════════════════
@@ -149,56 +152,24 @@
 <!-- ═══════════════════════════════════════════════
      THE COMPASS — Horizontal path strip (no dead space)
      ═══════════════════════════════════════════════ -->
-<nav class="compass-strip" id="compass">
-  <div class="compass-scroll">
-    <a class="compass-pill" href="#library" data-path="sovereign">
-      <span class="compass-icon">&#9670;</span>
-      <span class="compass-name">Sovereign's Path</span>
-      <span class="compass-trail">Crypto → Bitcoin → Keys → Lightning → Nostr → Privacy → Fortress</span>
-    </a>
-    <a class="compass-pill" href="#library" data-path="coder">
-      <span class="compass-icon">&#9671;</span>
-      <span class="compass-name">Coder's Path</span>
-      <span class="compass-trail">Math → Algorithms → Rust → WebAssembly</span>
-    </a>
-    <a class="compass-pill" href="#library" data-path="maker">
-      <span class="compass-icon">&#9671;</span>
-      <span class="compass-name">Maker's Journey</span>
-      <span class="compass-trail">Electricity → Structures → Manufacturing → Industry</span>
-    </a>
-    <a class="compass-pill" href="#library" data-path="founder">
-      <span class="compass-icon">&#9671;</span>
-      <span class="compass-name">Founder's Path</span>
-      <span class="compass-trail">Enterprise → Wealth → Governance → Rhetoric</span>
-    </a>
-    <a class="compass-pill" href="#library" data-path="thinker">
-      <span class="compass-icon">&#9671;</span>
-      <span class="compass-name">Thinker's Path</span>
-      <span class="compass-trail">Systems → AI → Cryptography → Bitcoin</span>
-    </a>
-    <a class="compass-pill quiz-pill" href="#" id="quiz-trigger">
-      <span class="compass-icon">&#10022;</span>
-      <span class="compass-name">Find Your Path</span>
-      <span class="compass-trail">5 questions &rarr; your curriculum</span>
-    </a>
-    <a class="compass-pill lab-pill" href="#laboratory">
-      <span class="compass-icon">&#9654;</span>
-      <span class="compass-name">Laboratory</span>
-      <span class="compass-trail">Live Wasm demos</span>
-    </a>
-    <a class="compass-pill community-pill" href="community.html">
-      <span class="compass-icon">&#9670;</span>
-      <span class="compass-name">The Commons</span>
-      <span class="compass-trail">Discuss &middot; Zap &middot; Build together</span>
-    </a>
+<section class="lv-paths" id="compass" aria-labelledby="lv-paths-h">
+  <p class="lv-eyebrow">Where to begin</p>
+  <h2 id="lv-paths-h">Five paths through the library</h2>
+  <div class="compass-scroll lv-path-grid">
+    <a class="compass-pill lv-path" href="#library" data-path="sovereign"><span class="compass-name">Sovereign&rsquo;s Path</span><span class="lv-path-for">Own your money, keys and words.</span><span class="compass-trail">Crypto &rarr; Bitcoin &rarr; Keys &rarr; Lightning &rarr; Nostr &rarr; Privacy</span></a>
+    <a class="compass-pill lv-path" href="#library" data-path="coder"><span class="compass-name">Coder&rsquo;s Path</span><span class="lv-path-for">From numbers to running machines.</span><span class="compass-trail">Math &rarr; Algorithms &rarr; Rust &rarr; WebAssembly</span></a>
+    <a class="compass-pill lv-path" href="#library" data-path="maker"><span class="compass-name">Maker&rsquo;s Journey</span><span class="lv-path-for">How physical things are made.</span><span class="compass-trail">Electricity &rarr; Structures &rarr; Manufacturing &rarr; Industry</span></a>
+    <a class="compass-pill lv-path" href="#library" data-path="founder"><span class="compass-name">Founder&rsquo;s Path</span><span class="lv-path-for">Build, keep and govern an enterprise.</span><span class="compass-trail">Enterprise &rarr; Wealth &rarr; Governance &rarr; Rhetoric</span></a>
+    <a class="compass-pill lv-path" href="#library" data-path="thinker"><span class="compass-name">Thinker&rsquo;s Path</span><span class="lv-path-for">The patterns under everything.</span><span class="compass-trail">Systems &rarr; AI &rarr; Cryptography &rarr; Bitcoin</span></a>
   </div>
-</nav>
+</section>
 
 <!-- ═══════════════════════════════════════════════
      THE LABORATORY — Compact inline demos
      ═══════════════════════════════════════════════ -->
 <section class="lab-section" id="laboratory">
-  <div class="section-label">Live Simulations — Rust → WebAssembly</div>
+  <p class="lv-eyebrow">See it run</p>
+  <h2 class="lv-h2">Three simulations, live in the page</h2>
   <div class="lab-grid">
     <a class="lab-card" href="read.html?book=wasm#letter-38-on-knuth-the-art-and-the-visible-machine">
       <div class="lab-icon">&#9654;</div>
@@ -232,11 +203,22 @@
      ═══════════════════════════════════════════════ -->
 <section class="books-section" id="library">
   <div class="section-label" id="library-label">The Library</div>
-  <div class="books-grid" id="books-grid">
+  <div class="books-grid lv-collapsed" id="books-grid">
     <div class="skeleton-card" aria-hidden="true"></div>
     <div class="skeleton-card" aria-hidden="true"></div>
     <div class="skeleton-card" aria-hidden="true"></div>
   </div>
+  <button class="lv-more" id="lv-more" type="button">Show the whole library</button>
+</section>
+
+<section class="lv-keep">
+  <div>
+    <p class="lv-eyebrow">Patronage</p>
+    <h2 class="lv-h2">Every letter is free, forever.</h2>
+    <p class="lv-lead">If a letter helped you, a small gift over Lightning keeps the library open for the next reader.</p>
+    <a href="#" data-lightning="letterverse@breez.tips" class="hero-zap-addr">&#9889;&ensp;letterverse@breez.tips</a>
+  </div>
+  <canvas id="hero-zap-qr" aria-label="Lightning QR code for letterverse@breez.tips"></canvas>
 </section>
 
 <footer class="footer">
@@ -354,6 +336,21 @@
 <script type="module" src="js/search.js"></script>
 <script type="module" src="js/theme-global.js"></script>
 <script src="pwa.js"></script>
+<script>
+/* front page: open the whole shelf when the reader asks for anything specific */
+(function () {
+  var grid = document.getElementById('books-grid'), more = document.getElementById('lv-more');
+  function open() { grid.classList.remove('lv-collapsed'); more.hidden = true; }
+  more.addEventListener('click', open);
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-filter],[data-path],[data-sort],#compass-your-path')) open(); }, true);
+  document.addEventListener('input', function (e) { if (e.target.id === 'lib-search') open(); }, true);
+  fetch('books/manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+    var n = m.books.length, l = m.books.reduce(function (s, b) { return s + (b.letters || 0); }, 0);
+    document.getElementById('lv-count').textContent = 'A free library · ' + n + ' treatises · ' + l.toLocaleString('en') + ' letters';
+    more.textContent = 'Show all ' + n + ' treatises';
+  }).catch(function () {});
+})();
+</script>
 <script type="module">
 /* ── Nostr Connect UI + Portal ── */
 import * as nostr  from './js/nostr-shell.js';
