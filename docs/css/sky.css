@@ -87,3 +87,10 @@
 .still-page .site-nav, .still-page .theme-toggle, .still-page .pwa-banner, .still-page .pwa-toast { display: none !important; }
 .still-page .sky { min-height: 100vh; }
 .still-page .sky-bg { background-image: url(../art/nebula-1920.webp); }
+/* letters to remember, on the front door */
+.sky-due { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.6rem; padding: 0.6rem 1rem; border-radius: 999px; text-decoration: none;
+  font: 400 0.92rem var(--font-ui); color: var(--ink-dim); background: rgba(10, 10, 22, 0.55); border: 1px solid rgba(228, 201, 138, 0.35); backdrop-filter: blur(10px); }
+.sky-due[hidden] { display: none; }
+.sky-due b { color: var(--ink); font-weight: 600; }
+.sky-due .le-star { width: 8px; height: 8px; border-radius: 50%; background: #e4c98a; box-shadow: 0 0 0 4px rgba(228, 201, 138, 0.18), 0 0 14px #e4c98a; }
+.sky-due:hover { border-color: #e4c98a; color: var(--ink); }

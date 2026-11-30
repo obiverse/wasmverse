@@ -72,6 +72,7 @@
       <a class="lv-btn" href="#" id="quiz-trigger">Find your path</a>
       <a class="lv-btn-quiet" href="#library">Browse the library &rarr;</a>
     </div>
+    <a class="sky-due" id="sky-due" hidden></a>
     <p class="sky-hint">Every star is a book. The lines are the paths between them.</p>
   </div>
 </section>
@@ -382,6 +383,26 @@ const cheap = still || (matchMedia('(pointer: fine) and (min-width: 761px)').mat
   && !matchMedia('(prefers-reduced-motion: reduce)').matches
   && !net.saveData && !/(^|-)(2g|3g)$/.test(net.effectiveType || '')
   && !!document.createElement('canvas').getContext('webgl2'));
+/* What you are learning, waiting on the front door: letters due for review (js/learn.js keeps them). */
+(() => {
+  const now = Date.now(), due = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('lv-learn:')) continue;
+    try { const n = Object.values(JSON.parse(localStorage.getItem(k))).filter(x => x.text && x.due <= now).length; if (n) due.push([k.slice(9), n]); } catch {}
+  }
+  if (!due.length || still) return;
+  due.sort((a, b) => b[1] - a[1]);
+  const [book, n] = due[0], total = due.reduce((s, d) => s + d[1], 0);
+  const el = document.getElementById('sky-due');
+  el.href = `read.html?book=${encodeURIComponent(book)}`;
+  el.hidden = false;
+  fetch('books/manifest.json').then(r => r.json()).then(m => {
+    const b = m.books.find(x => x.id === book);
+    const name = b ? (b.topic || b.title).replace(/\s*\(.*?\)\s*/g, ' ').trim() : book;
+    el.innerHTML = `<span class="le-star" aria-hidden="true"></span><b>${total} ${total === 1 ? 'letter' : 'letters'} to remember</b> in ${name}${due.length > 1 ? ' and more' : ''} &rarr;`;
+  });
+})();
 if (still) { sky.classList.add('still-shot'); document.documentElement.classList.add('still-page'); }
 if (cheap) (window.requestIdleCallback || setTimeout)(async () => {
   try {

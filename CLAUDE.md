@@ -204,6 +204,15 @@ crates/
 4. Run `sh tools/og/build.sh {id}` for its share card (docs/og/{id}.jpg); `sh tools/og/build.sh` rebuilds all, including the shelf card docs/og-image.jpg.
 5. That's it. The book appears on the shelf, sized by its letter count, in its wing's place. Optional manifest field `headline` overrides the page's h1/title (default: "Learn {topic} from First Principles"). The reader parses the markdown. The SW caches on first access. No precache list to maintain.
 
+## The Learning Loop (docs/js/learn.js)
+
+Every letter is built to be remembered, with no extra authoring:
+- Reading time under each letter's title; at its end, "Before you turn the page": a recall question made from the title's own pattern ("On X and the Y" → "Explain X in your own words. Where does the Y come in?"), a box for the reader's own words, and the letter's closing paragraph to compare with.
+- The next letter, with its length, as the obvious next tap.
+- Spaced review of kept explanations at 1, 3, 7, 21, 60 days ("Clear to me" steps up, "Still fuzzy" starts over). Due reviews wait at the top of the book and on the front door's sky.
+- Rust code blocks get "run ↗" (Rust Playground; snippets without `fn main` are wrapped in one).
+- All on the reader's device (localStorage `lv-learn:<book>`, `lv-learn-days`). Keep the letter-title pattern: it is the question.
+
 ## The Sky (front door art)
 
 The library as a night sky that is also a true map: each star is a book (size = letters, colour = accent), each constellation a wing, faint threads a wing's figure, gold threads the manifest's `next` paths. Point at a star to name it; click to open its page.

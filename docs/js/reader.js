@@ -11,6 +11,7 @@ import * as portal from './portal.js';
 import { openConnectOverlay, wireLightningLinks } from './connect.js';
 import { coverHTML, tiltCover, plainTopic } from './book.js';
 import { buildStarmap } from './starmap.js';
+import * as learn from './learn.js';
 let starmap = { light() {} };
 
 // Boot euler WASM + restore nostr session (parallel — both are async)
@@ -486,10 +487,19 @@ function renderChapters(chs) {
     rendered = rendered.replace(/&lt;!--\s*DEMO:([\w-]+)\s*--&gt;/g, demoReplace);
     rendered = rendered.replace(/&lt;!--\s*LAB:([\w-]+)\s*--&gt;/g, labReplace);
 
+    // how long this letter takes, under its title: starting is a small, known promise
+    const isLetter = /^Letter\s+\d+/i.test(ch.title);
+    ch.minutes = learn.minutes(ch.lines);
+    if (isLetter) rendered = rendered.replace(/(<\/h[23]>)/, `$1<div class="le-time">${ch.minutes} min</div>`);
     html += `<article class="chapter" id="${ch.id}" data-index="${i}">
       <div class="chapter-marker">${getAdinkraSVG(i)}</div>
       ${rendered}
     </article>`;
+    if (isLetter) {
+      const next = chs[i + 1];
+      if (next) next.minutes = learn.minutes(next.lines);
+      html += learn.endCard(ch, next, i);
+    }
     html += `<div class="palaver-footer" data-chapter="${ch.id}">
       <button class="palaver-btn"><span class="palaver-icon">&#9776;</span> Join the Palaver <span class="palaver-count"></span></button>
       <div class="palaver-thread" hidden></div>
@@ -498,6 +508,8 @@ function renderChapters(chs) {
   });
 
   content.innerHTML = html;
+  learn.wire(content, chs, currentBookId, { go: (id) => scrollToChapter(id) });
+  learn.runnable(content);
 
   // Add copy buttons to code blocks
   content.querySelectorAll('pre').forEach(pre => {
