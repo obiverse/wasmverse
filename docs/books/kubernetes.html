@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Kubernetes from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Kubernetes from First Principles — The Letterverse</title>
+  <meta name="description" content="The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/kubernetes.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Kubernetes from First Principles">
+  <meta property="og:description" content="The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/kubernetes.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/kubernetes.jpg">
+  <meta property="og:image:alt" content="Kubernetes: Letters on the Orchestra of Containers, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Kubernetes from First Principles">
+  <meta name="twitter:description" content="The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/kubernetes.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#webpage","url":"https://obiverse.github.io/wasmverse/books/kubernetes.html","name":"Learn Kubernetes from First Principles — The Letterverse","description":"The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/kubernetes.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#book","name":"Letters on the Orchestra of Containers","alternateName":"Kubernetes","description":"The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent. Operators as the embedded expert. Autoscalers as the elastic capacity. The framework that conducts Docker, Terraform, Prometheus, and the modern cloud — written for the team that has truly outgrown one server.","url":"https://obiverse.github.io/wasmverse/books/kubernetes.html","image":"https://obiverse.github.io/wasmverse/og/kubernetes.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/kubernetes.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Kubernetes","item":"https://obiverse.github.io/wasmverse/books/kubernetes.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#326ce5">
+<!-- Written by tools/books.mjs from manifest.json and kubernetes.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#326ce5" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 6 A14 14 0 0 1 20 34"/><path d="M20 6 A14 14 0 0 0 20 34"/><circle cx="20" cy="13" r="3"/><circle cx="20" cy="27" r="3"/></svg></span>
+        <span class="book3d-topic">Kubernetes</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Orchestra of Containers</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Kubernetes from First Principles</h1>
+      <p class="bp-name">Letters on the Orchestra of Containers</p>
+      <p class="bp-sub">A Treatise on Kubernetes, from the Solitary Pod to the Self-Healing Cluster</p>
+      <p class="bp-desc">The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent. Operators as the embedded expert. Autoscalers as the elastic capacity. The framework that conducts Docker, Terraform, Prometheus, and the modern cloud — written for the team that has truly outgrown one server.</p>
+      <p class="bp-facts"><b>22</b> letters <span>&middot;</span> <b>8</b> parts <span>&middot;</span> about 35 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=kubernetes#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On Why One Server Stopped Being Enough</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>For most of the web's history, a successful application lived on a single server. It was a Linux box in a rented datacenter — Hetzner in Frankfurt, OVH in Roubaix, a closet in Lagos — running a single instance of the application, perhaps with a database on the same box, perhaps with a few cron jobs alongside. The team logged in via SSH, deployed by running scripts, monitored by tailing log files. This worked for a long time, for an enormous number of applications, and it still works today for many.</p>
+      <p>But three pressures bent the architecture toward something more sophisticated.</p>
+      <p>The pressure of scale. Aminata's shop, in our running example, grew from a thousand customers in Treichville to a hundred thousand customers across West Africa. The single Node process on the single VPS could no longer handle the request load. The obvious fix — bigger VPS — has limits; you can buy a 64‑core machine, but beyond that the cost curves bend cruelly. The other fix — more machines — was the right answer, but it introduced the orchestration problem: how do you keep ten machines doing the right thing in concert?</p>
+      <a class="bp-go" href="../read.html?book=kubernetes#letter-1-on-why-one-server-stopped-being-enough">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=kubernetes#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Need for an Orchestra</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-1-on-why-one-server-stopped-being-enough">Letter 1: On Why One Server Stopped Being Enough</a></li><li><a href="../read.html?book=kubernetes#letter-2-on-docker-kubernetes-and-the-two-halves-of-the-problem">Letter 2: On Docker, Kubernetes, and the Two Halves of the Problem</a></li><li><a href="../read.html?book=kubernetes#letter-3-on-the-declarative-cluster-and-the-score">Letter 3: On the Declarative Cluster and the Score</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Atoms</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-4-on-the-pod-and-the-smallest-indivisible-unit">Letter 4: On the Pod and the Smallest Indivisible Unit</a></li><li><a href="../read.html?book=kubernetes#letter-5-on-the-deployment-and-desired-state">Letter 5: On the Deployment and Desired State</a></li><li><a href="../read.html?book=kubernetes#letter-6-on-the-replicaset-and-the-self-healing-system">Letter 6: On the ReplicaSet and the Self‑Healing System</a></li><li><a href="../read.html?book=kubernetes#letter-7-on-labels-and-selectors-how-things-find-each-other">Letter 7: On Labels and Selectors — How Things Find Each Other</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Network</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-8-on-the-service-and-the-stable-address">Letter 8: On the Service and the Stable Address</a></li><li><a href="../read.html?book=kubernetes#letter-9-on-ingress-and-the-front-door">Letter 9: On Ingress and the Front Door</a></li><li><a href="../read.html?book=kubernetes#letter-10-on-dns-inside-the-cluster">Letter 10: On DNS Inside the Cluster</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: Storage and Configuration</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-11-on-volumes-pvcs-and-persistent-memory">Letter 11: On Volumes, PVCs, and Persistent Memory</a></li><li><a href="../read.html?book=kubernetes#letter-12-on-configmaps-and-secrets">Letter 12: On ConfigMaps and Secrets</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Control Loop</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-13-on-controllers-and-reconciliation">Letter 13: On Controllers and Reconciliation</a></li><li><a href="../read.html?book=kubernetes#letter-14-on-the-scheduler-and-the-placement-of-work">Letter 14: On the Scheduler and the Placement of Work</a></li><li><a href="../read.html?book=kubernetes#letter-15-on-the-api-server-and-etcd">Letter 15: On the API Server and etcd</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: Operating at Scale</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-16-on-helm-and-the-application-as-a-chart">Letter 16: On Helm and the Application as a Chart</a></li><li><a href="../read.html?book=kubernetes#letter-17-on-operators-and-the-embedded-expert">Letter 17: On Operators and the Embedded Expert</a></li><li><a href="../read.html?book=kubernetes#letter-18-on-autoscaling-hpa-and-cluster-autoscaler">Letter 18: On Autoscaling — HPA and Cluster Autoscaler</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: Production Discipline</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-19-on-observability-for-kubernetes">Letter 19: On Observability for Kubernetes</a></li><li><a href="../read.html?book=kubernetes#letter-20-on-security-rbac-networkpolicies-pod-security">Letter 20: On Security — RBAC, NetworkPolicies, Pod Security</a></li><li><a href="../read.html?book=kubernetes#letter-21-on-backup-disaster-recovery-and-multi-cluster">Letter 21: On Backup, Disaster Recovery, and Multi‑Cluster</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: The Pragmatic Path</h3>
+      <ol><li><a href="../read.html?book=kubernetes#letter-22-on-whether-your-application-wants-kubernetes">Letter 22: On Whether Your Application Wants Kubernetes</a></li><li><a href="../read.html?book=kubernetes#epilogue-on-the-conductor-that-never-sleeps">Epilogue: On the Conductor That Never Sleeps</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="devops.html" style="--a:#326ce5"><b>DevOps</b><span>Letters on the Continuous Pipeline</span><small>22 letters</small></a><a class="bp-next-card" href="go.html" style="--a:#00add8"><b>Go</b><span>Letters on Plain Speech</span><small>22 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

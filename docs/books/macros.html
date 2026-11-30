@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Rust Macros from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Rust Macros from First Principles — The Letterverse</title>
+  <meta name="description" content="Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot&#39;s praise-formula; the blacksmith…">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/macros.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Rust Macros from First Principles">
+  <meta property="og:description" content="Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot&#39;s praise-formula; the blacksmith…">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/macros.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/macros.jpg">
+  <meta property="og:image:alt" content="Rust Macros: Letters on the Word That Writes Words, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Rust Macros from First Principles">
+  <meta name="twitter:description" content="Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot&#39;s praise-formula; the blacksmith…">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/macros.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/macros.html#webpage","url":"https://obiverse.github.io/wasmverse/books/macros.html","name":"Learn Rust Macros from First Principles — The Letterverse","description":"Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith…","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/macros.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/macros.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/macros.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/macros.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/macros.html#book","name":"Letters on the Word That Writes Words","alternateName":"Rust Macros","description":"Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith of Suame who forges his own tools. From the single token to declarative moulds, procedural forges, derive and attribute macros, hygiene and spans, the Turing-completeness of pattern and recursion — ending with a USSD menu DSL the reader builds themselves. The reader finishes master of Rust, of macros, and of the deep computer science beneath them.","url":"https://obiverse.github.io/wasmverse/books/macros.html","image":"https://obiverse.github.io/wasmverse/og/macros.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/macros.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Rust Macros","item":"https://obiverse.github.io/wasmverse/books/macros.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#8a63d2">
+<!-- Written by tools/books.mjs from manifest.json and macros.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#8a63d2" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="16"/><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="8.7" y2="31.3"/></svg></span>
+        <span class="book3d-topic">Rust Macros</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Word That Writes Words</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Rust Macros from First Principles</h1>
+      <p class="bp-name">Letters on the Word That Writes Words</p>
+      <p class="bp-sub">A Treatise on Rust Macros, from Token to Transformation</p>
+      <p class="bp-desc">Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith of Suame who forges his own tools. From the single token to declarative moulds, procedural forges, derive and attribute macros, hygiene and spans, the Turing-completeness of pattern and recursion — ending with a USSD menu DSL the reader builds themselves. The reader finishes master of Rust, of macros, and of the deep computer science beneath them.</p>
+      <p class="bp-facts"><b>33</b> letters <span>&middot;</span> <b>8</b> parts <span>&middot;</span> about 3 hours of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=macros#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On Code That Writes Code and the Adinkra Stamp</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>Consider a length of cloth laid out in the courtyard of an Akan craftsman, and upon it, repeated again and again across the fabric, the symbol Gye Nyame — &quot;except for God&quot; — the sign of the supremacy of the divine. A stranger watching might suppose the craftsman painted each symbol by hand, one after another, his brush retracing the same intricate whorls a hundred times. But go closer and you will see the truth, and the truth is more beautiful than the supposition. The craftsman carved the symbol once — into the flesh of a dried calabash gourd, or into a corkwood block — and from that single carving he produced a stamp, a die. He dips the stamp in dye made from the bark of the badie tree, and he presses. Press, press, press. Every symbol on that cloth is identical not because his hand is steady but because they all descend from one carved original. He did not make a hundred symbols. He made one tool that makes symbols, and then he let the tool do its hundred labours.</p>
+      <p>This distinction — between doing the work and making the thing that does the work — is the whole soul of what we are about to study. Hold it in your mind, Dear Reader, because it divides the world of programming into two kingdoms. In the first kingdom, the ordinary one, you write code that transforms data. A program reads a number, doubles it, prints the result; the program is fixed, and the data flows through it like cloth being dyed. This work happens at runtime — when the program is running, when the user is at the keyboard. But there is a second kingdom, older and stranger, in which you write code that transforms code itself. Here the cloth being stamped is not data — it is the very text of the program. This work happens earlier, at compile time, before the program is ever run, while it is still being assembled by the compiler. The carver in the courtyard lives in this second kingdom. He does not dye the cloth; he makes the instrument that will dye the cloth in a shape decided once and reproduced faithfully.</p>
+      <a class="bp-go" href="../read.html?book=macros#letter-1-on-code-that-writes-code-and-the-adinkra-stamp">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=macros#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Two Worlds — Code, Data, and the Stamp</h3>
+      <ol><li><a href="../read.html?book=macros#letter-1-on-code-that-writes-code-and-the-adinkra-stamp">Letter 1: On Code That Writes Code and the Adinkra Stamp</a></li><li><a href="../read.html?book=macros#letter-2-on-the-tower-of-languages-and-the-griot-s-formula">Letter 2: On the Tower of Languages and the Griot's Formula</a></li><li><a href="../read.html?book=macros#letter-3-on-what-the-compiler-sees-and-the-reading-of-a-scroll">Letter 3: On What the Compiler Sees and the Reading of a Scroll</a></li><li><a href="../read.html?book=macros#letter-4-on-tokens-and-the-beads-of-the-abacus">Letter 4: On Tokens and the Beads of the Abacus</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Mold — Declarative Macros (macro_rules!)</h3>
+      <ol><li><a href="../read.html?book=macros#letter-5-on-macro-rules-and-the-mold-of-the-brass-caster">Letter 5: On macro_rules! and the Mold of the Brass Caster</a></li><li><a href="../read.html?book=macros#letter-6-on-matchers-and-the-fragment-specifiers">Letter 6: On Matchers and the Fragment Specifiers</a></li><li><a href="../read.html?book=macros#letter-7-on-repetition-and-the-weaver-s-repeat">Letter 7: On Repetition and the Weaver's Repeat</a></li><li><a href="../read.html?book=macros#letter-8-on-hygiene-and-the-sealed-envelope">Letter 8: On Hygiene and the Sealed Envelope</a></li><li><a href="../read.html?book=macros#letter-9-on-recursion-and-the-nested-calabash-baskets">Letter 9: On Recursion and the Nested Calabash Baskets</a></li><li><a href="../read.html?book=macros#letter-10-on-the-limits-of-the-mold">Letter 10: On the Limits of the Mold</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Forge — Procedural Macros</h3>
+      <ol><li><a href="../read.html?book=macros#letter-11-on-procedural-macros-and-the-blacksmith-who-forges-tools">Letter 11: On Procedural Macros and the Blacksmith Who Forges Tools</a></li><li><a href="../read.html?book=macros#letter-12-on-the-three-doors-function-like-derive-and-attribute">Letter 12: On the Three Doors — Function-like, Derive, and Attribute</a></li><li><a href="../read.html?book=macros#letter-13-on-syn-and-quote-the-surgeon-s-tools">Letter 13: On syn and quote — the Surgeon's Tools</a></li><li><a href="../read.html?book=macros#letter-14-on-the-abstract-syntax-tree-and-the-family-tree">Letter 14: On the Abstract Syntax Tree and the Family Tree</a></li><li><a href="../read.html?book=macros#letter-15-on-quote-and-the-mason-s-template">Letter 15: On quote! and the Mason's Template</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The Inherited Trait — Derive Macros</h3>
+      <ol><li><a href="../read.html?book=macros#letter-16-on-derive-and-the-inherited-craft">Letter 16: On #[derive] and the Inherited Craft</a></li><li><a href="../read.html?book=macros#letter-17-on-writing-a-derive-macro-from-scratch">Letter 17: On Writing a Derive Macro from Scratch</a></li><li><a href="../read.html?book=macros#letter-18-on-generics-lifetimes-and-bounds-in-generated-code">Letter 18: On Generics, Lifetimes, and Bounds in Generated Code</a></li><li><a href="../read.html?book=macros#letter-19-on-helper-attributes-and-the-marginal-notes">Letter 19: On Helper Attributes and the Marginal Notes</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: Custom Tongues — Attribute and Function-like Macros</h3>
+      <ol><li><a href="../read.html?book=macros#letter-20-on-attribute-macros-and-the-inspector-s-stamp">Letter 20: On Attribute Macros and the Inspector's Stamp</a></li><li><a href="../read.html?book=macros#letter-21-on-function-like-proc-macros-and-the-embedded-tongue">Letter 21: On Function-like Proc Macros and the Embedded Tongue</a></li><li><a href="../read.html?book=macros#letter-22-on-domain-specific-languages-and-the-market-pidgin">Letter 22: On Domain-Specific Languages and the Market Pidgin</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: The Deep Machine — Computer Science Beneath the Macro</h3>
+      <ol><li><a href="../read.html?book=macros#letter-23-on-homoiconicity-and-the-lisp-that-dreamed-this-first">Letter 23: On Homoiconicity and the Lisp That Dreamed This First</a></li><li><a href="../read.html?book=macros#letter-24-on-compilation-as-transformation-and-the-river-of-stages">Letter 24: On Compilation as Transformation and the River of Stages</a></li><li><a href="../read.html?book=macros#letter-25-on-hygiene-as-lexical-scope-and-the-named-rooms">Letter 25: On Hygiene as Lexical Scope and the Named Rooms</a></li><li><a href="../read.html?book=macros#letter-26-on-spans-and-the-cartography-of-error">Letter 26: On Spans and the Cartography of Error</a></li><li><a href="../read.html?book=macros#letter-27-on-turing-completeness-and-the-loom-that-computes">Letter 27: On Turing-Completeness and the Loom That Computes</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Craft — Debugging, Design, Testing, and Cost</h3>
+      <ol><li><a href="../read.html?book=macros#letter-28-on-debugging-macros-and-the-expansion-made-visible">Letter 28: On Debugging Macros and the Expansion Made Visible</a></li><li><a href="../read.html?book=macros#letter-29-on-macro-design-and-the-principle-of-least-astonishment">Letter 29: On Macro Design and the Principle of Least Astonishment</a></li><li><a href="../read.html?book=macros#letter-30-on-testing-macros-and-the-trybuild-trial">Letter 30: On Testing Macros and the Trybuild Trial</a></li><li><a href="../read.html?book=macros#letter-31-on-performance-and-the-cost-of-generation">Letter 31: On Performance and the Cost of Generation</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: Mastery — The Living Ecosystem and Your Own Framework</h3>
+      <ol><li><a href="../read.html?book=macros#letter-32-on-the-great-macros-of-the-ecosystem">Letter 32: On the Great Macros of the Ecosystem</a></li><li><a href="../read.html?book=macros#letter-33-on-building-your-own-framework-with-macros-the-capstone">Letter 33: On Building Your Own Framework with Macros (The Capstone)</a></li><li><a href="../read.html?book=macros#epilogue-on-the-word-and-the-one-who-spoke-it">Epilogue: On the Word and the One Who Spoke It</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="rust.html" style="--a:#b87333"><b>Rust Programming</b><span>Letters on the Ownership of Memory</span><small>36 letters</small></a><a class="bp-next-card" href="wasm.html" style="--a:#c9a96e"><b>WebAssembly</b><span>Letters on the Universal Machine</span><small>40 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

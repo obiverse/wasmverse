@@ -17,7 +17,9 @@ const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const symbol = b => adinkraSVGs[b.symbol] || adinkraSVGs.nsoromma;
 
 /** "Building a Software Firm (Founder's MBA)" → "Building a Software Firm" */
-export const plainTopic = b => (b.topic || b.title).replace(/\s*\(.*?\)\s*/g, ' ').trim();
+export const plainTopic = b => (b.category === 'Graphic Novel' || (b.letters || 0) < 10)
+  ? b.title.replace(/\s+—.*$/, '')                       // a story or a product is known by its own name
+  : (b.topic || b.title).replace(/\s*\(.*?\)\s*/g, ' ').trim();
 
 export function spineSize(b) {
   if (b.category === 'Graphic Novel') return { w: 46, h: 250 };
@@ -130,4 +132,28 @@ export function renderShelf(root, manifest, { isStarted = () => false } = {}) {
   kase.addEventListener('pointerover', show);
   kase.addEventListener('focusin', show);
   kase.addEventListener('pointerleave', () => { caption.textContent = idle; });
+}
+
+/* ── words a seeker would use: shared by the book pages and seo.config.mjs ── */
+const MAX_TITLE = 60;
+/** The book page's h1 and title: what the reader will learn, in plain words. */
+export function headline(b) {
+  if (b.headline) return b.headline;
+  if (b.category === 'Graphic Novel' || (b.letters || 0) < 10) return b.title.replace(/\s+—.*$/, '');
+  const t = plainTopic(b);
+  for (const h of [`Learn ${t} from First Principles`, `${t} from First Principles`, t]) if (h.length <= MAX_TITLE) return h;
+  return t;
+}
+/** 70–170 characters, whole sentences where possible, all of it shown on the page. */
+export function summary(b) {
+  const d = (b.description || '').trim();
+  let out = '';
+  for (const s of d.match(/[^.!?]+[.!?]+(\s|$)/g) || [d]) {
+    if ((out + s).trim().length > 170) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length >= 70) return out;
+  if (d.length <= 170) return d.length >= 70 ? d : `${d} ${b.letters} free letters, in the manner of Euler.`;
+  return d.slice(0, 168).replace(/[\s,;:—-]+\S*$/, '') + '…';
 }

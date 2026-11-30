@@ -18,13 +18,35 @@
   .shelf-row{width:max-content}
   .shelf-books{min-height:0}
   .spine{animation:none!important}
+  /* book mode (?book=id): the cover in the light, what the book teaches */
+  body.one{background:radial-gradient(ellipse 60% 80% at 22% 40%,color-mix(in oklab,var(--a) 22%,#0b0a12),#07070d 75%)}
+  body.one .t,body.one #shelf{display:none}
+  #one{display:none;position:absolute;inset:0;align-items:center;gap:70px;padding:0 80px 0 110px}
+  body.one #one{display:flex}
+  #one .book3d{--bw:250px;--bh:356px;--bt:44px}
+  #one .book3d-inner,#one .book3d-shadow{animation:none}
+  #one .book3d-topic{font-size:30px}#one .book3d-title{font-size:16px}#one .book3d-sym{width:68px;height:68px}
+  .k{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#c9a96e;margin-bottom:18px}
+  .h{font:700 58px/1.04 'Playfair Display',serif;color:#f0e8d8;margin:0 0 16px}
+  .bn{font:italic 400 30px/1.2 'Cormorant Garamond',serif;color:color-mix(in oklab,var(--a) 70%,#f0e8d8);margin-bottom:26px}
+  .f{font:400 24px/1.3 'Crimson Pro',serif;color:#ddd5c4}.f b{color:#f0e8d8}
 </style></head><body>
 <div class="t"><div><h1>The Letterverse</h1><div class="s">Technology, science, money and enterprise, taught from first principles. Free, and reads offline.</div></div>
 <div class="n"><b id="n">59</b>treatises<br><span id="l">1,993</span> letters</div></div>
 <div id="shelf" class="shelf settled"></div>
+<div id="one"><div id="cover"></div><div><div class="k">The Letterverse</div><h2 class="h" id="h"></h2><div class="bn" id="bn"></div><div class="f" id="f"></div></div></div>
 <script type="module">
-import { renderShelf } from '../../docs/js/book.js';
+import { renderShelf, coverHTML, headline } from '../../docs/js/book.js';
 const m = await (await fetch('../../docs/books/manifest.json')).json();
+const one = m.books.find(b => b.id === new URLSearchParams(location.search).get('book'));
+if (one) {
+  document.body.classList.add('one');
+  document.body.style.setProperty('--a', one.accent);
+  document.getElementById('cover').innerHTML = coverHTML(one);
+  document.getElementById('h').textContent = headline(one);
+  document.getElementById('bn').textContent = one.title;
+  document.getElementById('f').innerHTML = `<b>${one.letters}</b> letters · free · reads offline`;
+}
 const box = document.getElementById('shelf');
 renderShelf(box, m);
 // one row, as many books as fit: a glimpse of the library, not all of it

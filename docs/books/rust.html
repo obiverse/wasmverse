@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Rust Programming from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Rust Programming from First Principles — The Letterverse</title>
+  <meta name="description" content="Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/rust.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Rust Programming from First Principles">
+  <meta property="og:description" content="Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/rust.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/rust.jpg">
+  <meta property="og:image:alt" content="Rust Programming: Letters on the Ownership of Memory, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Rust Programming from First Principles">
+  <meta name="twitter:description" content="Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/rust.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/rust.html#webpage","url":"https://obiverse.github.io/wasmverse/books/rust.html","name":"Learn Rust Programming from First Principles — The Letterverse","description":"Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/rust.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/rust.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/rust.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/rust.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/rust.html#book","name":"Letters on the Ownership of Memory","alternateName":"Rust Programming","description":"Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has plagued computing for fifty years.","url":"https://obiverse.github.io/wasmverse/books/rust.html","image":"https://obiverse.github.io/wasmverse/og/rust.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/rust.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Rust Programming","item":"https://obiverse.github.io/wasmverse/books/rust.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#b87333">
+<!-- Written by tools/books.mjs from manifest.json and rust.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#b87333" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 8 C14 8 8 12 8 20 C8 24 10 26 14 26"/><path d="M20 8 C26 8 32 12 32 20 C32 24 30 26 26 26"/><path d="M20 32 C14 32 8 28 8 20"/><path d="M20 32 C26 32 32 28 32 20"/><line x1="20" y1="6" x2="20" y2="34"/></svg></span>
+        <span class="book3d-topic">Rust Programming</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Ownership of Memory</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Rust Programming from First Principles</h1>
+      <p class="bp-name">Letters on the Ownership of Memory</p>
+      <p class="bp-sub">A Treatise on Rust, from Pointers to Proof</p>
+      <p class="bp-desc">Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has plagued computing for fifty years.</p>
+      <p class="bp-facts"><b>36</b> letters <span>&middot;</span> <b>9</b> parts <span>&middot;</span> about 75 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=rust#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On Ownership and the Deed to a House</h2>
+    <div class="bp-paper">
+      <p>Consider a house. Not the bricks and mortar themselves, but the deed -- that piece of paper filed at the county recorder's office that says: &quot;This house belongs to one person, and that person alone.&quot; The deed is the foundation of all property law, and it exists for a reason that every civilization has discovered independently: if two people both believe they own the same house, disaster follows. They will both try to renovate it, and their renovations will conflict. They will both try to sell it, and the buyers will sue. They will both try to demolish it, and the rubble will be fought over. Unambiguous ownership prevents chaos.</p>
+      <p>In Rust, every value has exactly one owner. Not two, not &quot;it depends,&quot; not &quot;whoever got there first.&quot; One. This is not a convention or a best practice. It is a rule enforced by the compiler, as rigorously as a county recorder enforces that a deed has exactly one name on it at any time.</p>
+      <p>When you write:</p>
+      <p>you have created a value -- a string of characters on the heap -- and the variable house is its owner. The owner has three rights and one obligation. The rights: it may read the value, it may modify the value (if declared mut), and it may transfer ownership to someone else. The obligation: when the owner goes out of scope, the value is destroyed. There is no ambiguity, no negotiation, no garbage collector making decisions on your behalf. The owner lives, the value lives. The owner dies, the value dies.</p>
+      <a class="bp-go" href="../read.html?book=rust#letter-1-on-ownership-and-the-deed-to-a-house">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=rust#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Foundations of Ownership</h3>
+      <ol><li><a href="../read.html?book=rust#letter-1-on-ownership-and-the-deed-to-a-house">Letter 1: On Ownership and the Deed to a House</a></li><li><a href="../read.html?book=rust#letter-2-on-borrowing-and-the-library-card">Letter 2: On Borrowing and the Library Card</a></li><li><a href="../read.html?book=rust#letter-3-on-lifetimes-and-the-lease-agreement">Letter 3: On Lifetimes and the Lease Agreement</a></li><li><a href="../read.html?book=rust#letter-4-on-the-stack-and-the-heap-two-kinds-of-storage">Letter 4: On the Stack and the Heap — Two Kinds of Storage</a></li><li><a href="../read.html?book=rust#letter-5-on-drop-and-the-demolition-crew">Letter 5: On Drop and the Demolition Crew</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: Types as Truth</h3>
+      <ol><li><a href="../read.html?book=rust#letter-6-on-enums-and-the-courthouse-filing-system">Letter 6: On Enums and the Courthouse Filing System</a></li><li><a href="../read.html?book=rust#letter-7-on-pattern-matching-and-the-customs-inspector">Letter 7: On Pattern Matching and the Customs Inspector</a></li><li><a href="../read.html?book=rust#letter-8-on-option-and-the-empty-mailbox">Letter 8: On Option and the Empty Mailbox</a></li><li><a href="../read.html?book=rust#letter-9-on-generics-and-the-universal-blueprint">Letter 9: On Generics and the Universal Blueprint</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: Memory as Geography</h3>
+      <ol><li><a href="../read.html?book=rust#letter-10-on-box-and-the-safety-deposit-box">Letter 10: On Box and the Safety Deposit Box</a></li><li><a href="../read.html?book=rust#letter-11-on-rc-and-the-shared-photograph">Letter 11: On Rc and the Shared Photograph</a></li><li><a href="../read.html?book=rust#letter-12-on-refcell-and-the-hotel-room-safe">Letter 12: On RefCell and the Hotel Room Safe</a></li><li><a href="../read.html?book=rust#letter-13-on-slices-and-the-surveyor-s-map">Letter 13: On Slices and the Surveyor's Map</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: Traits and the Algebra of Behavior</h3>
+      <ol><li><a href="../read.html?book=rust#letter-14-on-traits-and-the-professional-license">Letter 14: On Traits and the Professional License</a></li><li><a href="../read.html?book=rust#letter-15-on-trait-objects-and-the-masked-ball">Letter 15: On Trait Objects and the Masked Ball</a></li><li><a href="../read.html?book=rust#letter-16-on-iterators-and-the-assembly-line">Letter 16: On Iterators and the Assembly Line</a></li><li><a href="../read.html?book=rust#letter-17-on-closures-and-the-sealed-envelope">Letter 17: On Closures and the Sealed Envelope</a></li><li><a href="../read.html?book=rust#letter-18-on-derive-and-the-inheritance-of-honors">Letter 18: On Derive and the Inheritance of Honors</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: Error Handling as Honesty</h3>
+      <ol><li><a href="../read.html?book=rust#letter-19-on-result-and-the-medical-diagnosis">Letter 19: On Result and the Medical Diagnosis</a></li><li><a href="../read.html?book=rust#letter-20-on-the-question-mark-and-the-chain-of-command">Letter 20: On the Question Mark and the Chain of Command</a></li><li><a href="../read.html?book=rust#letter-21-on-custom-errors-and-the-diplomatic-communique">Letter 21: On Custom Errors and the Diplomatic Communique</a></li><li><a href="../read.html?book=rust#letter-22-on-panic-and-the-emergency-broadcast">Letter 22: On Panic and the Emergency Broadcast</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: Concurrency Without Fear</h3>
+      <ol><li><a href="../read.html?book=rust#letter-23-on-threads-and-the-workshop-with-many-artisans">Letter 23: On Threads and the Workshop with Many Artisans</a></li><li><a href="../read.html?book=rust#letter-24-on-send-and-sync-the-passport-control">Letter 24: On Send and Sync — The Passport Control</a></li><li><a href="../read.html?book=rust#letter-25-on-mutex-and-the-single-key-washroom">Letter 25: On Mutex and the Single-Key Washroom</a></li><li><a href="../read.html?book=rust#letter-26-on-channels-and-the-pneumatic-tube">Letter 26: On Channels and the Pneumatic Tube</a></li><li><a href="../read.html?book=rust#letter-27-on-async-and-the-restaurant-kitchen">Letter 27: On Async and the Restaurant Kitchen</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Unsafe Boundary</h3>
+      <ol><li><a href="../read.html?book=rust#letter-28-on-unsafe-and-the-airlock">Letter 28: On Unsafe and the Airlock</a></li><li><a href="../read.html?book=rust#letter-29-on-raw-pointers-and-the-uncharted-territory">Letter 29: On Raw Pointers and the Uncharted Territory</a></li><li><a href="../read.html?book=rust#letter-30-on-ffi-and-the-treaty-between-nations">Letter 30: On FFI and the Treaty Between Nations</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: Patterns and Mastery</h3>
+      <ol><li><a href="../read.html?book=rust#letter-31-on-the-newtype-pattern-and-the-diplomatic-pouch">Letter 31: On the Newtype Pattern and the Diplomatic Pouch</a></li><li><a href="../read.html?book=rust#letter-32-on-the-builder-pattern-and-the-architect-s-specification">Letter 32: On the Builder Pattern and the Architect's Specification</a></li><li><a href="../read.html?book=rust#letter-33-on-the-state-machine-and-the-traffic-light">Letter 33: On the State Machine and the Traffic Light</a></li><li><a href="../read.html?book=rust#letter-34-on-macros-and-the-printing-press">Letter 34: On Macros and the Printing Press</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IX: Meditations on Rust</h3>
+      <ol><li><a href="../read.html?book=rust#letter-35-on-the-philosophy-of-zero-cost-abstraction">Letter 35: On the Philosophy of Zero-Cost Abstraction</a></li><li><a href="../read.html?book=rust#letter-36-on-rust-euler-and-the-discipline-of-proof">Letter 36: On Rust, Euler, and the Discipline of Proof</a></li><li><a href="../read.html?book=rust#epilogue-on-the-ownership-of-understanding">Epilogue: On the Ownership of Understanding</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="wasm.html" style="--a:#c9a96e"><b>WebAssembly</b><span>Letters on the Universal Machine</span><small>40 letters</small></a><a class="bp-next-card" href="algorithms.html" style="--a:#2e8b57"><b>Algorithms &amp; Data Structures</b><span>Letters on the Shape of Data</span><small>35 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

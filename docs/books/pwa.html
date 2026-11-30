@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Progressive Web Apps from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Progressive Web Apps from First Principles — The Letterverse</title>
+  <meta name="description" content="From the humblest HTTP request to the service worker&#39;s interception, from the manifest&#39;s declaration to the cache&#39;s sovereignty.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/pwa.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Progressive Web Apps from First Principles">
+  <meta property="og:description" content="From the humblest HTTP request to the service worker&#39;s interception, from the manifest&#39;s declaration to the cache&#39;s sovereignty.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/pwa.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/pwa.jpg">
+  <meta property="og:image:alt" content="Progressive Web Apps: Letters on the Sovereign Application, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Progressive Web Apps from First Principles">
+  <meta name="twitter:description" content="From the humblest HTTP request to the service worker&#39;s interception, from the manifest&#39;s declaration to the cache&#39;s sovereignty.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/pwa.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/pwa.html#webpage","url":"https://obiverse.github.io/wasmverse/books/pwa.html","name":"Learn Progressive Web Apps from First Principles — The Letterverse","description":"From the humblest HTTP request to the service worker's interception, from the manifest's declaration to the cache's sovereignty.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/pwa.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/pwa.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/pwa.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/pwa.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/pwa.html#book","name":"Letters on the Sovereign Application","alternateName":"Progressive Web Apps","description":"From the humblest HTTP request to the service worker's interception, from the manifest's declaration to the cache's sovereignty. What a web app actually is, why Progressive Web Apps had to exist, and how a URL becomes an icon on your home screen.","url":"https://obiverse.github.io/wasmverse/books/pwa.html","image":"https://obiverse.github.io/wasmverse/og/pwa.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/pwa.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Progressive Web Apps","item":"https://obiverse.github.io/wasmverse/books/pwa.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#6e9ec9">
+<!-- Written by tools/books.mjs from manifest.json and pwa.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#6e9ec9" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="8"/><line x1="20" y1="4" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="36"/><line x1="4" y1="20" x2="12" y2="20"/><line x1="28" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="14.3" y2="14.3"/><line x1="25.7" y1="25.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="25.7" y2="14.3"/><line x1="14.3" y1="25.7" x2="8.7" y2="31.3"/></svg></span>
+        <span class="book3d-topic">Progressive Web Apps</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Sovereign Application</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Progressive Web Apps from First Principles</h1>
+      <p class="bp-name">Letters on the Sovereign Application</p>
+      <p class="bp-sub">A Treatise on Progressive Web Apps, from Cache to Coronation</p>
+      <p class="bp-desc">From the humblest HTTP request to the service worker's interception, from the manifest's declaration to the cache's sovereignty. What a web app actually is, why Progressive Web Apps had to exist, and how a URL becomes an icon on your home screen.</p>
+      <p class="bp-facts"><b>41</b> letters <span>&middot;</span> <b>10</b> parts <span>&middot;</span> about 50 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=pwa#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Request and the Response</h2>
+    <div class="bp-paper">
+      <p>Before we can understand what a Progressive Web App adds to the web, we must understand what the web is. Not the social media, the videos, the shopping — those are things built on the web. The web itself is simpler and more profound than any of them.</p>
+      <p>The web is a conversation between two parties: a client (your browser) and a server (a computer somewhere in the world). The conversation follows an ancient and rigid protocol called HTTP — the Hypertext Transfer Protocol. And the conversation always takes the same form:</p>
+      <p>The client asks. The server answers.</p>
+      <p>The request says: &quot;I want this resource.&quot; The response says: &quot;Here it is&quot; — or &quot;I don't have it&quot; (404), or &quot;You're not allowed&quot; (403), or &quot;I've moved it&quot; (301). The numbers are status codes, and they form a complete vocabulary for every possible outcome of a request.</p>
+      <p>Consider how this mirrors the oldest information systems in human civilization. A patron walks into a library and says: &quot;I would like the third volume of Euler's Letters to a German Princess.&quot; The librarian checks the catalog. If the volume is present, the librarian retrieves it and hands it to the patron. If it is missing, the librarian says, &quot;I'm sorry, we don't have that.&quot; If it has been moved to another branch, the librarian says, &quot;You'll find it at the downtown location.&quot; The patron asks. The librarian answers.</p>
+      <a class="bp-go" href="../read.html?book=pwa#letter-1-on-the-request-and-the-response">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=pwa#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Nature of the Web</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-1-on-the-request-and-the-response">Letter 1: On the Request and the Response</a></li><li><a href="../read.html?book=pwa#letter-2-on-the-browser-as-a-landlord">Letter 2: On the Browser as a Landlord</a></li><li><a href="../read.html?book=pwa#letter-3-on-the-origin-and-the-oath-of-allegiance">Letter 3: On the Origin and the Oath of Allegiance</a></li><li><a href="../read.html?book=pwa#letter-4-on-the-anatomy-of-a-page-load">Letter 4: On the Anatomy of a Page Load</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Service Worker</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-5-on-the-proxy-in-the-machine">Letter 5: On the Proxy in the Machine</a></li><li><a href="../read.html?book=pwa#letter-6-on-the-life-and-death-of-a-worker">Letter 6: On the Life and Death of a Worker</a></li><li><a href="../read.html?book=pwa#letter-7-on-the-cache-and-the-filing-cabinet">Letter 7: On the Cache and the Filing Cabinet</a></li><li><a href="../read.html?book=pwa#letter-8-on-caching-strategies-and-the-wisdom-of-librarians">Letter 8: On Caching Strategies and the Wisdom of Librarians</a></li><li><a href="../read.html?book=pwa#letter-9-on-the-app-shell-and-the-empty-theatre">Letter 9: On the App Shell and the Empty Theatre</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Manifest and the Declaration of Sovereignty</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-10-on-the-web-app-manifest">Letter 10: On the Web App Manifest</a></li><li><a href="../read.html?book=pwa#letter-11-on-the-ceremony-of-installation">Letter 11: On the Ceremony of Installation</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The Bridge Between Worlds</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-12-on-the-uncanny-valley-of-web-applications">Letter 12: On the Uncanny Valley of Web Applications</a></li><li><a href="../read.html?book=pwa#letter-13-on-touch-gesture-and-the-300-millisecond-sin">Letter 13: On Touch, Gesture, and the 300-Millisecond Sin</a></li><li><a href="../read.html?book=pwa#letter-14-on-color-splash-and-the-first-impression">Letter 14: On Color, Splash, and the First Impression</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Art of Onboarding</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-15-on-the-problem-of-the-invisible-door">Letter 15: On the Problem of the Invisible Door</a></li><li><a href="../read.html?book=pwa#letter-16-on-the-three-audiences">Letter 16: On the Three Audiences</a></li><li><a href="../read.html?book=pwa#letter-17-on-the-moment-of-the-ask">Letter 17: On the Moment of the Ask</a></li><li><a href="../read.html?book=pwa#letter-18-on-the-custom-install-banner">Letter 18: On the Custom Install Banner</a></li><li><a href="../read.html?book=pwa#letter-19-on-the-ios-instruction-ceremony">Letter 19: On the iOS Instruction Ceremony</a></li><li><a href="../read.html?book=pwa#letter-20-on-the-welcome-ceremony">Letter 20: On the Welcome Ceremony</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: The Platform Realities</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-21-on-the-kingdom-of-apple">Letter 21: On the Kingdom of Apple</a></li><li><a href="../read.html?book=pwa#letter-22-on-the-chromium-commonwealth">Letter 22: On the Chromium Commonwealth</a></li><li><a href="../read.html?book=pwa#letter-23-on-the-desktop-frontier">Letter 23: On the Desktop Frontier</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Lifecycle of the Sovereign Application</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-24-on-versioning-and-the-ship-of-theseus">Letter 24: On Versioning and the Ship of Theseus</a></li><li><a href="../read.html?book=pwa#letter-25-on-cache-invalidation-and-the-two-hard-problems">Letter 25: On Cache Invalidation and the Two Hard Problems</a></li><li><a href="../read.html?book=pwa#letter-26-on-communicating-updates-to-the-user">Letter 26: On Communicating Updates to the User</a></li><li><a href="../read.html?book=pwa#letter-26b-on-the-self-healing-application-and-the-chicken-and-egg-problem">Letter 26b: On the Self-Healing Application and the Chicken-and-Egg Problem</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: Beyond Offline — The Powers of the Sovereign</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-27-on-push-notifications-and-the-art-of-restraint">Letter 27: On Push Notifications and the Art of Restraint</a></li><li><a href="../read.html?book=pwa#letter-28-on-background-sync-and-the-deferred-letter">Letter 28: On Background Sync and the Deferred Letter</a></li><li><a href="../read.html?book=pwa#letter-29-on-storage-and-the-persistence-guarantee">Letter 29: On Storage and the Persistence Guarantee</a></li><li><a href="../read.html?book=pwa#letter-30-on-the-web-share-api-and-the-ambassador-s-protocol">Letter 30: On the Web Share API and the Ambassador's Protocol</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IX: The Architecture of Resilience</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-31-on-offline-first-and-the-inversion-of-assumptions">Letter 31: On Offline-First and the Inversion of Assumptions</a></li><li><a href="../read.html?book=pwa#letter-32-on-indexeddb-and-the-sovereign-s-archive">Letter 32: On IndexedDB and the Sovereign's Archive</a></li><li><a href="../read.html?book=pwa#letter-33-on-streams-and-the-incremental-revelation">Letter 33: On Streams and the Incremental Revelation</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part X: The Archmage's Codex</h3>
+      <ol><li><a href="../read.html?book=pwa#letter-34-on-the-navigation-preload-and-the-idle-servant">Letter 34: On the Navigation Preload and the Idle Servant</a></li><li><a href="../read.html?book=pwa#letter-35-on-workbox-and-the-master-s-toolkit">Letter 35: On Workbox and the Master's Toolkit</a></li><li><a href="../read.html?book=pwa#letter-36-on-the-audit-and-the-mirror-of-truth">Letter 36: On the Audit and the Mirror of Truth</a></li><li><a href="../read.html?book=pwa#letter-37-on-the-web-vitals-and-the-measure-of-experience">Letter 37: On the Web Vitals and the Measure of Experience</a></li><li><a href="../read.html?book=pwa#letter-38-on-security-and-the-sovereign-s-wall">Letter 38: On Security and the Sovereign's Wall</a></li><li><a href="../read.html?book=pwa#letter-39-on-accessibility-and-the-universal-door">Letter 39: On Accessibility and the Universal Door</a></li><li><a href="../read.html?book=pwa#epilogue">Epilogue</a></li><li><a href="../read.html?book=pwa#letter-40-on-sovereignty-and-the-open-web">Letter 40: On Sovereignty and the Open Web</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="wasm.html" style="--a:#c9a96e"><b>WebAssembly</b><span>Letters on the Universal Machine</span><small>40 letters</small></a><a class="bp-next-card" href="euler.html" style="--a:#4a9e6e"><b>Euler Framework</b><span>Letters on the Composition of Systems</span><small>31 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

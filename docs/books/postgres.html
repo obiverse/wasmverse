@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn PostgreSQL from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn PostgreSQL from First Principles — The Letterverse</title>
+  <meta name="description" content="The most enduring asset of a serious application is not its code but its data.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/postgres.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn PostgreSQL from First Principles">
+  <meta property="og:description" content="The most enduring asset of a serious application is not its code but its data.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/postgres.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/postgres.jpg">
+  <meta property="og:image:alt" content="PostgreSQL: Letters on the Memory of Data, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn PostgreSQL from First Principles">
+  <meta name="twitter:description" content="The most enduring asset of a serious application is not its code but its data.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/postgres.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/postgres.html#webpage","url":"https://obiverse.github.io/wasmverse/books/postgres.html","name":"Learn PostgreSQL from First Principles — The Letterverse","description":"The most enduring asset of a serious application is not its code but its data.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/postgres.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/postgres.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/postgres.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/postgres.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/postgres.html#book","name":"Letters on the Memory of Data","alternateName":"PostgreSQL","description":"The most enduring asset of a serious application is not its code but its data. Postgres is the open-source database that more African government tax systems, hospitals, and startups trust with their decades-long memory than any other. Codd's relational model, JSONB for the hybrid, MVCC for the concurrency, the extensions that keep it modern. The village's memory, in software.","url":"https://obiverse.github.io/wasmverse/books/postgres.html","image":"https://obiverse.github.io/wasmverse/og/postgres.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/postgres.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"PostgreSQL","item":"https://obiverse.github.io/wasmverse/books/postgres.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#336791">
+<!-- Written by tools/books.mjs from manifest.json and postgres.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#336791" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14 C8 10 12 8 16 8 C20 8 20 12 20 14 C20 12 20 8 24 8 C28 8 32 10 32 14 C32 18 28 20 20 20 C12 20 8 18 8 14Z"/><path d="M8 26 C8 22 12 20 16 20 C20 20 20 24 20 26 C20 24 20 20 24 20 C28 20 32 22 32 26 C32 30 28 32 20 32 C12 32 8 30 8 26Z"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/><circle cx="26" cy="14" r="1.5" fill="currentColor"/><circle cx="14" cy="26" r="1.5" fill="currentColor"/><circle cx="26" cy="26" r="1.5" fill="currentColor"/></svg></span>
+        <span class="book3d-topic">PostgreSQL</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Memory of Data</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn PostgreSQL from First Principles</h1>
+      <p class="bp-name">Letters on the Memory of Data</p>
+      <p class="bp-sub">A Treatise on PostgreSQL, from Codd's Twelve Rules to the Modern Production Database</p>
+      <p class="bp-desc">The most enduring asset of a serious application is not its code but its data. Postgres is the open-source database that more African government tax systems, hospitals, and startups trust with their decades-long memory than any other. Codd's relational model, JSONB for the hybrid, MVCC for the concurrency, the extensions that keep it modern. The village's memory, in software.</p>
+      <p class="bp-facts"><b>22</b> letters <span>&middot;</span> <b>7</b> parts <span>&middot;</span> about 35 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=postgres#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On Codd's Discovery — the Relational Model</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>In June of 1970, Edgar F. Codd — an English mathematician working at IBM's research lab in San Jose — published a paper titled &quot;A Relational Model of Data for Large Shared Data Banks.&quot; The paper was rejected by the database community of his time, which considered the existing hierarchical and network models adequate. Codd's argument was theoretical, mathematical, and inconvenient. It would take fifteen years before relational databases displaced their competitors. By 2000, every serious database was relational, and Codd had received the Turing Award.</p>
+      <p>What Codd discovered was simple to state and profound in consequence. He proposed that data should be organized as relations — what we today call tables — each of which is a set of tuples (rows) over a fixed set of attributes (columns). Each tuple is unique (no two identical rows); each attribute has a defined domain (a type — integer, string, date). The operations on relations were drawn from mathematical relational algebra: selection (filter rows), projection (filter columns), join (combine relations), union, intersection, difference.</p>
+      <a class="bp-go" href="../read.html?book=postgres#letter-1-on-codd-s-discovery-the-relational-model">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=postgres#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Foundations</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-1-on-codd-s-discovery-the-relational-model">Letter 1: On Codd's Discovery — the Relational Model</a></li><li><a href="../read.html?book=postgres#letter-2-on-tables-rows-and-columns">Letter 2: On Tables, Rows, and Columns</a></li><li><a href="../read.html?book=postgres#letter-3-on-sql-declaring-what-you-want-not-how">Letter 3: On SQL — Declaring What You Want, Not How</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Schema</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-4-on-data-types-and-the-type-discipline">Letter 4: On Data Types and the Type Discipline</a></li><li><a href="../read.html?book=postgres#letter-5-on-primary-keys-and-the-tuple-s-identity">Letter 5: On Primary Keys and the Tuple's Identity</a></li><li><a href="../read.html?book=postgres#letter-6-on-foreign-keys-and-referential-integrity">Letter 6: On Foreign Keys and Referential Integrity</a></li><li><a href="../read.html?book=postgres#letter-7-on-indexes-the-map-to-the-data">Letter 7: On Indexes — the Map to the Data</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: Queries</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-8-on-select-and-the-algebra-of-relations">Letter 8: On SELECT and the Algebra of Relations</a></li><li><a href="../read.html?book=postgres#letter-9-on-join-the-cartesian-product-tamed">Letter 9: On JOIN — The Cartesian Product Tamed</a></li><li><a href="../read.html?book=postgres#letter-10-on-group-by-and-the-aggregates">Letter 10: On GROUP BY and the Aggregates</a></li><li><a href="../read.html?book=postgres#letter-11-on-window-functions-the-modern-power">Letter 11: On Window Functions — the Modern Power</a></li><li><a href="../read.html?book=postgres#letter-12-on-ctes-and-recursive-queries">Letter 12: On CTEs and Recursive Queries</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: Transactions and Concurrency</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-13-on-transactions-and-acid">Letter 13: On Transactions and ACID</a></li><li><a href="../read.html?book=postgres#letter-14-on-isolation-levels-and-the-trade-offs">Letter 14: On Isolation Levels and the Trade‑Offs</a></li><li><a href="../read.html?book=postgres#letter-15-on-mvcc-postgres-s-crown">Letter 15: On MVCC — Postgres's Crown</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: Postgres Specifically</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-16-on-jsonb-and-the-document-hybrid">Letter 16: On JSONB and the Document Hybrid</a></li><li><a href="../read.html?book=postgres#letter-17-on-full-text-search-postgis-and-the-specialized-tools">Letter 17: On Full‑Text Search, PostGIS, and the Specialized Tools</a></li><li><a href="../read.html?book=postgres#letter-18-on-extensions-and-the-pluggable-database">Letter 18: On Extensions and the Pluggable Database</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: Production</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-19-on-explain-and-the-query-planner">Letter 19: On EXPLAIN and the Query Planner</a></li><li><a href="../read.html?book=postgres#letter-20-on-replication-and-disaster-recovery">Letter 20: On Replication and Disaster Recovery</a></li><li><a href="../read.html?book=postgres#letter-21-on-connection-pooling-and-scaling">Letter 21: On Connection Pooling and Scaling</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Boundary</h3>
+      <ol><li><a href="../read.html?book=postgres#letter-22-on-whether-your-data-wants-postgres">Letter 22: On Whether Your Data Wants Postgres</a></li><li><a href="../read.html?book=postgres#epilogue-on-the-memory-that-endures">Epilogue: On the Memory That Endures</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="django.html" style="--a:#0c4b33"><b>Django</b><span>Letters on the Reasoned Web</span><small>22 letters</small></a><a class="bp-next-card" href="making.html" style="--a:#9b6ea5"><b>Software Engineering</b><span>Letters on the Making of the Library</span><small>43 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Geometry &amp; Sensors from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Geometry &amp; Sensors from First Principles — The Letterverse</title>
+  <meta name="description" content="From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/qibla.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Geometry &amp; Sensors from First Principles">
+  <meta property="og:description" content="From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/qibla.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/qibla.jpg">
+  <meta property="og:image:alt" content="Geometry &amp; Sensors: Letters on the Direction of Prayer, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Geometry &amp; Sensors from First Principles">
+  <meta name="twitter:description" content="From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/qibla.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/qibla.html#webpage","url":"https://obiverse.github.io/wasmverse/books/qibla.html","name":"Learn Geometry \u0026 Sensors from First Principles — The Letterverse","description":"From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/qibla.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/qibla.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/qibla.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/qibla.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/qibla.html#book","name":"Letters on the Direction of Prayer","alternateName":"Geometry \u0026 Sensors","description":"From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app. The reader emerges able to build any application that orients, navigates, or measures the physical world.","url":"https://obiverse.github.io/wasmverse/books/qibla.html","image":"https://obiverse.github.io/wasmverse/og/qibla.jpg","inLanguage":"en","genre":"Science","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/qibla.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Geometry \u0026 Sensors","item":"https://obiverse.github.io/wasmverse/books/qibla.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#d4af37">
+<!-- Written by tools/books.mjs from manifest.json and qibla.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#d4af37" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="8"/><line x1="20" y1="4" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="36"/><line x1="4" y1="20" x2="12" y2="20"/><line x1="28" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="14.3" y2="14.3"/><line x1="25.7" y1="25.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="25.7" y2="14.3"/><line x1="14.3" y1="25.7" x2="8.7" y2="31.3"/></svg></span>
+        <span class="book3d-topic">Geometry &amp; Sensors</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Direction of Prayer</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Science wing &middot; The Letterverse</p>
+      <h1>Learn Geometry &amp; Sensors from First Principles</h1>
+      <p class="bp-name">Letters on the Direction of Prayer</p>
+      <p class="bp-sub">A Treatise on Spherical Geometry, Sensors, and the Art of Finding the Sacred Direction</p>
+      <p class="bp-desc">From the forward azimuth formula to AR overlays — the mathematics, physics, and engineering of direction-finding applications. Inspired by a 1,136-line Qibla compass app. The reader emerges able to build any application that orients, navigates, or measures the physical world.</p>
+      <p class="bp-facts"><b>25</b> letters <span>&middot;</span> <b>5</b> parts <span>&middot;</span> about 75 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=qibla#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Direction of Prayer and the Geometry of Devotion</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>Let us begin with the oldest direction-finding practice in continuous human use. Five times each day — at dawn, midday, afternoon, sunset, and nightfall — Muslims across the world orient themselves toward the Kaaba in Makkah. This practice, called facing the Qibla, has been observed without interruption since the seventh century. It is performed by shepherds on the savannas of northern Nigeria, by fishermen on the coast of Zanzibar, by software engineers in the towers of Nairobi, by traders in the markets of Kano, by students in the lecture halls of Cairo and Cape Town and Kuala Lumpur. In every place, the same question arises: which direction is Makkah?</p>
+      <p>For a person standing in the Masjid al-Haram in Makkah itself, the answer is trivial — the Kaaba is before your eyes. For a person standing in Medina, 340 kilometers to the north, the answer is roughly south-southwest, and it can be determined by local knowledge and tradition. But for a person standing in Jakarta, or Lagos, or Buenos Aires, or Anchorage, the answer is not at all obvious, and getting it wrong is not a matter of mild inconvenience — it is a matter of devotional correctness. The faithful wish to know the direction with precision, and precision demands mathematics.</p>
+      <a class="bp-go" href="../read.html?book=qibla#letter-1-on-the-direction-of-prayer-and-the-geometry-of-devotion">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=qibla#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Question</h3>
+      <ol><li><a href="../read.html?book=qibla#letter-1-on-the-direction-of-prayer-and-the-geometry-of-devotion">Letter 1: On the Direction of Prayer and the Geometry of Devotion</a></li><li><a href="../read.html?book=qibla#letter-2-on-the-sphere-and-the-coordinate-system-of-the-earth">Letter 2: On the Sphere and the Coordinate System of the Earth</a></li><li><a href="../read.html?book=qibla#letter-3-on-the-great-circle-and-the-shortest-path">Letter 3: On the Great Circle and the Shortest Path</a></li><li><a href="../read.html?book=qibla#letter-4-on-trigonometry-and-the-language-of-angles">Letter 4: On Trigonometry and the Language of Angles</a></li><li><a href="../read.html?book=qibla#letter-5-on-the-forward-azimuth-formula-and-the-qibla-bearing">Letter 5: On the Forward Azimuth Formula and the Qibla Bearing</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Earth</h3>
+      <ol><li><a href="../read.html?book=qibla#letter-6-on-the-haversine-formula-and-the-distance-to-makkah">Letter 6: On the Haversine Formula and the Distance to Makkah</a></li><li><a href="../read.html?book=qibla#letter-7-on-gps-and-the-constellation-that-knows-where-you-are">Letter 7: On GPS and the Constellation That Knows Where You Are</a></li><li><a href="../read.html?book=qibla#letter-8-on-the-magnetometer-and-the-invisible-field">Letter 8: On the Magnetometer and the Invisible Field</a></li><li><a href="../read.html?book=qibla#letter-9-on-smoothing-and-the-low-pass-filter">Letter 9: On Smoothing and the Low-Pass Filter</a></li><li><a href="../read.html?book=qibla#letter-10-on-the-qibla-angle-and-combining-the-sources">Letter 10: On the Qibla Angle and Combining the Sources</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Craft</h3>
+      <ol><li><a href="../read.html?book=qibla#letter-11-on-custom-painting-and-the-compass-that-breathes">Letter 11: On Custom Painting and the Compass That Breathes</a></li><li><a href="../read.html?book=qibla#letter-12-on-animation-and-the-smoothness-of-motion">Letter 12: On Animation and the Smoothness of Motion</a></li><li><a href="../read.html?book=qibla#letter-13-on-architecture-and-the-separation-of-concerns">Letter 13: On Architecture and the Separation of Concerns</a></li><li><a href="../read.html?book=qibla#letter-14-on-offline-first-and-the-software-that-needs-nothing">Letter 14: On Offline-First and the Software That Needs Nothing</a></li><li><a href="../read.html?book=qibla#letter-15-on-testing-and-the-verification-of-truth">Letter 15: On Testing and the Verification of Truth</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The Generalization</h3>
+      <ol><li><a href="../read.html?book=qibla#letter-16-on-coordinate-systems-and-the-many-ways-to-name-a-point">Letter 16: On Coordinate Systems and the Many Ways to Name a Point</a></li><li><a href="../read.html?book=qibla#letter-17-on-map-projections-and-the-lie-of-the-flat-map">Letter 17: On Map Projections and the Lie of the Flat Map</a></li><li><a href="../read.html?book=qibla#letter-18-on-sensor-fusion-and-the-art-of-combining-imperfect-knowledge">Letter 18: On Sensor Fusion and the Art of Combining Imperfect Knowledge</a></li><li><a href="../read.html?book=qibla#letter-19-on-the-observer-pattern-and-reactive-architecture">Letter 19: On the Observer Pattern and Reactive Architecture</a></li><li><a href="../read.html?book=qibla#letter-20-on-generalizing-the-pattern-from-qibla-to-any-direction">Letter 20: On Generalizing the Pattern — From Qibla to Any Direction</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Archmage</h3>
+      <ol><li><a href="../read.html?book=qibla#letter-21-on-building-a-prayer-times-calculator">Letter 21: On Building a Prayer Times Calculator</a></li><li><a href="../read.html?book=qibla#letter-22-on-building-a-compass-calibration-system">Letter 22: On Building a Compass Calibration System</a></li><li><a href="../read.html?book=qibla#letter-23-on-building-an-offline-map-system">Letter 23: On Building an Offline Map System</a></li><li><a href="../read.html?book=qibla#letter-24-on-building-an-ar-direction-overlay">Letter 24: On Building an AR Direction Overlay</a></li><li><a href="../read.html?book=qibla#letter-25-on-the-sacred-and-the-mathematical">Letter 25: On the Sacred and the Mathematical</a></li><li><a href="../read.html?book=qibla#epilogue-on-the-direction-that-was-always-there">Epilogue: On the Direction That Was Always There</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="math.html" style="--a:#4a6fa5"><b>Mathematics</b><span>Letters on the Mathematics of Reality</span><small>35 letters</small></a><a class="bp-next-card" href="earth.html" style="--a:#8b7355"><b>Surveying &amp; GIS</b><span>Letters on the Map of the Earth</span><small>30 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

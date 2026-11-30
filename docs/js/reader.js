@@ -2104,8 +2104,7 @@ async function init() {
       if (el) el.setAttribute(attr, val);
     };
     setMeta('meta[name="description"]', 'content', book.description);
-    setMeta('link[rel="canonical"]', 'href', pageUrl);
-    setMeta('meta[property="og:url"]', 'content', pageUrl);
+    // No canonical/og:url here: the reader is noindex; each book's address is books/<id>.html (tools/books.mjs).
     setMeta('meta[property="og:title"]', 'content', book.title);
     setMeta('meta[property="og:description"]', 'content', book.description);
     setMeta('meta[name="twitter:title"]', 'content', book.title);
@@ -2124,7 +2123,7 @@ async function init() {
         "numberOfPages": book.letters,
         "author": { "@type": "Organization", "name": "OBIVERSE", "url": "https://obiverse.net" },
         "publisher": { "@type": "Organization", "name": "OBIVERSE", "url": "https://obiverse.net" },
-        "image": "https://obiverse.github.io/wasmverse/og-image.png"
+        "image": "https://obiverse.github.io/wasmverse/og-image.jpg"
       });
     }
 

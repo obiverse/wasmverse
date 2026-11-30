@@ -292,3 +292,11 @@
   background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 [data-theme="parchment"] .lv-btn, [data-theme="sepia"] .lv-btn, [data-theme="dawn"] .lv-btn { color: #fffaf0; }
+
+/* ── every book, by wing: plain links, for readers and crawlers without JavaScript ── */
+.lv-index { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: clamp(2rem, 6vh, 3.5rem) clamp(1.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+.lv-index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.6rem 2rem; }
+.lv-index h3 { font-family: var(--font-code); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.6rem; }
+.lv-index ul { list-style: none; margin: 0; padding: 0; }
+.lv-index a { display: block; padding: 0.28rem 0; line-height: 1.3; font-family: var(--font-body); font-size: 1rem; color: var(--text); text-decoration: none; }
+.lv-index a:hover { color: var(--gold-bright); }

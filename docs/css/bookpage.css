@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════
+   BOOK PAGE — docs/books/<id>.html, written by tools/books.mjs.
+   The book in your hands, how it begins, what is inside, where it leads.
+   ═══════════════════════════════════════════════ */
+.bp { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: calc(56px + clamp(2rem, 6vh, 4.5rem)) clamp(1.25rem, 5vw, 3rem) 3rem; }
+.bp section + section { margin-top: clamp(3.5rem, 9vh, 6rem); }
+.bp h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.15; color: var(--text-bright); margin: 0 0 1.6rem; }
+
+.bp-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.bp-cover { display: flex; justify-content: center; padding: 0 1.5rem 1.5rem 0; }
+.bp h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.06; color: var(--text-bright); margin: 0 0 0.7rem; }
+.bp-name { font-family: var(--font-heading); font-style: italic; font-size: 1.35rem; color: color-mix(in oklab, var(--a) 70%, var(--text-bright)); margin: 0 0 0.3rem; }
+.bp-sub { font-family: var(--font-heading); font-style: italic; font-size: 1.1rem; color: var(--text-dim); margin: 0 0 1.3rem; }
+.bp-desc { font-family: var(--font-body); font-size: 1.15rem; line-height: 1.6; color: var(--text); max-width: 36em; margin: 0 0 1.1rem; }
+.bp-facts { font-family: var(--font-ui); font-size: 0.92rem; color: var(--text-dim); margin: 0 0 1.8rem; }
+.bp-facts b { color: var(--text-bright); }
+.bp-facts span { color: var(--gold); margin: 0 0.3em; }
+.bp-manner { font-family: var(--font-body); font-style: italic; font-size: 0.92rem; color: var(--gold); margin: 1.4rem 0 0; }
+
+.bp-paper { position: relative; max-width: 44rem; padding: clamp(1.8rem, 4vw, 3rem); border-radius: 6px; background: linear-gradient(170deg, #f6efdf, #ece1c8); color: #2b2418;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -36px rgba(0,0,0,.7), 0 0 0 1px rgba(201,169,110,.25); }
+.bp-paper::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(139,105,20,.18); border-radius: 3px; pointer-events: none; }
+.bp-paper p { font-family: var(--font-body); font-size: 1.14rem; line-height: 1.7; margin: 0 0 1rem; color: #2f271a; }
+.bp-go { display: inline-block; margin-top: 0.4rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.9rem; color: #8b6914; text-decoration: none; }
+.bp-go:hover { text-decoration: underline; }
+
+.bp-toc { columns: 2 22rem; column-gap: 3rem; }
+.bp-toc > .lv-eyebrow, .bp-toc > h2 { column-span: all; }
+.bp-part { break-inside: avoid-column; margin: 0 0 1.8rem; }
+.bp-part h3 { font-family: var(--font-heading); font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.6rem; }
+.bp-part ol { list-style: none; margin: 0; padding: 0; }
+.bp-part li a { display: block; padding: 0.42rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-body); font-size: 1.04rem; line-height: 1.35; color: var(--text); text-decoration: none; }
+.bp-part li a:hover { color: var(--gold-bright); }
+
+.bp-next-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.bp-next-card { display: flex; flex-direction: column; gap: 0.2rem; padding: 1.2rem 1.3rem; border-radius: 14px; border: 1px solid var(--border); border-top: 3px solid var(--a); background: var(--bg-elevated); text-decoration: none; transition: transform .3s ease; }
+.bp-next-card:hover { transform: translateY(-3px); }
+.bp-next-card b { font-family: var(--font-display); font-size: 1.35rem; color: var(--text-bright); }
+.bp-next-card span { font-family: var(--font-heading); font-style: italic; color: color-mix(in oklab, var(--a) 70%, var(--text-bright)); }
+.bp-next-card small { font-family: var(--font-code); font-size: 0.72rem; color: var(--text-dim); margin-top: 0.4rem; }
+
+[data-theme="parchment"] .lv-btn, [data-theme="sepia"] .lv-btn, [data-theme="dawn"] .lv-btn { color: #fffaf0; }
+@media (max-width: 820px) {
+  .bp-hero { grid-template-columns: 1fr; gap: 1rem; }
+  .bp-cover { padding: 0 0 1.2rem; }
+  .bp-cover .book3d { zoom: 0.72; }
+}

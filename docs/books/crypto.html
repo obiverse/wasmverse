@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Cryptography from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Cryptography from First Principles — The Letterverse</title>
+  <meta name="description" content="From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/crypto.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Cryptography from First Principles">
+  <meta property="og:description" content="From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/crypto.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/crypto.jpg">
+  <meta property="og:image:alt" content="Cryptography: Letters on the Cryptography of Trust, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Cryptography from First Principles">
+  <meta name="twitter:description" content="From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/crypto.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/crypto.html#webpage","url":"https://obiverse.github.io/wasmverse/books/crypto.html","name":"Learn Cryptography from First Principles — The Letterverse","description":"From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/crypto.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/crypto.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/crypto.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/crypto.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/crypto.html#book","name":"Letters on the Cryptography of Trust","alternateName":"Cryptography","description":"From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures. In a continent leapfrogging to digital identity, this knowledge is sovereignty.","url":"https://obiverse.github.io/wasmverse/books/crypto.html","image":"https://obiverse.github.io/wasmverse/og/crypto.jpg","inLanguage":"en","genre":"Science","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/crypto.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Cryptography","item":"https://obiverse.github.io/wasmverse/books/crypto.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#4a6f8b">
+<!-- Written by tools/books.mjs from manifest.json and crypto.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#4a6f8b" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="14"/><line x1="20" y1="6" x2="20" y2="34"/><line x1="6" y1="20" x2="34" y2="20"/><circle cx="20" cy="20" r="5"/><path d="M15 12 L20 6 L25 12"/><path d="M15 28 L20 34 L25 28"/><path d="M12 15 L6 20 L12 25"/><path d="M28 15 L34 20 L28 25"/></svg></span>
+        <span class="book3d-topic">Cryptography</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Cryptography of Trust</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Science wing &middot; The Letterverse</p>
+      <h1>Learn Cryptography from First Principles</h1>
+      <p class="bp-name">Letters on the Cryptography of Trust</p>
+      <p class="bp-sub">A Treatise on Secrets, Proofs, and Digital Sovereignty</p>
+      <p class="bp-desc">From XOR to zero-knowledge proofs. The mathematics of trust between strangers — digital identity, encryption, signatures. In a continent leapfrogging to digital identity, this knowledge is sovereignty.</p>
+      <p class="bp-facts"><b>35</b> letters <span>&middot;</span> <b>8</b> parts <span>&middot;</span> about 2 hours of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=crypto#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Caesar Cipher and the Shifted Alphabet</h2>
+    <div class="bp-paper">
+      <p>My dear reader, let us begin where all cryptography begins: with the desire to send a message that only the intended recipient can read. Julius Caesar, commanding armies across the vast distances of the Roman Empire, faced precisely this problem. His solution was elegant in its simplicity: shift every letter in the message forward by three positions. A becomes D, B becomes E, C becomes F, and so on. The word ATTACK becomes DWWDFN. Anyone intercepting the message sees gibberish; the intended recipient, knowing to shift backward by three, recovers the original.</p>
+      <p>This is a substitution cipher — each letter is replaced by another according to a fixed rule. The rule itself is the key, and in Caesar's case, the key is simply the number 3. We could equally well shift by 7, or 13, or any number up to 25. This gives us 25 possible keys (a shift of 0 or 26 changes nothing), and an attacker who intercepts the message need only try each one. Even a patient child could break Caesar's cipher in an afternoon.</p>
+      <p>But let us not dismiss Caesar too quickly, for his cipher teaches us the three essential concepts of all cryptography. First, there is the plaintext — the original message we wish to protect. Second, there is the ciphertext — the scrambled result. Third, there is the key — the secret that allows transformation in both directions. Every cryptographic system, from Caesar's alphabet shifts to the elliptic curve algorithms securing your mobile money today, is built upon this trinity of plaintext, ciphertext, and key.</p>
+      <a class="bp-go" href="../read.html?book=crypto#letter-1-on-the-caesar-cipher-and-the-shifted-alphabet">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=crypto#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Foundations of Secrecy</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-1-on-the-caesar-cipher-and-the-shifted-alphabet">Letter 1: On the Caesar Cipher and the Shifted Alphabet</a></li><li><a href="../read.html?book=crypto#letter-2-on-xor-and-the-perfect-mask">Letter 2: On XOR and the Perfect Mask</a></li><li><a href="../read.html?book=crypto#letter-3-on-entropy-and-the-measure-of-surprise">Letter 3: On Entropy and the Measure of Surprise</a></li><li><a href="../read.html?book=crypto#letter-4-on-key-exchange-and-the-paint-mixing-problem">Letter 4: On Key Exchange and the Paint-Mixing Problem</a></li><li><a href="../read.html?book=crypto#letter-5-on-symmetric-encryption-and-the-shared-secret">Letter 5: On Symmetric Encryption and the Shared Secret</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Asymmetric Revolution</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-6-on-public-key-cryptography-and-the-open-padlock">Letter 6: On Public Key Cryptography and the Open Padlock</a></li><li><a href="../read.html?book=crypto#letter-7-on-prime-numbers-and-the-atoms-of-arithmetic">Letter 7: On Prime Numbers and the Atoms of Arithmetic</a></li><li><a href="../read.html?book=crypto#letter-8-on-rsa-and-the-multiplication-that-cannot-be-undone">Letter 8: On RSA and the Multiplication That Cannot Be Undone</a></li><li><a href="../read.html?book=crypto#letter-9-on-elliptic-curves-and-the-geometry-of-secrets">Letter 9: On Elliptic Curves and the Geometry of Secrets</a></li><li><a href="../read.html?book=crypto#letter-10-on-digital-signatures-and-the-unforgeable-mark">Letter 10: On Digital Signatures and the Unforgeable Mark</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: Hashing and Integrity</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-11-on-hash-functions-and-the-fingerprint">Letter 11: On Hash Functions and the Fingerprint</a></li><li><a href="../read.html?book=crypto#letter-12-on-merkle-trees-and-the-efficient-proof">Letter 12: On Merkle Trees and the Efficient Proof</a></li><li><a href="../read.html?book=crypto#letter-13-on-message-authentication-and-the-tamper-seal">Letter 13: On Message Authentication and the Tamper Seal</a></li><li><a href="../read.html?book=crypto#letter-14-on-password-hashing-and-the-slow-lock">Letter 14: On Password Hashing and the Slow Lock</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: Trust Without Authority</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-15-on-certificates-and-the-chain-of-introduction">Letter 15: On Certificates and the Chain of Introduction</a></li><li><a href="../read.html?book=crypto#letter-16-on-tls-and-the-secure-handshake">Letter 16: On TLS and the Secure Handshake</a></li><li><a href="../read.html?book=crypto#letter-17-on-zero-knowledge-proofs-and-the-cave-of-alibaba">Letter 17: On Zero-Knowledge Proofs and the Cave of Alibaba</a></li><li><a href="../read.html?book=crypto#letter-18-on-digital-identity-and-the-self-sovereign-citizen">Letter 18: On Digital Identity and the Self-Sovereign Citizen</a></li><li><a href="../read.html?book=crypto#letter-19-on-multi-party-computation-and-the-millionaire-s-problem">Letter 19: On Multi-Party Computation and the Millionaire's Problem</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: Applied Cryptography</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-20-on-end-to-end-encryption-and-the-sealed-letter">Letter 20: On End-to-End Encryption and the Sealed Letter</a></li><li><a href="../read.html?book=crypto#letter-21-on-secure-messaging-in-africa">Letter 21: On Secure Messaging in Africa</a></li><li><a href="../read.html?book=crypto#letter-22-on-mobile-money-security-and-the-digital-vault">Letter 22: On Mobile Money Security and the Digital Vault</a></li><li><a href="../read.html?book=crypto#letter-23-on-blockchain-consensus-and-the-cryptographic-vote">Letter 23: On Blockchain Consensus and the Cryptographic Vote</a></li><li><a href="../read.html?book=crypto#letter-24-on-smart-contracts-and-the-self-executing-agreement">Letter 24: On Smart Contracts and the Self-Executing Agreement</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: Privacy and Sovereignty</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-25-on-privacy-and-the-right-to-silence">Letter 25: On Privacy and the Right to Silence</a></li><li><a href="../read.html?book=crypto#letter-26-on-tor-and-the-onion-route">Letter 26: On Tor and the Onion Route</a></li><li><a href="../read.html?book=crypto#letter-27-on-homomorphic-encryption-and-the-locked-ballot-box">Letter 27: On Homomorphic Encryption and the Locked Ballot Box</a></li><li><a href="../read.html?book=crypto#letter-28-on-post-quantum-cryptography-and-the-coming-storm">Letter 28: On Post-Quantum Cryptography and the Coming Storm</a></li><li><a href="../read.html?book=crypto#letter-29-on-data-sovereignty-and-the-african-cloud">Letter 29: On Data Sovereignty and the African Cloud</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Practice</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-30-on-key-management-and-the-keychain">Letter 30: On Key Management and the Keychain</a></li><li><a href="../read.html?book=crypto#letter-31-on-common-mistakes-and-the-broken-lock">Letter 31: On Common Mistakes and the Broken Lock</a></li><li><a href="../read.html?book=crypto#letter-32-on-security-auditing-and-the-red-team">Letter 32: On Security Auditing and the Red Team</a></li><li><a href="../read.html?book=crypto#letter-33-on-building-secure-systems-and-the-defense-in-depth">Letter 33: On Building Secure Systems and the Defense in Depth</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: Meditation</h3>
+      <ol><li><a href="../read.html?book=crypto#letter-34-on-trust-mathematics-and-the-african-digital-future">Letter 34: On Trust, Mathematics, and the African Digital Future</a></li><li><a href="../read.html?book=crypto#letter-35-on-euler-number-theory-and-the-foundations-of-trust">Letter 35: On Euler, Number Theory, and the Foundations of Trust</a></li><li><a href="../read.html?book=crypto#epilogue-on-the-mathematics-of-trust">Epilogue: On the Mathematics of Trust</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="bitcoin.html" style="--a:#f7931a"><b>Bitcoin</b><span>Letters on the Sovereignty of Value</span><small>48 letters</small></a><a class="bp-next-card" href="keys.html" style="--a:#d4a574"><b>Digital Identity &amp; Keys</b><span>Letters on the Sovereignty of Keys</span><small>40 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

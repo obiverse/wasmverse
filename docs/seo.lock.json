@@ -1,0 +1,250 @@
+{
+  "/": {
+    "hash": "05fcd9f931845599",
+    "lastmod": "2026-11-30"
+  },
+  "/books/wasm.html": {
+    "hash": "6641d724df5d6cb4",
+    "lastmod": "2026-11-30"
+  },
+  "/books/rust.html": {
+    "hash": "b2e0022c99d5e262",
+    "lastmod": "2026-11-30"
+  },
+  "/books/bitcoin.html": {
+    "hash": "c0ecb730ff7e376d",
+    "lastmod": "2026-11-30"
+  },
+  "/books/pwa.html": {
+    "hash": "086e605d7bdb1d89",
+    "lastmod": "2026-11-30"
+  },
+  "/books/euler.html": {
+    "hash": "9936428763cd38d7",
+    "lastmod": "2026-11-30"
+  },
+  "/books/making.html": {
+    "hash": "f438991ec301ac31",
+    "lastmod": "2026-11-30"
+  },
+  "/books/messages.html": {
+    "hash": "c63b5fc56107d0dd",
+    "lastmod": "2026-11-30"
+  },
+  "/books/math.html": {
+    "hash": "59bdbaaf962ee5e8",
+    "lastmod": "2026-11-30"
+  },
+  "/books/enterprise.html": {
+    "hash": "7d651a08bbe1edbe",
+    "lastmod": "2026-11-30"
+  },
+  "/books/canvas.html": {
+    "hash": "d5efdcdea426d08c",
+    "lastmod": "2026-11-30"
+  },
+  "/books/wealth.html": {
+    "hash": "87d927fe9d55d26c",
+    "lastmod": "2026-11-30"
+  },
+  "/books/systems.html": {
+    "hash": "aff1397126b836cb",
+    "lastmod": "2026-11-30"
+  },
+  "/books/thought.html": {
+    "hash": "28199fedfdba838c",
+    "lastmod": "2026-11-30"
+  },
+  "/books/algorithms.html": {
+    "hash": "de8af3ce3184dd47",
+    "lastmod": "2026-11-30"
+  },
+  "/books/crypto.html": {
+    "hash": "259cd633e58affcb",
+    "lastmod": "2026-11-30"
+  },
+  "/books/rhetoric.html": {
+    "hash": "ee97218db508fa1a",
+    "lastmod": "2026-11-30"
+  },
+  "/books/governance.html": {
+    "hash": "97caee3643026bb4",
+    "lastmod": "2026-11-30"
+  },
+  "/books/manufacturing.html": {
+    "hash": "c6ab1d45cd5e82f1",
+    "lastmod": "2026-11-30"
+  },
+  "/books/industry.html": {
+    "hash": "dc2f55a29f389309",
+    "lastmod": "2026-11-30"
+  },
+  "/books/electricity.html": {
+    "hash": "32b5b9a35655be29",
+    "lastmod": "2026-11-30"
+  },
+  "/books/keys.html": {
+    "hash": "8bf945c33c78d3cd",
+    "lastmod": "2026-11-30"
+  },
+  "/books/lightning.html": {
+    "hash": "72f378619448da40",
+    "lastmod": "2026-11-30"
+  },
+  "/books/whispers.html": {
+    "hash": "3ec716e76e1438e2",
+    "lastmod": "2026-11-30"
+  },
+  "/books/cloak.html": {
+    "hash": "9307ef5ec98612a0",
+    "lastmod": "2026-11-30"
+  },
+  "/books/fortress.html": {
+    "hash": "12c1fca06c4710c2",
+    "lastmod": "2026-11-30"
+  },
+  "/books/strength.html": {
+    "hash": "9a36dacf5fdc4af5",
+    "lastmod": "2026-11-30"
+  },
+  "/books/chemistry.html": {
+    "hash": "e94d582fd51a462e",
+    "lastmod": "2026-11-30"
+  },
+  "/books/agriculture.html": {
+    "hash": "83e1cada18fba0ce",
+    "lastmod": "2026-11-30"
+  },
+  "/books/health.html": {
+    "hash": "eaf1e40324fa94e6",
+    "lastmod": "2026-11-30"
+  },
+  "/books/water.html": {
+    "hash": "8c28f297db566a06",
+    "lastmod": "2026-11-30"
+  },
+  "/books/heat.html": {
+    "hash": "de8e15385664b67f",
+    "lastmod": "2026-11-30"
+  },
+  "/books/earth.html": {
+    "hash": "68f395a5d0fc89e0",
+    "lastmod": "2026-11-30"
+  },
+  "/books/android.html": {
+    "hash": "d8378d7fa7345d2d",
+    "lastmod": "2026-11-30"
+  },
+  "/books/linux.html": {
+    "hash": "b5ed43ed20381f71",
+    "lastmod": "2026-11-30"
+  },
+  "/books/design.html": {
+    "hash": "24fd205519f587bc",
+    "lastmod": "2026-11-30"
+  },
+  "/books/claude-ai.html": {
+    "hash": "5e6673f0706d5eae",
+    "lastmod": "2026-11-30"
+  },
+  "/books/nine-scrolls.html": {
+    "hash": "2f668d975adae9b3",
+    "lastmod": "2026-11-30"
+  },
+  "/books/qibla.html": {
+    "hash": "13c66ee0e99ed06c",
+    "lastmod": "2026-11-30"
+  },
+  "/books/qibla-graphic.html": {
+    "hash": "c2539bce152fee80",
+    "lastmod": "2026-11-30"
+  },
+  "/books/oga-plastic.html": {
+    "hash": "1f840a8c94ab3a32",
+    "lastmod": "2026-11-30"
+  },
+  "/books/games.html": {
+    "hash": "44ea0ab8ae850da2",
+    "lastmod": "2026-11-30"
+  },
+  "/books/otrade.html": {
+    "hash": "3031b1ebf18fba22",
+    "lastmod": "2026-11-30"
+  },
+  "/books/mean.html": {
+    "hash": "23748e52eaa7bbf2",
+    "lastmod": "2026-11-30"
+  },
+  "/books/mern.html": {
+    "hash": "7089aabd71859310",
+    "lastmod": "2026-11-30"
+  },
+  "/books/devops.html": {
+    "hash": "aa91e2c6d56611fe",
+    "lastmod": "2026-11-30"
+  },
+  "/books/django.html": {
+    "hash": "4fb1419fad5c8c52",
+    "lastmod": "2026-11-30"
+  },
+  "/books/kubernetes.html": {
+    "hash": "6578215f9490af4a",
+    "lastmod": "2026-11-30"
+  },
+  "/books/flutter.html": {
+    "hash": "6e010a713f67108a",
+    "lastmod": "2026-11-30"
+  },
+  "/books/go.html": {
+    "hash": "296e64832ea23bf6",
+    "lastmod": "2026-11-30"
+  },
+  "/books/postgres.html": {
+    "hash": "4ff2e8dbb36c5afe",
+    "lastmod": "2026-11-30"
+  },
+  "/books/macros.html": {
+    "hash": "92c69df1dda84693",
+    "lastmod": "2026-11-30"
+  },
+  "/books/payload.html": {
+    "hash": "97f655a053bd790b",
+    "lastmod": "2026-11-30"
+  },
+  "/books/opay.html": {
+    "hash": "0019c58e744431ed",
+    "lastmod": "2026-11-30"
+  },
+  "/books/supabase.html": {
+    "hash": "28ffbb66090148b2",
+    "lastmod": "2026-11-30"
+  },
+  "/books/momo.html": {
+    "hash": "1d7eb1b9bd0660e4",
+    "lastmod": "2026-11-30"
+  },
+  "/books/flutterwave.html": {
+    "hash": "bcca457f5ebad44d",
+    "lastmod": "2026-11-30"
+  },
+  "/books/checkers.html": {
+    "hash": "6a42301e665c9782",
+    "lastmod": "2026-11-30"
+  },
+  "/books/compound-ai.html": {
+    "hash": "9afaabd35e759b49",
+    "lastmod": "2026-11-30"
+  },
+  "/books/master-builder.html": {
+    "hash": "2e5377a7e597cbe0",
+    "lastmod": "2026-11-30"
+  },
+  "/community.html": {
+    "hash": "85e236509cc725ad",
+    "lastmod": "2026-11-30"
+  },
+  "/read.html": {
+    "hash": "79aabe4428060364",
+    "lastmod": "2026-11-30"
+  }
+}

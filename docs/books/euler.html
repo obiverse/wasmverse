@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Euler Framework from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Euler Framework from First Principles — The Letterverse</title>
+  <meta name="description" content="The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/euler.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Euler Framework from First Principles">
+  <meta property="og:description" content="The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/euler.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/euler.jpg">
+  <meta property="og:image:alt" content="Euler Framework: Letters on the Composition of Systems, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Euler Framework from First Principles">
+  <meta name="twitter:description" content="The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/euler.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/euler.html#webpage","url":"https://obiverse.github.io/wasmverse/books/euler.html","name":"Learn Euler Framework from First Principles — The Letterverse","description":"The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/euler.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/euler.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/euler.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/euler.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/euler.html#book","name":"Letters on the Composition of Systems","alternateName":"Euler Framework","description":"The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library. The reader who finishes understands not just the framework, but why it must be this way.","url":"https://obiverse.github.io/wasmverse/books/euler.html","image":"https://obiverse.github.io/wasmverse/og/euler.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/euler.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Euler Framework","item":"https://obiverse.github.io/wasmverse/books/euler.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#4a9e6e">
+<!-- Written by tools/books.mjs from manifest.json and euler.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#4a9e6e" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 6 A14 14 0 0 1 20 34"/><path d="M20 6 A14 14 0 0 0 20 34"/><circle cx="20" cy="13" r="3"/><circle cx="20" cy="27" r="3"/></svg></span>
+        <span class="book3d-topic">Euler Framework</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Composition of Systems</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Euler Framework from First Principles</h1>
+      <p class="bp-name">Letters on the Composition of Systems</p>
+      <p class="bp-sub">A Treatise on the Euler Framework, from Axioms to Archmage</p>
+      <p class="bp-desc">The system explaining its own engine. Five general-purpose WASM modules — JSON, Store, Theme, Router, Search — composed into a framework that powers this very library. The reader who finishes understands not just the framework, but why it must be this way.</p>
+      <p class="bp-facts"><b>31</b> letters <span>&middot;</span> <b>10</b> parts <span>&middot;</span> about 25 minutes of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=euler#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Fundamental Equation</h2>
+    <div class="bp-paper">
+      <p>Consider what happens when you use any piece of software. You see a screen. You do something — tap a button, type a word, scroll a page. The screen changes. You do something else. The screen changes again. This cycle repeats until you close the application.</p>
+      <p>Beneath every visual change lies a single truth: the screen is a function of the data behind it. The pixels you see are not drawn arbitrarily. They are computed from a state — a collection of values that describe what the application knows right now. The current page. The user's name. The theme preference. The reading progress. The list of bookmarks. Change the state, and the screen changes. Identical state always produces identical screen.</p>
+      <p>This is the fundamental equation of all interactive software:</p>
+      <p>Euler called this principle functional dependency: the value of one thing is entirely determined by the value of another. The area of a circle is a function of its radius. The boiling point of water is a function of altitude. The screen is a function of state.</p>
+      <p>Now consider where this equation appears outside of computing.</p>
+      <p>A bank statement is a view of your account state. The balance, the transactions, the interest — all derived from the underlying ledger. Two people looking at the same account see the same statement. Change the ledger (deposit money), and the statement changes.</p>
+      <a class="bp-go" href="../read.html?book=euler#letter-1-on-the-fundamental-equation">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=euler#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Axioms</h3>
+      <ol><li><a href="../read.html?book=euler#letter-1-on-the-fundamental-equation">Letter 1: On the Fundamental Equation</a></li><li><a href="../read.html?book=euler#letter-2-on-the-separation-of-knowledge-and-display">Letter 2: On the Separation of Knowledge and Display</a></li><li><a href="../read.html?book=euler#letter-3-on-the-five-modules">Letter 3: On the Five Modules</a></li><li><a href="../read.html?book=euler#letter-4-on-the-weight-of-dependencies">Letter 4: On the Weight of Dependencies</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Tongue — JSON Without Dependencies</h3>
+      <ol><li><a href="../read.html?book=euler#letter-5-on-serialization-and-the-diplomatic-pouch">Letter 5: On Serialization and the Diplomatic Pouch</a></li><li><a href="../read.html?book=euler#letter-6-on-the-writer-and-the-builder-pattern">Letter 6: On the Writer and the Builder Pattern</a></li><li><a href="../read.html?book=euler#letter-7-on-the-parser-and-the-known-schema">Letter 7: On the Parser and the Known Schema</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Memory — Versioned State</h3>
+      <ol><li><a href="../read.html?book=euler#letter-8-on-the-version-counter-and-the-clock-tower">Letter 8: On the Version Counter and the Clock Tower</a></li><li><a href="../read.html?book=euler#letter-9-on-persistence-and-the-diplomatic-archive">Letter 9: On Persistence and the Diplomatic Archive</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The Aesthetics — Color as Mathematics</h3>
+      <ol><li><a href="../read.html?book=euler#letter-10-on-color-and-the-three-numbers">Letter 10: On Color and the Three Numbers</a></li><li><a href="../read.html?book=euler#letter-11-on-themes-and-the-set-of-variables">Letter 11: On Themes and the Set of Variables</a></li><li><a href="../read.html?book=euler#letter-12-on-the-override-and-the-book-s-accent">Letter 12: On the Override and the Book's Accent</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Map — URLs as State</h3>
+      <ol><li><a href="../read.html?book=euler#letter-13-on-the-bridges-of-k-nigsberg-and-the-graph-of-navigation">Letter 13: On the Bridges of Königsberg and the Graph of Navigation</a></li><li><a href="../read.html?book=euler#letter-14-on-the-hash-fragment-and-the-scroll-target">Letter 14: On the Hash Fragment and the Scroll Target</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: The Index — Full-Text Search</h3>
+      <ol><li><a href="../read.html?book=euler#letter-15-on-the-inverted-index-and-the-library-catalog">Letter 15: On the Inverted Index and the Library Catalog</a></li><li><a href="../read.html?book=euler#letter-16-on-tf-idf-and-the-weight-of-words">Letter 16: On TF-IDF and the Weight of Words</a></li><li><a href="../read.html?book=euler#letter-17-on-snippets-and-the-art-of-context">Letter 17: On Snippets and the Art of Context</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Bridge — WASM and JavaScript</h3>
+      <ol><li><a href="../read.html?book=euler#letter-18-on-the-boundary-between-two-worlds">Letter 18: On the Boundary Between Two Worlds</a></li><li><a href="../read.html?book=euler#letter-19-on-the-shell-and-the-nervous-system">Letter 19: On the Shell and the Nervous System</a></li><li><a href="../read.html?book=euler#letter-20-on-the-migration-and-the-backward-compatible-archive">Letter 20: On the Migration and the Backward-Compatible Archive</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: The First Proof — The Letterverse</h3>
+      <ol><li><a href="../read.html?book=euler#letter-21-on-the-application-layer">Letter 21: On the Application Layer</a></li><li><a href="../read.html?book=euler#letter-22-on-the-hero-decision-and-the-returning-reader">Letter 22: On the Hero Decision and the Returning Reader</a></li><li><a href="../read.html?book=euler#letter-23-on-sorting-and-the-correct-order">Letter 23: On Sorting and the Correct Order</a></li><li><a href="../read.html?book=euler#letter-24-on-bookmarks-highlights-and-the-study-system">Letter 24: On Bookmarks, Highlights, and the Study System</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IX: The Composition</h3>
+      <ol><li><a href="../read.html?book=euler#letter-25-on-the-independence-of-modules">Letter 25: On the Independence of Modules</a></li><li><a href="../read.html?book=euler#letter-26-on-reuse-and-the-second-application">Letter 26: On Reuse and the Second Application</a></li><li><a href="../read.html?book=euler#letter-27-on-the-future-and-the-component-model">Letter 27: On the Future and the Component Model</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part X: The Archmage's View</h3>
+      <ol><li><a href="../read.html?book=euler#letter-28-on-the-binary-and-the-weight-of-knowledge">Letter 28: On the Binary and the Weight of Knowledge</a></li><li><a href="../read.html?book=euler#letter-29-on-testing-and-the-verified-foundation">Letter 29: On Testing and the Verified Foundation</a></li><li><a href="../read.html?book=euler#letter-30-on-the-source-and-the-invitation">Letter 30: On the Source and the Invitation</a></li><li><a href="../read.html?book=euler#epilogue">Epilogue</a></li><li><a href="../read.html?book=euler#letter-31-on-the-circle-that-closes">Letter 31: On the Circle That Closes</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="wasm.html" style="--a:#c9a96e"><b>WebAssembly</b><span>Letters on the Universal Machine</span><small>40 letters</small></a><a class="bp-next-card" href="pwa.html" style="--a:#6e9ec9"><b>Progressive Web Apps</b><span>Letters on the Sovereign Application</span><small>41 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

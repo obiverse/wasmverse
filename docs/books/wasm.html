@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn WebAssembly from First Principles — The Letterverse</title>
+<!-- seo -->
+  <title>Learn WebAssembly from First Principles — The Letterverse</title>
+  <meta name="description" content="From the humblest transistor to infinite fractals running in a browser sandbox.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/wasm.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn WebAssembly from First Principles">
+  <meta property="og:description" content="From the humblest transistor to infinite fractals running in a browser sandbox.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/wasm.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/wasm.jpg">
+  <meta property="og:image:alt" content="WebAssembly: Letters on the Universal Machine, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn WebAssembly from First Principles">
+  <meta name="twitter:description" content="From the humblest transistor to infinite fractals running in a browser sandbox.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/wasm.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/wasm.html#webpage","url":"https://obiverse.github.io/wasmverse/books/wasm.html","name":"Learn WebAssembly from First Principles — The Letterverse","description":"From the humblest transistor to infinite fractals running in a browser sandbox.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/wasm.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/wasm.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/wasm.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/wasm.html#book"}],"dateModified":"2026-11-30"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/wasm.html#book","name":"Letters on the Universal Machine","alternateName":"WebAssembly","description":"From the humblest transistor to infinite fractals running in a browser sandbox. What a computer actually is, why WebAssembly had to exist, and how the chain from silicon to screen remains faithful at every layer.","url":"https://obiverse.github.io/wasmverse/books/wasm.html","image":"https://obiverse.github.io/wasmverse/og/wasm.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/wasm.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"WebAssembly","item":"https://obiverse.github.io/wasmverse/books/wasm.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+</head>
+<body style="--a:#c9a96e">
+<!-- Written by tools/books.mjs from manifest.json and wasm.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#c9a96e" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="16"/><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="8.7" y2="31.3"/></svg></span>
+        <span class="book3d-topic">WebAssembly</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Universal Machine</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn WebAssembly from First Principles</h1>
+      <p class="bp-name">Letters on the Universal Machine</p>
+      <p class="bp-sub">A Treatise on WebAssembly, from Transistors to Transcendence</p>
+      <p class="bp-desc">From the humblest transistor to infinite fractals running in a browser sandbox. What a computer actually is, why WebAssembly had to exist, and how the chain from silicon to screen remains faithful at every layer.</p>
+      <p class="bp-facts"><b>40</b> letters <span>&middot;</span> <b>10</b> parts <span>&middot;</span> about 2 hours of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=wasm#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On Switches and Truth</h2>
+    <div class="bp-paper">
+      <p>Consider the humblest thing in all of engineering: a switch. It is either open or closed. Current flows, or it does not. There is no middle state, no ambiguity, no negotiation. A switch embodies the most fundamental act of the universe: distinction. This from that. Yes or no. One or zero.</p>
+      <p>A transistor is a switch made of silicon. It is so small that billions fit on a chip the size of your thumbnail. But do not be deceived by its smallness — it performs exactly the same act as a light switch on your wall. Current flows, or it does not.</p>
+      <p>Now here is the first miracle. If you take two switches and connect them in sequence (both must be on for current to flow), you have invented the AND gate. If you connect them in parallel (either may be on), you have invented the OR gate. If you invert the output, you have NOT.</p>
+      <p>Let me show you:</p>
+      <p>Three gates. That is all. From these three, everything follows.</p>
+      <p>From these three operations — AND, OR, NOT — you can build every computation that has ever been performed or ever will be performed. This is not poetry. This is a mathematical theorem, proven by Claude Shannon in 1937.</p>
+      <a class="bp-go" href="../read.html?book=wasm#letter-1-on-switches-and-truth">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=wasm#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Foundations</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-1-on-switches-and-truth">Letter 1: On Switches and Truth</a></li><li><a href="../read.html?book=wasm#letter-2-on-memory-and-time">Letter 2: On Memory and Time</a></li><li><a href="../read.html?book=wasm#letter-3-on-instructions-and-the-stored-program">Letter 3: On Instructions and the Stored Program</a></li><li><a href="../read.html?book=wasm#letter-4-on-assembly-and-the-first-abstraction">Letter 4: On Assembly and the First Abstraction</a></li><li><a href="../read.html?book=wasm#letter-5-on-operating-systems-and-the-illusion-of-safety">Letter 5: On Operating Systems and the Illusion of Safety</a></li><li><a href="../read.html?book=wasm#letter-6-on-compilers-and-the-second-abstraction">Letter 6: On Compilers and the Second Abstraction</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Nature of WebAssembly</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-7-on-the-virtual-machine">Letter 7: On the Virtual Machine</a></li><li><a href="../read.html?book=wasm#letter-8-on-the-stack-machine">Letter 8: On the Stack Machine</a></li><li><a href="../read.html?book=wasm#letter-9-on-linear-memory">Letter 9: On Linear Memory</a></li><li><a href="../read.html?book=wasm#letter-10-on-types-and-the-absence-of-strings">Letter 10: On Types and the Absence of Strings</a></li><li><a href="../read.html?book=wasm#letter-11-on-functions-and-the-module">Letter 11: On Functions and the Module</a></li><li><a href="../read.html?book=wasm#letter-12-on-compilation-and-the-binary-format">Letter 12: On Compilation and the Binary Format</a></li><li><a href="../read.html?book=wasm#letter-13-on-instantiation-the-moment-of-life">Letter 13: On Instantiation — The Moment of Life</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Boundary — Where Worlds Meet</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-14-on-the-membrane-between-wasm-and-javascript">Letter 14: On the Membrane Between Wasm and JavaScript</a></li><li><a href="../read.html?book=wasm#letter-15-on-wasm-bindgen-the-bridge-builder">Letter 15: On wasm-bindgen — The Bridge Builder</a></li><li><a href="../read.html?book=wasm#letter-16-on-zero-copy-the-disappearing-boundary">Letter 16: On Zero-Copy — The Disappearing Boundary</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The Three Paths of Wasmverse</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-17-on-architecture-and-the-art-of-division">Letter 17: On Architecture and the Art of Division</a></li><li><a href="../read.html?book=wasm#letter-18-path-1-the-compute-engine-the-figma-pattern">Letter 18: Path 1 — The Compute Engine (The Figma Pattern)</a></li><li><a href="../read.html?book=wasm#letter-19-path-2-the-gpu-renderer-the-orchestrator-pattern">Letter 19: Path 2 — The GPU Renderer (The Orchestrator Pattern)</a></li><li><a href="../read.html?book=wasm#letter-20-path-3-the-wit-components-the-capability-pattern">Letter 20: Path 3 — The WIT Components (The Capability Pattern)</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Deeper Structure</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-21-on-memory-layout-how-rust-becomes-bytes">Letter 21: On Memory Layout — How Rust Becomes Bytes</a></li><li><a href="../read.html?book=wasm#letter-22-on-the-mandelbrot-set-computation-as-beauty">Letter 22: On the Mandelbrot Set — Computation as Beauty</a></li><li><a href="../read.html?book=wasm#letter-23-on-conway-s-life-emergence-from-simplicity">Letter 23: On Conway's Life — Emergence from Simplicity</a></li><li><a href="../read.html?book=wasm#letter-24-on-the-toroidal-topology-edges-that-do-not-exist">Letter 24: On the Toroidal Topology — Edges That Do Not Exist</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: The Significance</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-25-on-why-this-matters">Letter 25: On Why This Matters</a></li><li><a href="../read.html?book=wasm#letter-26-on-the-lineage-from-transistors-to-wasmverse">Letter 26: On the Lineage — From Transistors to Wasmverse</a></li><li><a href="../read.html?book=wasm#letter-27-on-performance-why-numbers-matter">Letter 27: On Performance — Why Numbers Matter</a></li><li><a href="../read.html?book=wasm#letter-28-on-security-safety-as-architecture">Letter 28: On Security — Safety as Architecture</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Practice</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-29-on-building-from-source-to-browser">Letter 29: On Building — From Source to Browser</a></li><li><a href="../read.html?book=wasm#letter-30-on-the-cargo-toml-declaring-intent">Letter 30: On the Cargo.toml — Declaring Intent</a></li><li><a href="../read.html?book=wasm#letter-31-on-web-sys-the-dom-as-import">Letter 31: On web-sys — The DOM as Import</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: The Horizon</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-32-on-wasi-wasm-beyond-the-browser">Letter 32: On WASI — Wasm Beyond the Browser</a></li><li><a href="../read.html?book=wasm#letter-33-on-the-component-model-the-future-of-software">Letter 33: On the Component Model — The Future of Software</a></li><li><a href="../read.html?book=wasm#letter-34-on-threads-and-simd-the-coming-acceleration">Letter 34: On Threads and SIMD — The Coming Acceleration</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IX: The Meditations</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-35-on-euler-computation-and-the-divine-order">Letter 35: On Euler, Computation, and the Divine Order</a></li><li><a href="../read.html?book=wasm#letter-36-on-the-nature-of-sandboxing-and-trust">Letter 36: On the Nature of Sandboxing and Trust</a></li><li><a href="../read.html?book=wasm#letter-37-on-composition-and-the-architecture-of-the-world">Letter 37: On Composition and the Architecture of the World</a></li><li><a href="../read.html?book=wasm#epilogue-on-noesis-and-an-invitation">Epilogue: On Noesis, and an Invitation</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part X: The Living Demonstrations</h3>
+      <ol><li><a href="../read.html?book=wasm#letter-38-on-knuth-the-art-and-the-visible-machine">Letter 38: On Knuth, the Art, and the Visible Machine</a></li><li><a href="../read.html?book=wasm#letter-39-on-sorting-the-hydrogen-atom-of-algorithms">Letter 39: On Sorting — The Hydrogen Atom of Algorithms</a></li><li><a href="../read.html?book=wasm#letter-40-on-the-stack-machine-made-visible">Letter 40: On the Stack Machine Made Visible</a></li><li><a href="../read.html?book=wasm#epilogue-on-noesis">Epilogue: On Noesis</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="euler.html" style="--a:#4a9e6e"><b>Euler Framework</b><span>Letters on the Composition of Systems</span><small>31 letters</small></a><a class="bp-next-card" href="making.html" style="--a:#9b6ea5"><b>Software Engineering</b><span>Letters on the Making of the Library</span><small>43 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>
