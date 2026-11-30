@@ -10,6 +10,8 @@ import * as nostr  from './nostr-shell.js';
 import * as portal from './portal.js';
 import { openConnectOverlay, wireLightningLinks } from './connect.js';
 import { coverHTML, tiltCover, plainTopic } from './book.js';
+import { buildStarmap } from './starmap.js';
+let starmap = { light() {} };
 
 // Boot euler WASM + restore nostr session (parallel — both are async)
 const [euler] = await Promise.all([boot(), nostr.restoreSession()]);
@@ -117,15 +119,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   // Particle field — fewer on mobile for performance
   const particles = [];
-  const PARTICLE_COUNT = window.innerWidth < 600 ? 30 : 60;
+  const PARTICLE_COUNT = window.innerWidth < 600 ? 90 : 220;     // a field of stars, each one a dot
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     particles.push({
       x: Math.random() * 2000,
       y: Math.random() * 2000,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      r: Math.random() * 1.8 + 0.5,
-      alpha: Math.random() * 0.4 + 0.1,
+      vx: (Math.random() - 0.5) * 0.04,
+      vy: (Math.random() - 0.5) * 0.04,
+      r: Math.random() < 0.08 ? 1.4 : Math.random() * 0.8 + 0.3,
+      alpha: Math.random() * 0.6 + 0.15,
       pulse: Math.random() * Math.PI * 2,
     });
   }
@@ -220,25 +222,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const gx = cx + mdx * 30;
     const gy = cy + mdy * 30;
 
-    // Breathing glow behind geometry
-    const breathe = 0.5 + 0.5 * Math.sin(t * 0.8);
-    const glowR = r * 3.5;
-    const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, glowR);
-    grad.addColorStop(0, `rgba(201, 169, 110, ${0.04 + breathe * 0.03})`);
-    grad.addColorStop(1, 'transparent');
-    ctx.fillStyle = grad;
-    ctx.fillRect(gx - glowR, gy - glowR, glowR * 2, glowR * 2);
-
-    // Central sacred geometry (reacts to mouse)
-    drawFlowerOfLife(gx, gy, r, 0.14, t * 0.15);
-    drawMetatron(gx, gy, r * 0.85, 0.1, -t * 0.12 + mdx * 0.3);
-
-    // Corner fractals
-    const cs = Math.min(w, h) * 0.11;
-    drawFractal(w * 0.1, h * 0.12, cs, 3, 0.055, t * 0.08);
-    drawFractal(w * 0.9, h * 0.12, cs, 3, 0.055, -t * 0.08);
-    drawFractal(w * 0.1, h * 0.88, cs, 3, 0.055, -t * 0.06);
-    drawFractal(w * 0.9, h * 0.88, cs, 3, 0.055, t * 0.06);
+    // The title page is the book's patch of sky: only stars now (the nebula is CSS, from Blender).
+    void gx; void gy; void t; void r; void mdy;
 
     // Particles
     particles.forEach(p => {
@@ -250,54 +235,12 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       if (p.y < 0) p.y = h;
       if (p.y > h) p.y = 0;
 
-      // Mouse attraction
-      const dx = mouseX - p.x, dy = mouseY - p.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 200 && dist > 0) {
-        const force = 0.02 * (1 - dist / 200);
-        p.vx += (dx / dist) * force;
-        p.vy += (dy / dist) * force;
-      }
-      // Damping
-      p.vx *= 0.99;
-      p.vy *= 0.99;
-
-      const a = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+      const a = p.alpha * (0.55 + 0.45 * Math.sin(p.pulse));      // a star twinkles; it does not chase the cursor
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(201, 169, 110, ${a})`;
+      ctx.fillStyle = `rgba(255, 244, 225, ${a})`;
       ctx.fill();
     });
-
-    // Connection lines between nearby particles
-    ctx.lineWidth = 0.3;
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const d = dx * dx + dy * dy;
-        if (d < 12000) {
-          const a = 0.06 * (1 - d / 12000);
-          ctx.strokeStyle = `rgba(201, 169, 110, ${a})`;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Orbiting points
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI / 8) + t * 0.35;
-      const orbitR = r * 2.6 + Math.sin(t * 1.2 + i * 0.7) * 20;
-      const x = gx + orbitR * Math.cos(a);
-      const y = gy + orbitR * Math.sin(a);
-      ctx.beginPath();
-      ctx.arc(x, y, 1.2 + Math.sin(t + i) * 0.5, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(201, 169, 110, ${0.15 + 0.1 * Math.sin(t * 2 + i)})`;
-      ctx.fill();
-    }
 
     requestAnimationFrame(animate);
   }
@@ -362,7 +305,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     requestAnimationFrame(animate);
   }
 
-  window._startReadingParticles = () => { active = true; animate(); };
+  // Nothing moves behind the words while you read: the margins hold a still nebula instead (reader.css).
+  window._startReadingParticles = () => {};
+  void active; void animate;
 })();
 
 /* ═══════════════════════════════════════════════
@@ -610,6 +555,7 @@ function initObservers() {
 
     if (bestIdx === currentChapterIdx) return;
     currentChapterIdx = bestIdx;
+    starmap.light(bestIdx);
 
     const ch = chapters[bestIdx];
     if (!ch) return;
@@ -2178,6 +2124,8 @@ async function init() {
     chapters = parseTreatise(md);
     renderChapters(chapters);
     buildNavigation(chapters);
+    starmap = buildStarmap(document.getElementById('starmap'), chapters, (id) => scrollToChapter(id));
+    starmap.light(Math.max(0, currentChapterIdx));   // lit at once, before any scroll
     initObservers();
     initProgress();
     initDemos();
