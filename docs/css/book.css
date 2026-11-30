@@ -113,16 +113,16 @@
   writing-mode: vertical-rl;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: min(16px, calc(var(--w) * 0.44));
+  font-size: min(15px, calc(var(--w) * 0.41));
   line-height: 1.05;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-align: center;
   max-height: calc(var(--h) - 92px);
   overflow: hidden;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.3);  /* pressed into the cloth */
 }
-.spine.mid .spine-name { font-size: min(14px, calc(var(--w) * 0.4)); }
-.spine.long .spine-name { font-size: min(12.5px, calc(var(--w) * 0.34)); }
+.spine.mid .spine-name { font-size: min(12.5px, calc(var(--w) * 0.37)); }
+.spine.long .spine-name { font-size: min(11px, calc(var(--w) * 0.31)); }
 .spine-n {
   position: absolute;
   bottom: 8px;

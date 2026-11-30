@@ -10,7 +10,7 @@ import { headline, plainTopic, summary, WINGS } from './js/book.js';
 const { books } = JSON.parse(readFileSync(new URL('./books/manifest.json', import.meta.url), 'utf8'));
 const letters = books.reduce((s, b) => s + (b.letters || 0), 0);
 const home = { name: 'The Letterverse', path: '/' };
-const CARD = { image: '/og-image.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: `The Letterverse: a lit shelf of ${books.length} cloth-bound books` };
+const CARD = { image: '/og-image.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: `The Letterverse: its ${books.length} books as stars in a night sky, in constellations by wing` };
 const ORG = 'https://obiverse.github.io/#org';
 
 export default {

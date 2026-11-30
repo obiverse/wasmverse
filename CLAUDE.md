@@ -175,6 +175,8 @@ docs/
     marked.min.js          Markdown parser
     book.js                spineHTML / coverHTML / renderShelf / headline / summary — every book drawn from manifest.json
     adinkra.js             The Adinkra symbols, one source for cards, spines and covers
+  art/                     nebula-*.webp (Blender: tools/art/nebula.py, ship.sh) and sky-*.webp (stills of the live sky)
+  js/sky.js                The front door's sky (three.js, built from tools/sky/sky.js): stars = books, constellations = wings
   books/{id}.html          One static page per book (tools/books.mjs) — what links, crawlers and WhatsApp see
   og/{id}.jpg              Share card per book (tools/og/build.sh)
   seo.config.mjs           The site described once (SEO framework, tools/seo/); seo.lock.json dates pages by content
@@ -201,6 +203,14 @@ crates/
 3. Run `node tools/books.mjs`: writes the book's page (docs/books/{id}.html: cover, contents, opening, links), the home page's list of books, and every SEO head, sitemap.xml and llms.txt (via tools/seo.mjs). The pre-commit hook refuses stale SEO files.
 4. Run `sh tools/og/build.sh {id}` for its share card (docs/og/{id}.jpg); `sh tools/og/build.sh` rebuilds all, including the shelf card docs/og-image.jpg.
 5. That's it. The book appears on the shelf, sized by its letter count, in its wing's place. Optional manifest field `headline` overrides the page's h1/title (default: "Learn {topic} from First Principles"). The reader parses the markdown. The SW caches on first access. No precache list to maintain.
+
+## The Sky (front door art)
+
+The library as a night sky that is also a true map: each star is a book (size = letters, colour = accent), each constellation a wing, faint threads a wing's figure, gold threads the manifest's `next` paths. Point at a star to name it; click to open its page.
+- Live only where cheap: fine pointer, ≥761px, WebGL2, motion allowed, no data saver, no 2g/3g. Everyone else sees `art/sky-*.webp`, photographed from the same scene.
+- Rebuild after changing books or the scene: `(cd tools/sky && npm install && npm run build && node still.mjs)`
+- The nebula behind it is a Blender render: `Blender -b --factory-startup -P tools/art/nebula.py && sh tools/art/ship.sh`
+- Type: Literata (reading, titles, covers), Inter (interface), JetBrains Mono (code and character diagrams only).
 
 ## PWA Architecture
 

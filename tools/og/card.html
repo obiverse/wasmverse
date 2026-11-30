@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<!-- The share card (1200×630): the real shelf, drawn by docs/js/book.js. Rebuild: sh tools/og/build.sh -->
+<!-- The share cards (1200×630): the library's sky (docs/art/sky-1920.webp), or one book's cover (?book=id). Rebuild: sh tools/og/build.sh -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../docs/css/fonts.css">
 <link rel="stylesheet" href="../../docs/css/base.css">
 <link rel="stylesheet" href="../../docs/css/front.css">
 <link rel="stylesheet" href="../../docs/css/book.css">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 0%,#1a1626,#07070d 70%)}
-  .t{position:absolute;left:64px;top:52px;right:64px;display:flex;justify-content:space-between;align-items:flex-end}
-  h1{margin:0;font:900 74px/1 'Playfair Display',serif;color:#e4c98a;letter-spacing:-.01em}
-  .s{font:400 27px/1.35 'Crimson Pro',serif;color:#ddd5c4;margin-top:14px;max-width:640px}
-  .n{text-align:right;font:500 15px/1.9 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#c9a96e}
-  .n b{display:block;font:900 54px/1 'Playfair Display',serif;letter-spacing:0;color:#f0e8d8}
-  #shelf{position:absolute;left:36px;right:0;top:236px;padding:0;max-width:none}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#06060e url(../../docs/art/sky-1920.webp) 78% 50%/auto 118% no-repeat}
+  .t{position:absolute;left:70px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+  h1{margin:0;font:600 84px/.98 'Literata',serif;color:#f3ecdf;letter-spacing:-.02em;text-shadow:0 2px 40px #06060e}
+  .s{font:400 27px/1.4 'Literata',serif;color:rgba(243,236,223,.8);margin-top:22px;text-shadow:0 1px 18px #06060e}
+  .n{order:-1;font:600 22px/1 'Inter',sans-serif;color:#e4c98a;margin-bottom:22px}
+  .n b{font-weight:600}
+  #shelf{display:none}
   .shelf-caption,.plaque{display:none}
   .shelf-case{padding:18px 12px 30px;gap:0;overflow:hidden;border-radius:14px 0 0 14px;box-shadow:inset 1px 0 0 #1e1e30,inset 0 1px 0 #1e1e30,inset 0 -1px 0 #1e1e30}
   .shelf-row{width:max-content}
@@ -26,13 +26,13 @@
   #one .book3d{--bw:250px;--bh:356px;--bt:44px}
   #one .book3d-inner,#one .book3d-shadow{animation:none}
   #one .book3d-topic{font-size:30px}#one .book3d-title{font-size:16px}#one .book3d-sym{width:68px;height:68px}
-  .k{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#c9a96e;margin-bottom:18px}
-  .h{font:700 58px/1.04 'Playfair Display',serif;color:#f0e8d8;margin:0 0 16px}
-  .bn{font:italic 400 30px/1.2 'Cormorant Garamond',serif;color:color-mix(in oklab,var(--a) 70%,#f0e8d8);margin-bottom:26px}
-  .f{font:400 24px/1.3 'Crimson Pro',serif;color:#ddd5c4}.f b{color:#f0e8d8}
+  .k{font:600 20px 'Inter',sans-serif;color:#e4c98a;margin-bottom:18px}
+  .h{font:600 56px/1.05 'Literata',serif;color:#f3ecdf;letter-spacing:-.015em;margin:0 0 16px}
+  .bn{font:italic 400 28px/1.25 'Literata',serif;color:color-mix(in oklab,var(--a) 65%,#f3ecdf);margin-bottom:26px}
+  .f{font:500 22px/1.3 'Inter',sans-serif;color:rgba(243,236,223,.7)}.f b{color:#f3ecdf}
 </style></head><body>
 <div class="t"><div><h1>The Letterverse</h1><div class="s">Technology, science, money and enterprise, taught from first principles. Free, and reads offline.</div></div>
-<div class="n"><b id="n">59</b>treatises<br><span id="l">1,993</span> letters</div></div>
+<div class="n"><b id="n">59</b> treatises &middot; <span id="l">1,993</span> letters &middot; free</div></div>
 <div id="shelf" class="shelf settled"></div>
 <div id="one"><div id="cover"></div><div><div class="k">The Letterverse</div><h2 class="h" id="h"></h2><div class="bn" id="bn"></div><div class="f" id="f"></div></div></div>
 <script type="module">

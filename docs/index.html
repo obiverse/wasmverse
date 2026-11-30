@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://obiverse.github.io/wasmverse/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://obiverse.github.io/wasmverse/og-image.jpg">
-  <meta property="og:image:alt" content="The Letterverse: a lit shelf of 59 cloth-bound books">
+  <meta property="og:image:alt" content="The Letterverse: its 59 books as stars in a night sky, in constellations by wing">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="css/portal.css">
 <link rel="stylesheet" href="css/front.css">
 <link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/sky.css">
 </head>
 <body>
 
@@ -58,22 +59,21 @@
 <!-- ═══════════════════════════════════════════════
      HERO — Compact temple entrance
      ═══════════════════════════════════════════════ -->
-<section class="hero lv-hero">
-  <div class="lv-hero-text">
+<section class="sky" id="sky" aria-labelledby="sky-h">
+  <div class="sky-bg" aria-hidden="true"></div>
+  <canvas class="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-labels" aria-hidden="true"></div>
+  <div class="sky-tip" hidden></div>
+  <div class="sky-text">
     <p class="lv-eyebrow" id="lv-count">A free library &middot; reads offline</p>
-    <h1>The Letterverse</h1>
+    <h1 id="sky-h">The Letterverse</h1>
     <p class="lv-lead">Letters that teach technology, science, money and enterprise from first principles, in the manner of Euler, grounded in African life. Every letter is free, forever.</p>
     <div class="lv-ctas">
       <a class="lv-btn" href="#" id="quiz-trigger">Find your path</a>
       <a class="lv-btn-quiet" href="#library">Browse the library &rarr;</a>
     </div>
+    <p class="sky-hint">Every star is a book. The lines are the paths between them.</p>
   </div>
-  <a class="lv-letter" href="read.html?book=bitcoin#letter-1-on-barter-and-the-double-coincidence-of-wants" aria-label="Read Letter 1 of Letters on the Sovereignty of Value">
-    <span class="lv-letter-book">Letters on the Sovereignty of Value &middot; Letter 1</span>
-    <span class="lv-letter-title">On Barter and the Double Coincidence of Wants</span>
-    <span class="lv-letter-body"><em>Dear Reader,</em><br>Imagine a small village with a market square. Three people arrive on a Tuesday morning. The fisherman has a basket of fresh trout. The baker has loaves of rye bread. The cobbler has a fine pair of leather boots.</span>
-    <span class="lv-letter-go">Read this letter &rarr;</span>
-  </a>
 </section>
 
 <!-- ═══════════════════════════════════════════════
@@ -85,6 +85,23 @@
     <h2 class="lv-h2" id="shelf-h">Every book, on one shelf</h2>
   </div>
   <div id="shelf"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BEGIN HERE — one real letter, on paper
+     ═══════════════════════════════════════════════ -->
+<section class="lv-begin" aria-labelledby="lv-begin-h">
+  <div class="lv-begin-text">
+    <p class="lv-eyebrow">Begin here</p>
+    <h2 class="lv-h2" id="lv-begin-h">Every book opens with a letter to you</h2>
+    <p class="lv-lead">One idea at a time, in plain words, with a picture from a life you already know: a market, a farm, a workshop. This is the first letter of the Bitcoin book.</p>
+  </div>
+  <a class="lv-letter" href="read.html?book=bitcoin#letter-1-on-barter-and-the-double-coincidence-of-wants" aria-label="Read Letter 1 of Letters on the Sovereignty of Value">
+    <span class="lv-letter-book">Letters on the Sovereignty of Value &middot; Letter 1</span>
+    <span class="lv-letter-title">On Barter and the Double Coincidence of Wants</span>
+    <span class="lv-letter-body"><em>Dear Reader,</em><br>Imagine a small village with a market square. Three people arrive on a Tuesday morning. The fisherman has a basket of fresh trout. The baker has loaves of rye bread. The cobbler has a fine pair of leather boots.</span>
+    <span class="lv-letter-go">Read this letter &rarr;</span>
+  </a>
 </section>
 
 <!-- ═══════════════════════════════════════════════
@@ -355,6 +372,25 @@
 </div>
 
 <script type="module" src="js/library.js"></script>
+<script type="module">
+/* The live sky, only where it is cheap: a fine pointer, WebGL, motion allowed, no data saver, no slow network.
+   Everyone else keeps the still, photographed from the same scene. ?still=1 is the camera's own mode. */
+const sky = document.getElementById('sky');
+const still = new URLSearchParams(location.search).has('still');
+const net = navigator.connection || {};
+const cheap = still || (matchMedia('(pointer: fine) and (min-width: 761px)').matches
+  && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  && !net.saveData && !/(^|-)(2g|3g)$/.test(net.effectiveType || '')
+  && !!document.createElement('canvas').getContext('webgl2'));
+if (still) { sky.classList.add('still-shot'); document.documentElement.classList.add('still-page'); }
+if (cheap) (window.requestIdleCallback || setTimeout)(async () => {
+  try {
+    const [{ mountSky }, manifest] = await Promise.all([import('./js/sky.js'), fetch('books/manifest.json').then(r => r.json())]);
+    mountSky(sky, manifest, { still });
+    sky.classList.add('live');
+  } catch {}
+});
+</script>
 <script type="module">
 import { mountRace } from './js/race.js';
 const race = document.getElementById('race');
