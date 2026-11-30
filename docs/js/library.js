@@ -15,6 +15,8 @@ import { drawAfricanBackground } from './african-patterns.js';
 import { generateCertificate } from './certificate.js';
 import * as idb from './idb.js';
 import * as nostr from './nostr-shell.js';
+import { adinkraSVGs } from './adinkra.js';
+import { renderShelf, plainTopic } from './book.js';
 
 const [euler] = await Promise.all([boot(), nostr.restoreSession()]);
 applyTheme();
@@ -112,18 +114,7 @@ function getLastReadBook() {
   animate();
 })();
 
-/* ═══════════════════════════════════════════════
-   ADINKRA SYMBOLS — Static SVGs for card identity
-   ═══════════════════════════════════════════════ */
-const adinkraSVGs = {
-  nsoromma: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="8"/><line x1="20" y1="4" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="36"/><line x1="4" y1="20" x2="12" y2="20"/><line x1="28" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="14.3" y2="14.3"/><line x1="25.7" y1="25.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="25.7" y2="14.3"/><line x1="14.3" y1="25.7" x2="8.7" y2="31.3"/></svg>`,
-  sankofa: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 6 C30 6 34 14 34 20 C34 28 28 34 20 34 C12 34 6 28 6 20"/><path d="M6 20 C6 14 10 10 14 10"/><circle cx="14" cy="10" r="2.5" fill="currentColor"/></svg>`,
-  dwennimmen: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 8 C14 8 8 12 8 20 C8 24 10 26 14 26"/><path d="M20 8 C26 8 32 12 32 20 C32 24 30 26 26 26"/><path d="M20 32 C14 32 8 28 8 20"/><path d="M20 32 C26 32 32 28 32 20"/><line x1="20" y1="6" x2="20" y2="34"/></svg>`,
-  ananse: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="16"/><line x1="20" y1="4" x2="20" y2="36"/><line x1="4" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="8.7" y2="31.3"/></svg>`,
-  funtun: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 6 A14 14 0 0 1 20 34"/><path d="M20 6 A14 14 0 0 0 20 34"/><circle cx="20" cy="13" r="3"/><circle cx="20" cy="27" r="3"/></svg>`,
-  fawohodie: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="14"/><line x1="20" y1="6" x2="20" y2="34"/><line x1="6" y1="20" x2="34" y2="20"/><circle cx="20" cy="20" r="5"/><path d="M15 12 L20 6 L25 12"/><path d="M15 28 L20 34 L25 28"/><path d="M12 15 L6 20 L12 25"/><path d="M28 15 L34 20 L28 25"/></svg>`,
-  matemasie: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14 C8 10 12 8 16 8 C20 8 20 12 20 14 C20 12 20 8 24 8 C28 8 32 10 32 14 C32 18 28 20 20 20 C12 20 8 18 8 14Z"/><path d="M8 26 C8 22 12 20 16 20 C20 20 20 24 20 26 C20 24 20 20 24 20 C28 20 32 22 32 26 C32 30 28 32 20 32 C12 32 8 30 8 26Z"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/><circle cx="26" cy="14" r="1.5" fill="currentColor"/><circle cx="14" cy="26" r="1.5" fill="currentColor"/><circle cx="26" cy="26" r="1.5" fill="currentColor"/></svg>`,
-};
+/* Adinkra symbols live in ./adinkra.js */
 
 /* ═══════════════════════════════════════════════
    COMPASS PATH FILTERING
@@ -472,12 +463,12 @@ async function loadLibrary() {
         <div class="card-header" style="color:${book.accent || '#c9a96e'}">
           <div class="card-symbol">${symbol}</div>
           <div class="card-header-right">
-            ${book.topic ? `<div class="card-topic" style="color:${book.accent || '#c9a96e'}">${book.topic}</div>` : ''}
             ${pctLabel ? `<div class="card-pct">${pctLabel}</div>` : ''}
           </div>
         </div>
         <div class="card-body">
-          <div class="card-title">${book.title}</div>
+          <div class="card-title">${plainTopic(book)}</div>
+          <div class="card-book">${book.title}</div>
           ${book.description ? `<div class="card-desc">${book.description}</div>` : ''}
           <div class="card-meta">
             <strong>${book.letters}</strong> letters &middot;
@@ -488,6 +479,9 @@ async function loadLibrary() {
 
       grid.appendChild(card);
     });
+
+    const shelf = document.getElementById('shelf');
+    if (shelf) renderShelf(shelf, manifest, { isStarted: id => getProgress(id).chaptersRead > 0 });
 
     initCardReveal();
     initContinueBanner(manifest);

@@ -9,6 +9,7 @@ import * as idb    from './idb.js';
 import * as nostr  from './nostr-shell.js';
 import * as portal from './portal.js';
 import { openConnectOverlay, wireLightningLinks } from './connect.js';
+import { coverHTML, tiltCover, plainTopic } from './book.js';
 
 // Boot euler WASM + restore nostr session (parallel — both are async)
 const [euler] = await Promise.all([boot(), nostr.restoreSession()]);
@@ -1292,8 +1293,9 @@ function saveReadingProgress(chaptersRead, totalChapters) {
     idb.markLetterRead(currentBookId, ch.id, scrollPct); // fire-and-forget
   }
 
-  // First letter completed — offer sovereign identity if not connected
-  if (chaptersRead === 1 && !_sovereignPromptShown && !nostr.isConnected()) {
+  // Chapter 1 is the Preface: entering chapter 3 means Letter 1 is finished.
+  // Only then is there something worth keeping — offer sign-in, once per device.
+  if (chaptersRead === 3 && !_sovereignPromptShown && !nostr.isConnected()) {
     _sovereignPromptShown = true;
     _showSovereignPrompt();
   }
@@ -1307,7 +1309,7 @@ function saveReadingProgress(chaptersRead, totalChapters) {
   // Book complete — publish attestation once
   if (chaptersRead === totalChapters && nostr.isConnected() && !_attestationPublished) {
     _attestationPublished = true;
-    const bookTitle = document.title.split('—')[0]?.trim() || currentBookId;
+    const bookTitle = document.documentElement.dataset.bookTitle || currentBookId;
     nostr.publishAttestation(currentBookId, totalChapters, bookTitle);
     _showAttestationMoment(totalChapters, bookTitle);
   }
@@ -1317,13 +1319,13 @@ function saveReadingProgress(chaptersRead, totalChapters) {
 
 function _showSovereignPrompt() {
   // Don't show if already dismissed this session
-  if (sessionStorage.getItem('lv-sovereign-prompt-dismissed')) return;
+  if (localStorage.getItem('lv-sovereign-prompt-dismissed')) return;
 
   const bar = document.createElement('div');
   bar.className = 'sovereign-prompt';
   bar.innerHTML =
-    'You\'ve completed Letter\u00A01. This progress lives only on this device. ' +
-    '<button class="sovereign-prompt-btn">Connect wallet to make it permanent</button>' +
+    'You finished your first letter. Your place is saved on this device. ' +
+    '<button class="sovereign-prompt-btn">Keep it on every device</button>' +
     '<button class="sovereign-prompt-close" aria-label="Dismiss">\u00D7</button>';
 
   bar.querySelector('.sovereign-prompt-btn').addEventListener('click', () => {
@@ -1332,7 +1334,7 @@ function _showSovereignPrompt() {
     window.open('index.html', '_blank');
   });
   bar.querySelector('.sovereign-prompt-close').addEventListener('click', () => {
-    sessionStorage.setItem('lv-sovereign-prompt-dismissed', '1');
+    localStorage.setItem('lv-sovereign-prompt-dismissed', '1');
     bar.remove();
   });
 
@@ -2085,7 +2087,15 @@ async function init() {
     document.getElementById('hero-title').textContent = book.title;
     document.getElementById('hero-subtitle').textContent = book.subtitle;
     document.getElementById('hero-manner').textContent = book.manner;
-    document.title = book.title;
+    document.getElementById('hero-eyebrow').textContent = `The ${book.category} wing`;
+    document.getElementById('hero-desc').textContent = book.description || '';
+    document.getElementById('hero-facts').innerHTML =
+      `<b>${book.letters}</b> letters <span>&middot;</span> <b>${book.parts}</b> parts <span>&middot;</span> free, and reads offline`;
+    const coverStage = document.getElementById('hero-cover');
+    coverStage.innerHTML = coverHTML(book);
+    tiltCover(document.getElementById('hero'));
+    document.title = `${plainTopic(book)}: ${book.title} — The Letterverse`;
+    document.documentElement.dataset.bookTitle = book.title; // the attestation names the book exactly
 
     // SEO: update meta tags for this book
     const pageUrl = window.location.href;

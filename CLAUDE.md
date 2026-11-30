@@ -166,12 +166,15 @@ docs/
     reader.css             Reader page styles
     search.css             Global search modal
     theme-toggle.css       Theme switcher
+    book.css               Books as objects: lit cloth spines, the shelf, the 3D cover
   js/
     library.js             Hub logic (cards, filtering, canvas animations)
     reader.js              Reader logic (sidebar, scrollspy, chapters, demos)
     search.js              Global Cmd+K search (Euler TF-IDF)
     theme-global.js        Dark/light/system theme toggle
     marked.min.js          Markdown parser
+    book.js                spineHTML / coverHTML / renderShelf — every book drawn from manifest.json
+    adinkra.js             The Adinkra symbols, one source for cards, spines and covers
   euler-shell.js           Wasm↔JS bridge (boot, persist, theme, typography)
   pwa.js                   PWA install, offline awareness
   sw.js                    Service worker (network-first, cache as backup)
@@ -192,7 +195,8 @@ crates/
 
 1. Write `docs/books/{id}.md` following the heading format
 2. Add entry to `docs/books/manifest.json` with: id, title, subtitle, manner, file, symbol, accent, letters, parts, category, description
-3. That's it. The hub reads from manifest.json. The reader parses the markdown. The SW caches on first access. No precache list to maintain.
+3. Run `sh tools/og/build.sh` to refresh the share card (docs/og-image.png shows the real shelf)
+4. That's it. The hub reads from manifest.json; the book appears on the shelf, sized by its letter count, in its wing's place. The reader parses the markdown. The SW caches on first access. No precache list to maintain.
 
 ## PWA Architecture
 

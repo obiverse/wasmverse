@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- The share card (1200×630): the real shelf, drawn by docs/js/book.js. Rebuild: sh tools/og/build.sh -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Crimson+Pro:wght@400&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@700;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../docs/css/base.css">
+<link rel="stylesheet" href="../../docs/css/front.css">
+<link rel="stylesheet" href="../../docs/css/book.css">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 0%,#1a1626,#07070d 70%)}
+  .t{position:absolute;left:64px;top:52px;right:64px;display:flex;justify-content:space-between;align-items:flex-end}
+  h1{margin:0;font:900 74px/1 'Playfair Display',serif;color:#e4c98a;letter-spacing:-.01em}
+  .s{font:400 27px/1.35 'Crimson Pro',serif;color:#ddd5c4;margin-top:14px;max-width:640px}
+  .n{text-align:right;font:500 15px/1.9 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#c9a96e}
+  .n b{display:block;font:900 54px/1 'Playfair Display',serif;letter-spacing:0;color:#f0e8d8}
+  #shelf{position:absolute;left:36px;right:0;top:236px;padding:0;max-width:none}
+  .shelf-caption,.plaque{display:none}
+  .shelf-case{padding:18px 12px 30px;gap:0;overflow:hidden;border-radius:14px 0 0 14px;box-shadow:inset 1px 0 0 #1e1e30,inset 0 1px 0 #1e1e30,inset 0 -1px 0 #1e1e30}
+  .shelf-row{width:max-content}
+  .shelf-books{min-height:0}
+  .spine{animation:none!important}
+</style></head><body>
+<div class="t"><div><h1>The Letterverse</h1><div class="s">Technology, science, money and enterprise, taught from first principles. Free, and reads offline.</div></div>
+<div class="n"><b id="n">59</b>treatises<br><span id="l">1,993</span> letters</div></div>
+<div id="shelf" class="shelf settled"></div>
+<script type="module">
+import { renderShelf } from '../../docs/js/book.js';
+const m = await (await fetch('../../docs/books/manifest.json')).json();
+const box = document.getElementById('shelf');
+renderShelf(box, m);
+// one row, as many books as fit: a glimpse of the library, not all of it
+const row = box.querySelector('.shelf-books');
+box.querySelectorAll('.shelf-row:not(:first-child)').forEach(r => { while (r.querySelector('.shelf-books').firstChild) row.appendChild(r.querySelector('.shelf-books').firstChild); r.remove(); });
+document.getElementById('n').textContent = m.books.length;
+document.getElementById('l').textContent = m.books.reduce((s, b) => s + b.letters, 0).toLocaleString('en');
+document.body.dataset.ready = 1;
+</script></body></html>

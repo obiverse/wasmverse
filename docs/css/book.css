@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════
+   BOOK — cloth, foil, wood and one key light.
+   Lit like a Blender scene: key light upper-left, a soft fill,
+   contact shadows where things touch. Pure CSS, no images.
+   Shared by index.html (the shelf) and read.html (the cover).
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --foil: #f0d99c;
+  --foil-dim: rgba(240, 217, 156, 0.72);
+  --wood-top: #7a5634;
+  --wood-face: #4a321d;
+  --wood-edge: #2b1c10;
+}
+
+/* ── the shelf ─────────────────────────────────── */
+.shelf {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 5vh, 3.5rem);
+}
+.shelf-head { max-width: 1180px; margin: 0 auto 1.6rem; padding: 0 clamp(0.5rem, 2vw, 1.5rem); }
+.shelf-head .lv-h2 { margin-bottom: 0.4rem; }
+
+.shelf-case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 2.2rem 12px 4rem;
+  border-radius: 18px;
+  /* a lit niche: the spotlight falls from above onto the books */
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(240, 210, 150, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 0 0 1px var(--border);
+}
+
+.shelf-row { position: relative; }
+/* the plank: a lit top face, a front face, and the shadow it throws */
+.shelf-row::after {
+  content: '';
+  position: absolute;
+  left: -12px; right: -12px; bottom: -18px;
+  height: 18px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, var(--wood-top) 0 5px, var(--wood-face) 5px 15px, var(--wood-edge) 15px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 9px);
+  background-blend-mode: normal, overlay;
+  box-shadow: 0 14px 22px -10px rgba(0, 0, 0, 0.7);
+}
+.shelf-books {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 300px;
+}
+
+/* ── a spine: cloth over board, foil type ──────── */
+.spine {
+  --cloth: color-mix(in oklab, var(--a) 60%, #0d0904);
+  position: relative;
+  flex: 0 0 var(--w);
+  width: var(--w);
+  height: var(--h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 10px;
+  border-radius: 3px 3px 1px 1px;
+  color: var(--foil);
+  text-decoration: none;
+  background-color: var(--a);
+  background:
+    /* cylinder shading: dark edges, the key light just left of centre */
+    linear-gradient(90deg, rgba(0,0,0,.46) 0, rgba(255,255,255,.16) 18%, rgba(255,255,255,.05) 38%, rgba(0,0,0,.06) 64%, rgba(0,0,0,.5) 100%),
+    /* falloff from the top */
+    linear-gradient(180deg, rgba(255,255,255,.10), transparent 30%, rgba(0,0,0,.22)),
+    /* the weave */
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    0 8px 10px -6px rgba(0, 0, 0, 0.75),      /* contact with the plank */
+    6px 0 14px -8px rgba(0, 0, 0, 0.6);       /* the next book's shade */
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2), box-shadow 0.45s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+/* foil bands, top and bottom */
+.spine::before, .spine::after {
+  content: '';
+  position: absolute;
+  left: 3px; right: 3px;
+  height: 5px;
+  border-top: 1px solid var(--foil-dim);
+  border-bottom: 1px solid var(--foil-dim);
+  opacity: 0.8;
+}
+.spine::before { top: 6px; }
+.spine::after { bottom: 26px; }
+
+.spine-sym { width: min(20px, calc(var(--w) - 10px)); height: min(20px, calc(var(--w) - 10px)); margin-top: 10px; flex: none; }
+.spine-sym svg { width: 100%; height: 100%; display: block; stroke-width: 2; }
+.spine-name {
+  flex: 1;
+  margin: 12px 0 8px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: min(16px, calc(var(--w) * 0.44));
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-align: center;
+  max-height: calc(var(--h) - 92px);
+  overflow: hidden;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.3);  /* pressed into the cloth */
+}
+.spine.mid .spine-name { font-size: min(14px, calc(var(--w) * 0.4)); }
+.spine.long .spine-name { font-size: min(12.5px, calc(var(--w) * 0.34)); }
+.spine-n {
+  position: absolute;
+  bottom: 8px;
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--foil-dim);
+}
+/* a ribbon: you have started this one */
+.spine-ribbon {
+  position: absolute;
+  top: -16px; right: 26%;
+  width: 6px; height: 28px;
+  background: linear-gradient(90deg, #8e1d1d, #c8332b 50%, #7a1717);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  z-index: -1;
+}
+
+.spine:hover, .spine:focus-visible {
+  transform: translateY(-14px) rotate(-1.5deg);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 26px 22px -14px rgba(0,0,0,.8), 6px 0 14px -8px rgba(0,0,0,.6);
+  filter: brightness(1.12) saturate(1.05);
+  z-index: 2;
+}
+.spine:focus-visible { outline: 2px solid var(--foil); outline-offset: 3px; }
+
+/* bookends carry the wing's name on a brass plaque below the plank */
+.bookend {
+  position: relative;
+  flex: 0 0 13px;
+  height: 118px;
+  margin-right: 3px;
+  border-radius: 2px 6px 0 0;
+  background: linear-gradient(90deg, #3a3a42, #8d8d96 35%, #4c4c55 70%, #24242a);
+  box-shadow: 0 8px 10px -6px rgba(0, 0, 0, 0.75);
+}
+.shelf-books > .bookend:first-child { margin-left: 2px; }
+.plaque {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 22px);
+  white-space: nowrap;
+  padding: 3px 9px 2px;
+  border-radius: 2px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2a1e0c;
+  background: linear-gradient(180deg, #e9cf8f, #b89148);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.shelf-caption {
+  min-height: 3.2em;
+  margin: 1.6rem auto 0;
+  max-width: 1180px;
+  padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--text-dim, var(--text));
+}
+.shelf-caption b { display: block; font-family: var(--font-display); font-size: 1.35rem; }
+.shelf-caption span { color: var(--text); }
+
+/* arrival: the books slide onto the shelf, then a light passes over them */
+.shelf:not(.settled) .spine { animation: shelve 0.7s calc(var(--i) * 16ms + 0.1s) cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes shelve { from { transform: translateY(26px); opacity: 0; } }
+.shelf-case::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 236, 190, 0.10) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+}
+.shelf.lit:not(.settled) .shelf-case::after { animation: sweep 1.8s 0.9s ease-in-out both; }
+@keyframes sweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -20% 0; } }
+
+/* phones: one long shelf you swipe, a little smaller */
+.shelf-case.single { gap: 0; padding: 1.6rem 0 2.8rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.shelf-case.single::-webkit-scrollbar { display: none; }
+.shelf-case.single .shelf-row { width: max-content; padding: 0 16px; }
+.shelf-case.single .shelf-row::after { left: 0; right: 0; }
+.shelf-case.single .shelf-books { min-height: 250px; }
+.shelf-case.single .spine { height: calc(var(--h) * 0.82); }
+.shelf-case.single .spine-name { max-height: calc(var(--h) * 0.82 - 92px); }
+
+/* parchment: a lighter niche, the same wood */
+[data-theme="parchment"] .shelf-case, [data-theme="sepia"] .shelf-case, [data-theme="dawn"] .shelf-case {
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(255, 244, 214, 0.9), transparent 70%), linear-gradient(180deg, #ebe1cc, #f3ecdd);
+}
+
+/* ── a cover: a hardcover turned toward the light ── */
+.book3d {
+  --bw: 210px; --bh: 300px; --bt: 38px;
+  position: relative;
+  width: var(--bw);
+  height: var(--bh);
+  perspective: 1300px;
+  flex: none;
+}
+.book3d-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -26deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: bookFloat 7s ease-in-out infinite;
+}
+@keyframes bookFloat { 50% { translate: 0 -6px; } }
+.book3d-front, .book3d-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+}
+.book3d-front {
+  --cloth: color-mix(in oklab, var(--a) 58%, #0d0904);
+  transform: translateZ(calc(var(--bt) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 26px;
+  text-align: center;
+  color: var(--foil);
+  background-color: var(--a);
+  background:
+    /* the hinge crease near the spine */
+    linear-gradient(90deg, rgba(0,0,0,.45) 0, rgba(255,255,255,.14) 2.5%, transparent 5%, rgba(0,0,0,.28) 6.5%, rgba(255,255,255,.06) 8%, transparent 11%),
+    /* key light, upper left */
+    radial-gradient(ellipse 90% 70% at 20% 0%, rgba(255,255,255,.18), transparent 60%),
+    linear-gradient(180deg, transparent 55%, rgba(0,0,0,.28)),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+/* a foil frame stamped into the board */
+.book3d-front::before {
+  content: '';
+  position: absolute;
+  inset: 13px 13px 13px 24px;
+  border: 1px solid var(--foil-dim);
+  outline: 1px solid rgba(240, 217, 156, 0.28);
+  outline-offset: -5px;
+  pointer-events: none;
+}
+.book3d-sym { width: 58px; height: 58px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
+.book3d-sym svg { width: 100%; height: 100%; display: block; stroke-width: 1.4; }
+.book3d-topic {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.05;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+.book3d-rule { width: 40px; height: 1px; background: var(--foil-dim); }
+.book3d-title { font-family: var(--font-heading); font-style: italic; font-size: 14px; line-height: 1.3; color: var(--foil-dim); }
+.book3d-mark { position: absolute; bottom: 24px; font-family: var(--font-code); font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--foil-dim); }
+/* the page block, seen past the front edge */
+.book3d-pages {
+  position: absolute;
+  top: 4px;
+  width: calc(var(--bt) - 2px);
+  height: calc(var(--bh) - 8px);
+  transform: translateX(calc(var(--bw) - var(--bt) / 2 - 4px)) rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #f3ead6 0 1px, #d9ccb0 1px 2px, #efe5cf 2px 3px);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+}
+.book3d-back {
+  transform: translateZ(calc(var(--bt) / -2));
+  background: color-mix(in oklab, var(--a) 40%, #050302);
+}
+.book3d-shadow {
+  position: absolute;
+  left: 2%; right: -12%; bottom: -26px;
+  height: 30px;
+  background: radial-gradient(ellipse at 45% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(6px);
+  animation: shadowBreath 7s ease-in-out infinite;
+}
+@keyframes shadowBreath { 50% { transform: scaleX(0.94); opacity: 0.8; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf .spine, .book3d-inner, .book3d-shadow, .shelf-case::after { animation: none !important; }
+  .spine, .book3d-inner { transition: none; }
+}
+@media (max-width: 580px) { .shelf { padding-bottom: 0.5rem; } .shelf-caption { margin-top: 1.1rem; } }

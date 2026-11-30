@@ -33,6 +33,15 @@
     localStorage.setItem(STORE_KEY, JSON.stringify(s));
   }
 
+  // One visit per browser session. The install offer waits for the second:
+  // a first-time reader came to read, not to be asked for anything.
+  try {
+    if (!sessionStorage.getItem('lv_visit')) {
+      sessionStorage.setItem('lv_visit', '1');
+      setStore({ visits: (getStore().visits || 0) + 1 });
+    }
+  } catch {}
+
   // ── Inject Styles ───────────────────────────
   const style = document.createElement('style');
   style.textContent = `
@@ -292,6 +301,7 @@
     if (bannerEl) return;
     const s = getStore();
     if (s.installed || (s.dismissedAt && (Date.now() - s.dismissedAt) < 7 * 86400000)) return;
+    if ((s.visits || 0) < 2) return;
 
     bannerEl = document.createElement('div');
     bannerEl.className = 'pwa-banner';
