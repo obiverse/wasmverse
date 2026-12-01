@@ -207,10 +207,24 @@ export function runnable(content) {
      ```
      ```rust-solution          (optional, right after: one way to solve it)
      ```
-   Run sends the code to the Rust Playground (the same compiler as "run ↗"). Solved when it compiles,
+   Run sends the code to a real compiler: the Rust Playground for ```rust-exercise (the same as "run ↗"),
+   codapi's Go sandbox for ```go-exercise (go.dev's playground refuses browsers). Solved when it compiles,
    runs, and prints exactly the expected lines (or, with no expect, simply compiles and runs).
    Your code and what you solved stay on this device (localStorage lv-ex:<book>). */
-const PLAY = 'https://play.rust-lang.org/execute';
+const COMPILERS = {
+  rust: {
+    name: 'the Rust Playground',
+    request: (code) => ['https://play.rust-lang.org/execute', { channel: 'stable', mode: 'debug', edition: '2021', crateType: 'bin', tests: false, backtrace: false, code }],
+    result: (res) => ({ ok: !!res.success, stdout: res.stdout || '',
+      errs: (res.stderr || '').split('\n').filter((l) => !/^\s*(Compiling|Finished|Running) /.test(l)).join('\n').trim() || res.exitDetail || '' }),
+  },
+  go: {
+    name: "codapi's Go sandbox",
+    request: (code) => ['https://api.codapi.org/v1/exec', { sandbox: 'go', command: 'run', files: { '': code } }],
+    result: (res) => ({ ok: !!res.ok, stdout: res.stdout || '',
+      errs: (res.stderr || '').split('\n').filter((l) => !/^# sandbox$|run\.sh: .*not found/.test(l)).join('\n').replace(/\s*\(exit status \d+\)\s*$/, '').trim() }),
+  },
+};
 const EXKEY = (book) => `lv-ex:${book}`;
 const exLoad = (book) => { try { return JSON.parse(localStorage.getItem(EXKEY(book)) || '{}'); } catch { return {}; } };
 const exSave = (book, s) => { try { localStorage.setItem(EXKEY(book), JSON.stringify(s)); } catch {} };
@@ -219,7 +233,8 @@ const norm = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).joi
 export function exercises(content, book) {
   const store = exLoad(book);
   const counts = {};
-  content.querySelectorAll('pre > code.language-rust-exercise').forEach((code) => {
+  content.querySelectorAll('pre > code.language-rust-exercise, pre > code.language-go-exercise').forEach((code) => {
+    const lang = code.className.match(/language-(\w+)-exercise/)[1], compiler = COMPILERS[lang];
     const pre = code.parentElement, art = pre.closest('.chapter');
     const ch = art?.id || 'x'; counts[ch] = (counts[ch] || 0) + 1;
     const id = `${ch}:${counts[ch]}`;
@@ -230,7 +245,7 @@ export function exercises(content, book) {
     });
     while (body.length && !body[0].trim()) body.shift();
     const starter = body.join('\n');
-    const solPre = pre.nextElementSibling?.matches('pre') && pre.nextElementSibling.querySelector('code.language-rust-solution') ? pre.nextElementSibling : null;
+    const solPre = pre.nextElementSibling?.matches('pre') && pre.nextElementSibling.querySelector(`code.language-${lang}-solution`) ? pre.nextElementSibling : null;
     const solution = solPre ? solPre.textContent.replace(/\n$/, '') : '';
     solPre?.remove();
     const want = expect.length ? expect.join('\n') : null;
@@ -250,7 +265,7 @@ export function exercises(content, book) {
       </div>
       <p class="ex-hint-text" hidden>${esc(hint.join(' ')).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>
       <div class="ex-out" aria-live="polite" hidden></div>
-      <p class="ex-small">Runs on the Rust Playground. Your code stays on this device.</p>`;
+      <p class="ex-small">Runs on ${compiler.name}. Your code stays on this device.</p>`;
     pre.replaceWith(el);
 
     const ta = el.querySelector('.ex-code'), out = el.querySelector('.ex-out'), run = el.querySelector('.ex-run');
@@ -271,16 +286,15 @@ export function exercises(content, book) {
       show('wait', '<p>Compiling…</p>');
       try {
         const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
-        const r = await fetch(PLAY, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ channel: 'stable', mode: 'debug', edition: '2021', crateType: 'bin', tests: false, backtrace: false, code: ta.value }) });
+        const [url, payload] = compiler.request(ta.value);
+        const r = await fetch(url, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         clearTimeout(timer);
         if (!r.ok) throw new Error(r.status);
-        const res = await r.json();
-        const errs = (res.stderr || '').split('\n').filter((l) => !/^\s*(Compiling|Finished|Running) /.test(l)).join('\n').trim();
-        const stdout = res.stdout || '';
-        if (!res.success && !stdout) {
-          show('err', `<p><b>The compiler has a note for you.</b> Read it slowly: it usually says exactly what is wrong, and where.</p><pre>${esc(errs || res.exitDetail || 'It did not run.')}</pre>`);
-        } else if (!res.success) {
+        const res = compiler.result(await r.json());
+        const { errs, stdout } = res;
+        if (!res.ok && !stdout) {
+          show('err', `<p><b>The compiler has a note for you.</b> Read it slowly: it usually says exactly what is wrong, and where.</p><pre>${esc(errs || 'It did not run.')}</pre>`);
+        } else if (!res.ok) {
           show('err', `<p><b>It compiled, then stopped.</b></p><pre>${esc(stdout)}\n${esc(errs)}</pre>`);
         } else if (want !== null && norm(stdout) !== norm(want)) {
           show('off', `<p><b>It runs. Not quite the output yet.</b></p><div class="ex-cmp"><div><small>It printed</small><pre>${esc(stdout) || '(nothing)'}</pre></div><div><small>It should print</small><pre>${esc(want)}</pre></div></div>`);
@@ -290,7 +304,7 @@ export function exercises(content, book) {
           show('ok', `<p><b>Solved.</b> ${first ? 'The compiler agrees with you, and it does not flatter.' : 'Still true.'}</p>${stdout ? `<pre>${esc(stdout)}</pre>` : ''}`);
         }
       } catch (e) {
-        show('err', `<p>${navigator.onLine === false || e.name === 'TypeError' ? 'The compiler lives on the Rust Playground, and this needs a connection. Your code is kept here; run it when you are back online.' : 'The Playground did not answer in time. Try again in a moment.'}</p>`);
+        show('err', `<p>${navigator.onLine === false || e.name === 'TypeError' ? `The compiler lives on ${compiler.name}, and this needs a connection. Your code is kept here; run it when you are back online.` : 'The compiler did not answer in time. Try again in a moment.'}</p>`);
       } finally { run.disabled = false; el.classList.remove('running'); }
     }
     run.addEventListener('click', go);

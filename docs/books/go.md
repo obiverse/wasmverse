@@ -109,6 +109,51 @@ The parallel: the **proverbs of the Akan elder** are not poetry; they are *conse
 
 In the next letter we shall examine the systems Go has produced — the evidence that plain speech, at scale, builds infrastructure that ornament cannot.
 
+```go-exercise
+//! task: Write `label`, a function with one job: say what a bale is. "DWP-016 16 yards" when there is cloth; when `Yards` is zero, return "DWP-016 out of stock" at once and go no further. No ternary, no cleverness — a sentence a junior and an architect read the same way.
+//! expect: DWP-016 16 yards
+//! expect: DWP-019 out of stock
+//! hint: An early `if ... { return }` handles the empty bale; `fmt.Sprintf` writes the rest.
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func label(b Bale) string { panic("not yet") }
+
+func main() {
+	fmt.Println(label(Bale{SKU: "DWP-016", Yards: 16}))
+	fmt.Println(label(Bale{SKU: "DWP-019"}))
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func label(b Bale) string {
+	if b.Yards == 0 {
+		return b.SKU + " out of stock"
+	}
+	return fmt.Sprintf("%s %d yards", b.SKU, b.Yards)
+}
+
+func main() {
+	fmt.Println(label(Bale{SKU: "DWP-016", Yards: 16}))
+	fmt.Println(label(Bale{SKU: "DWP-019"}))
+}
+```
+
 ---
 
 ### Letter 2: On the Systems Go Built
@@ -168,6 +213,84 @@ For the African builder, this matters in a specific way: the tools you depend on
 For application development, Go is also a contender. It is not the most popular choice for CRUD web apps (where Django, Rails, and Node frameworks have more momentum), but for *services* — APIs, workers, processing pipelines, system daemons — it is among the most productive choices, particularly when scale is anticipated.
 
 In the next letter we shall examine the **toolchain** — the tools that ship with Go and that enforce the language's discipline mechanically.
+
+```go-exercise
+//! task: The load-bearing pieces of the cloud are written in Go, and most of them begin as this: a stream of lines, a count. Write `countByStatus`: each line of a server's log is "METHOD PATH STATUS"; return how many lines carried each status. `main` already prints the counts in sorted order.
+//! expect: 200 3
+//! expect: 404 1
+//! expect: 500 1
+//! hint: `strings.Fields` splits a line on its spaces; the status is the third field, and a map from status to count does the rest.
+package main
+
+import (
+	"fmt"
+	"sort"
+)
+
+var log = []string{
+	"GET /bales 200",
+	"GET /bales/DWP-016 200",
+	"POST /orders 500",
+	"GET /bales/DWP-099 404",
+	"GET /health 200",
+}
+
+func countByStatus(lines []string) map[string]int { panic("not yet") }
+
+func main() {
+	counts := countByStatus(log)
+	statuses := make([]string, 0, len(counts))
+	for s := range counts {
+		statuses = append(statuses, s)
+	}
+	sort.Strings(statuses)
+	for _, s := range statuses {
+		fmt.Println(s, counts[s])
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"sort"
+	"strings"
+)
+
+var log = []string{
+	"GET /bales 200",
+	"GET /bales/DWP-016 200",
+	"POST /orders 500",
+	"GET /bales/DWP-099 404",
+	"GET /health 200",
+}
+
+func countByStatus(lines []string) map[string]int {
+	counts := make(map[string]int)
+	for _, line := range lines {
+		fields := strings.Fields(line)
+		if len(fields) < 3 {
+			continue
+		}
+		counts[fields[2]]++
+	}
+	return counts
+}
+
+func main() {
+	counts := countByStatus(log)
+	statuses := make([]string, 0, len(counts))
+	for s := range counts {
+		statuses = append(statuses, s)
+	}
+	sort.Strings(statuses)
+	for _, s := range statuses {
+		fmt.Println(s, counts[s])
+	}
+}
+```
 
 ---
 
@@ -233,6 +356,50 @@ This structure is not mandated, but it has become the de facto standard. When yo
 The parallel: in the **disciplined Tswana cattle kraal**, the placement of every gate, every trough, every shelter follows a pattern handed down for centuries. A herder visiting from another village can find his way to the morning's milk in any kraal of any village. He does not need to be guided. The pattern is the shared language. Go's tooling and conventions are the digital kraal: a structure shared across every project; a new arrival finds her way immediately.
 
 This concludes Part I. In Part II we shall begin the language itself — types, functions, structs, interfaces — that compose into the Go we have praised.
+
+```go-exercise
+//! task: `gofmt` has settled your brackets and `go vet` will check your format verbs; the one thing the toolchain cannot write is what a `Bale` says of itself. In `aminata-shop/internal/stock`, give `Bale` a `String() string` method so that `fmt.Println(bale)` reads "DWP-016 (16 yards)" instead of the bare struct.
+//! expect: DWP-016 (16 yards)
+//! expect: DWP-017 (12 yards)
+//! hint: `fmt` looks for a method named exactly `String() string` on the value it prints — the `fmt.Stringer` interface — and uses it for `%v` and `Println`.
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func main() {
+	stock := []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-017", Yards: 12}}
+	for _, b := range stock {
+		fmt.Println(b)
+	}
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func (b Bale) String() string {
+	return fmt.Sprintf("%s (%d yards)", b.SKU, b.Yards)
+}
+
+func main() {
+	stock := []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-017", Yards: 12}}
+	for _, b := range stock {
+		fmt.Println(b)
+	}
+}
+```
 
 ---
 
@@ -324,6 +491,51 @@ The discipline of Go variables:
 
 **Use blank identifier `_` to ignore values you do not need.** `_, err := f()` says "I want only the error."
 
+```go-exercise
+//! task: Aminata prices her cloth in CFA francs, and `CFA` is its own type, not a bare `int64`. Complete `total`: the price of `yards` of cloth at `perYard`. The compiler refuses `yards * perYard` as written — an `int` is not a `CFA` — so convert first, explicitly, as the strict compiler asks.
+//! expect: 16 yards at 7500 CFA = 120000 CFA
+//! hint: `CFA(yards)` makes an `int` into a `CFA`; then two values of the same type may multiply.
+package main
+
+import "fmt"
+
+type CFA int64
+
+const perYard CFA = 7500
+
+func (c CFA) String() string { return fmt.Sprintf("%d CFA", int64(c)) }
+
+func total(yards int, price CFA) CFA {
+	return yards * price
+}
+
+func main() {
+	yards := 16
+	fmt.Printf("%d yards at %v = %v\n", yards, perYard, total(yards, perYard))
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type CFA int64
+
+const perYard CFA = 7500
+
+func (c CFA) String() string { return fmt.Sprintf("%d CFA", int64(c)) }
+
+func total(yards int, price CFA) CFA {
+	return CFA(yards) * price
+}
+
+func main() {
+	yards := 16
+	fmt.Printf("%d yards at %v = %v\n", yards, perYard, total(yards, perYard))
+}
+```
+
 ---
 
 ### Letter 5: On Functions, Methods, and Receivers
@@ -413,6 +625,65 @@ fmt.Println(dog.Name)      // "Rex" — promoted field
 
 This is *composition*, not inheritance. There is no method overriding; the embedded methods are simply available. To customize behavior, define a method on the outer type that shadows the inner's.
 
+```go-exercise
+//! task: `AddYards` is meant to change the bale, yet after `bale.AddYards(10)` the bale still has 16 yards and is still not large. The method receives a copy. Fix the receiver so the method works on the original, and leave `IsLarge` as it is — it reads, it need not write.
+//! expect: false
+//! expect: 26
+//! expect: true
+//! hint: A value receiver `(b Bale)` gets a copy; a pointer receiver `(b *Bale)` gets the address of the caller's bale.
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func (b Bale) IsLarge() bool {
+	return b.Yards > 20
+}
+
+func (b Bale) AddYards(n int) {
+	b.Yards += n
+}
+
+func main() {
+	bale := Bale{SKU: "DWP-016", Yards: 16}
+	fmt.Println(bale.IsLarge())
+	bale.AddYards(10)
+	fmt.Println(bale.Yards)
+	fmt.Println(bale.IsLarge())
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func (b Bale) IsLarge() bool {
+	return b.Yards > 20
+}
+
+func (b *Bale) AddYards(n int) {
+	b.Yards += n
+}
+
+func main() {
+	bale := Bale{SKU: "DWP-016", Yards: 16}
+	fmt.Println(bale.IsLarge())
+	bale.AddYards(10)
+	fmt.Println(bale.Yards)
+	fmt.Println(bale.IsLarge())
+}
+```
+
 ---
 
 ### Letter 6: On Structs and Plain Data
@@ -473,6 +744,81 @@ fmt.Println(bale.Yards)   // 14
 ```
 
 The `&bale` takes the address; the function receives a pointer; modifications affect the original.
+
+```go-exercise
+//! task: A `Trader` is plain data: a name and, embedded, the `Stall` she trades from. Write `NewTrader` as a composite literal — no constructor ceremony, just the shape — so that Aminata's card reads from the promoted `Address` method and `%+v` shows every field, including the ones left at their zero value.
+//! expect: Aminata — Adjamé, stall 14
+//! expect: {Name:Aminata Stall:{Market:Adjamé Number:14} Debt:0}
+//! hint: The embedded field is named after its type: `Trader{Name: name, Stall: Stall{Market: market, Number: number}}`.
+package main
+
+import "fmt"
+
+type Stall struct {
+	Market string
+	Number string
+}
+
+func (s Stall) Address() string {
+	return s.Market + ", stall " + s.Number
+}
+
+type Trader struct {
+	Name string
+	Stall
+	Debt int // CFA, owed to the cloth wholesaler
+}
+
+func (t Trader) Card() string {
+	return t.Name + " — " + t.Address()
+}
+
+func NewTrader(name, market, number string) Trader { panic("not yet") }
+
+func main() {
+	aminata := NewTrader("Aminata", "Adjamé", "14")
+	fmt.Println(aminata.Card())
+	fmt.Printf("%+v\n", aminata)
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Stall struct {
+	Market string
+	Number string
+}
+
+func (s Stall) Address() string {
+	return s.Market + ", stall " + s.Number
+}
+
+type Trader struct {
+	Name string
+	Stall
+	Debt int // CFA, owed to the cloth wholesaler
+}
+
+func (t Trader) Card() string {
+	return t.Name + " — " + t.Address()
+}
+
+func NewTrader(name, market, number string) Trader {
+	return Trader{
+		Name:  name,
+		Stall: Stall{Market: market, Number: number},
+	}
+}
+
+func main() {
+	aminata := NewTrader("Aminata", "Adjamé", "14")
+	fmt.Println(aminata.Card())
+	fmt.Printf("%+v\n", aminata)
+}
+```
 
 ---
 
@@ -558,6 +904,68 @@ Use generics when interfaces are insufficient (i.e., when you need *type relatio
 
 The parallel: in **traditional African pottery**, the wheel is not specialized to one shape. The same wheel, the same hands, can produce a water pot, a cooking pot, an oil jar, a storage jar. The *technique* — the throwing, the shaping, the firing — is the interface; the *vessel* — what kind of pot — is the implementation. Any potter who has the technique can produce any vessel her customer needs. Go's interfaces work this way: define the technique; any type with the technique satisfies; specialization happens at the type level.
 
+```go-exercise
+//! task: At Aminata's stall a customer may pay by Orange Money or in notes. `Payer` asks for one technique — `Pay(amount int) string` — and `OrangeMoney` already has it. `Cash` does not, so the compiler refuses to put it in the list. Give `Cash` the method; say nothing else — there is no `implements` to write.
+//! expect: Orange Money 0708123456: 120000 CFA sent
+//! expect: Cash: 120000 CFA counted
+//! hint: Satisfaction is implicit: the moment `Cash` has a `Pay` with the right signature, it is a `Payer`.
+package main
+
+import "fmt"
+
+type Payer interface {
+	Pay(amount int) string
+}
+
+type OrangeMoney struct {
+	Phone string
+}
+
+func (o OrangeMoney) Pay(amount int) string {
+	return fmt.Sprintf("Orange Money %s: %d CFA sent", o.Phone, amount)
+}
+
+type Cash struct{}
+
+func main() {
+	payers := []Payer{OrangeMoney{Phone: "0708123456"}, Cash{}}
+	for _, p := range payers {
+		fmt.Println(p.Pay(120000))
+	}
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Payer interface {
+	Pay(amount int) string
+}
+
+type OrangeMoney struct {
+	Phone string
+}
+
+func (o OrangeMoney) Pay(amount int) string {
+	return fmt.Sprintf("Orange Money %s: %d CFA sent", o.Phone, amount)
+}
+
+type Cash struct{}
+
+func (Cash) Pay(amount int) string {
+	return fmt.Sprintf("Cash: %d CFA counted", amount)
+}
+
+func main() {
+	payers := []Payer{OrangeMoney{Phone: "0708123456"}, Cash{}}
+	for _, p := range payers {
+		fmt.Println(p.Pay(120000))
+	}
+}
+```
+
 ---
 
 ### Letter 8: On Errors as Values, Not Exceptions
@@ -642,6 +1050,119 @@ The parallel: a **traditional Mali grain merchant** does not hide a defect when 
 
 This concludes Part II. We have the language: types, functions, structs, interfaces, errors. In Part III we shall examine Go's most distinctive contribution: concurrency.
 
+```go-exercise
+//! task: The Mali grain merchant shows the stones in the bag; `load` hides them. It adds its context with `%v`, which flattens the `*ValidationError` into text, so the caller's `errors.As` can no longer find it. Wrap the error instead, so the message still reads the same and the defect is still in the bag.
+//! expect: DWP-016 ok
+//! expect: loading DWP-019: yards: must be positive
+//! expect: validation failed on: yards
+//! hint: The verb that wraps is `%w`; it keeps the original error reachable through `errors.Is`, `errors.As` and `errors.Unwrap`.
+package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+type ValidationError struct {
+	Field  string
+	Reason string
+}
+
+func (e *ValidationError) Error() string {
+	return fmt.Sprintf("%s: %s", e.Field, e.Reason)
+}
+
+func check(b Bale) error {
+	if b.Yards <= 0 {
+		return &ValidationError{Field: "yards", Reason: "must be positive"}
+	}
+	return nil
+}
+
+func load(b Bale) error {
+	if err := check(b); err != nil {
+		return fmt.Errorf("loading %s: %v", b.SKU, err)
+	}
+	fmt.Println(b.SKU, "ok")
+	return nil
+}
+
+func main() {
+	for _, b := range []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-019"}} {
+		err := load(b)
+		if err == nil {
+			continue
+		}
+		fmt.Println(err)
+		var verr *ValidationError
+		if errors.As(err, &verr) {
+			fmt.Println("validation failed on:", verr.Field)
+		} else {
+			fmt.Println("the stones were hidden")
+		}
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+type ValidationError struct {
+	Field  string
+	Reason string
+}
+
+func (e *ValidationError) Error() string {
+	return fmt.Sprintf("%s: %s", e.Field, e.Reason)
+}
+
+func check(b Bale) error {
+	if b.Yards <= 0 {
+		return &ValidationError{Field: "yards", Reason: "must be positive"}
+	}
+	return nil
+}
+
+func load(b Bale) error {
+	if err := check(b); err != nil {
+		return fmt.Errorf("loading %s: %w", b.SKU, err)
+	}
+	fmt.Println(b.SKU, "ok")
+	return nil
+}
+
+func main() {
+	for _, b := range []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-019"}} {
+		err := load(b)
+		if err == nil {
+			continue
+		}
+		fmt.Println(err)
+		var verr *ValidationError
+		if errors.As(err, &verr) {
+			fmt.Println("validation failed on:", verr.Field)
+		} else {
+			fmt.Println("the stones were hidden")
+		}
+	}
+}
+```
+
 ---
 
 ## Part III: Concurrency — Go's Crown
@@ -714,6 +1235,82 @@ func main() {
 The WaitGroup is a counter. `Add(1)` increments; `Done()` decrements; `Wait()` blocks until zero. The `defer wg.Done()` ensures the counter decrements even if the goroutine panics.
 
 A subtle but important point: the loop variable `b` is captured by the closure. In old Go (pre‑1.22), you had to pass `b` as an argument to the goroutine (as shown above) to avoid all goroutines seeing the final value. In Go 1.22+, the loop variable is scoped to each iteration, so the explicit pass is no longer required for correctness — but it remains good practice for clarity.
+
+```go-exercise
+//! task: Three bales, three seconds in sequence — or one second, side by side. Write `fanOut`: process every bale in its own goroutine, writing each result into its own slot of `out`, and wait for all of them with a `sync.WaitGroup` before returning. You will need to import "sync". `main` sorts the lines, so the order in which the goroutines finish does not matter.
+//! expect: DWP-016: 16 yards
+//! expect: DWP-017: 12 yards
+//! expect: DWP-018: 8 yards
+//! hint: `wg.Add(1)` before each `go`, `defer wg.Done()` first thing inside, `wg.Wait()` after the loop; pass `i` and `b` into the goroutine as arguments.
+package main
+
+import (
+	"fmt"
+	"sort"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func processBale(b Bale) string {
+	return fmt.Sprintf("%s: %d yards", b.SKU, b.Yards)
+}
+
+func fanOut(bales []Bale) []string { panic("not yet") }
+
+func main() {
+	bales := []Bale{{"DWP-016", 16}, {"DWP-017", 12}, {"DWP-018", 8}}
+	out := fanOut(bales)
+	sort.Strings(out)
+	for _, line := range out {
+		fmt.Println(line)
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"sort"
+	"sync"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func processBale(b Bale) string {
+	return fmt.Sprintf("%s: %d yards", b.SKU, b.Yards)
+}
+
+func fanOut(bales []Bale) []string {
+	var wg sync.WaitGroup
+	out := make([]string, len(bales))
+	for i, b := range bales {
+		wg.Add(1)
+		go func(i int, bale Bale) {
+			defer wg.Done()
+			out[i] = processBale(bale)
+		}(i, b)
+	}
+	wg.Wait()
+	return out
+}
+
+func main() {
+	bales := []Bale{{"DWP-016", 16}, {"DWP-017", 12}, {"DWP-018", 8}}
+	out := fanOut(bales)
+	sort.Strings(out)
+	for _, line := range out {
+		fmt.Println(line)
+	}
+}
+```
 
 ---
 
@@ -794,6 +1391,79 @@ This pattern — *producers, queue, workers, results queue* — is the bread and
 The philosophy behind channels traces back to Tony Hoare's 1978 paper **Communicating Sequential Processes** (CSP). The idea: model a concurrent system as independent processes that communicate only through messages, not shared memory. CSP avoided the classic concurrent bugs (race conditions, deadlocks on shared state) by structurally preventing them. Go is the most successful production language built on CSP principles.
 
 The parallel: the **trans‑Saharan caravan system** worked on CSP principles. Each caravan was an independent unit. They communicated through *messages* — letters, sealed pouches, oral instructions — passed at established meeting points. No caravan shared its inventory with another; each had its own, and the exchanges happened through deliberate, named events. The system scaled across thousands of miles of unmarked desert because the units were independent and the communication was explicit. Goroutines and channels are this discipline in software.
+
+```go-exercise
+//! task: A caravan loads the bales into a buffered channel; the warehouse receives them with `range` and keeps the tally. Run it and the program dies: "all goroutines are asleep". The caravan never said it was finished, so the warehouse waits at the meeting point forever. Add the one line that ends the conversation.
+//! expect: bales: 3
+//! expect: total: 36 yards
+//! hint: `range` over a channel stops only when the channel is closed; the sender closes it when there is nothing more to send.
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func caravan(bales []Bale, jobs chan<- Bale) {
+	for _, b := range bales {
+		jobs <- b
+	}
+}
+
+func warehouse(jobs <-chan Bale) (count, yards int) {
+	for b := range jobs {
+		count++
+		yards += b.Yards
+	}
+	return
+}
+
+func main() {
+	bales := []Bale{{"DWP-016", 16}, {"DWP-017", 12}, {"DWP-018", 8}}
+	jobs := make(chan Bale, 2)
+	go caravan(bales, jobs)
+	count, yards := warehouse(jobs)
+	fmt.Println("bales:", count)
+	fmt.Printf("total: %d yards\n", yards)
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+func caravan(bales []Bale, jobs chan<- Bale) {
+	for _, b := range bales {
+		jobs <- b
+	}
+	close(jobs)
+}
+
+func warehouse(jobs <-chan Bale) (count, yards int) {
+	for b := range jobs {
+		count++
+		yards += b.Yards
+	}
+	return
+}
+
+func main() {
+	bales := []Bale{{"DWP-016", 16}, {"DWP-017", 12}, {"DWP-018", 8}}
+	jobs := make(chan Bale, 2)
+	go caravan(bales, jobs)
+	count, yards := warehouse(jobs)
+	fmt.Println("bales:", count)
+	fmt.Printf("total: %d yards\n", yards)
+}
+```
 
 ---
 
@@ -877,6 +1547,78 @@ If the client disconnects, the request's context is cancelled. The database call
 
 This concludes Part III. We have goroutines, channels, select, and context. The full concurrency toolkit. In Part IV we shall examine the standard library — Go's batteries included.
 
+```go-exercise
+//! task: Two couriers, one message. Write `first`: a `select` over the two channels that returns "from the fast channel: " or "from the slow channel: " followed by whatever arrives — here the fast one already holds its pouch and the slow one never speaks. Then write `stopped`: report "cancelled: " and `ctx.Err()` if the context is done, or "still working" if it is not, without ever blocking.
+//! expect: from the fast channel: Bamako pouch
+//! expect: cancelled: context canceled
+//! hint: `select { case msg := <-fast: ... case msg := <-slow: ... }` takes whichever is ready; a `default` case is how a select declines to wait, and a child of a cancelled parent is already done.
+package main
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+func first(fast, slow <-chan string) string { panic("not yet") }
+
+func stopped(ctx context.Context) string { panic("not yet") }
+
+func main() {
+	fast := make(chan string, 1)
+	fast <- "Bamako pouch"
+	slow := make(chan string)
+	fmt.Println(first(fast, slow))
+
+	parent, cancel := context.WithCancel(context.Background())
+	cancel()
+	ctx, cancelChild := context.WithTimeout(parent, time.Hour)
+	defer cancelChild()
+	fmt.Println(stopped(ctx))
+}
+```
+
+```go-solution
+package main
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+func first(fast, slow <-chan string) string {
+	select {
+	case msg := <-fast:
+		return "from the fast channel: " + msg
+	case msg := <-slow:
+		return "from the slow channel: " + msg
+	}
+}
+
+func stopped(ctx context.Context) string {
+	select {
+	case <-ctx.Done():
+		return "cancelled: " + ctx.Err().Error()
+	default:
+		return "still working"
+	}
+}
+
+func main() {
+	fast := make(chan string, 1)
+	fast <- "Bamako pouch"
+	slow := make(chan string)
+	fmt.Println(first(fast, slow))
+
+	parent, cancel := context.WithCancel(context.Background())
+	cancel()
+	ctx, cancelChild := context.WithTimeout(parent, time.Hour)
+	defer cancelChild()
+	fmt.Println(stopped(ctx))
+}
+```
+
 ---
 
 ## Part IV: The Standard Library
@@ -951,6 +1693,80 @@ Three properties of `net/http` worth knowing:
 
 **Middleware composes through `http.Handler` wrapping.** A middleware is a function `func(http.Handler) http.Handler` that wraps another handler with new behavior (logging, authentication, etc.).
 
+```go-exercise
+//! task: The handler of the twenty-line server, without the port. Write `listBales` so it sets Content-Type to application/json and writes the bales as JSON (you will need `encoding/json`). `httptest.NewRecorder` stands in for the network: it is a ResponseWriter that remembers what it was given.
+//! expect: 200 application/json
+//! expect: [{"sku":"DWP-016","yards":16},{"sku":"DWP-017","yards":12}]
+//! hint: The recorder is a ResponseWriter like any other; whatever you would do with the real one, do here, and read it back from w.Code, w.Header() and w.Body.
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+)
+
+type Bale struct {
+	SKU   string `json:"sku"`
+	Yards int    `json:"yards"`
+}
+
+var bales = []Bale{
+	{SKU: "DWP-016", Yards: 16},
+	{SKU: "DWP-017", Yards: 12},
+}
+
+func listBales(w http.ResponseWriter, r *http.Request) {
+	http.Error(w, "not yet", http.StatusNotImplemented)
+}
+
+func main() {
+	req := httptest.NewRequest("GET", "/api/bales", nil)
+	w := httptest.NewRecorder()
+
+	listBales(w, req)
+
+	fmt.Println(w.Code, w.Header().Get("Content-Type"))
+	fmt.Print(w.Body.String())
+}
+```
+
+```go-solution
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+)
+
+type Bale struct {
+	SKU   string `json:"sku"`
+	Yards int    `json:"yards"`
+}
+
+var bales = []Bale{
+	{SKU: "DWP-016", Yards: 16},
+	{SKU: "DWP-017", Yards: 12},
+}
+
+func listBales(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(bales)
+}
+
+func main() {
+	req := httptest.NewRequest("GET", "/api/bales", nil)
+	w := httptest.NewRecorder()
+
+	listBales(w, req)
+
+	fmt.Println(w.Code, w.Header().Get("Content-Type"))
+	fmt.Print(w.Body.String())
+}
+```
+
 ---
 
 ### Letter 13: On encoding/json and Data Interchange
@@ -1000,6 +1816,74 @@ for dec.More() {
 The encoder/decoder work on `io.Reader` and `io.Writer` — they compose with HTTP requests, files, network connections, gzip streams, anything that implements those interfaces. The composability of small interfaces, examined in Letter 7, pays off here.
 
 The standard library also has `encoding/xml`, `encoding/csv`, `encoding/gob` (Go's native binary format), and `encoding/base64`, `encoding/hex`. The naming and shape are consistent across all of them: each provides Marshal/Unmarshal or Encoder/Decoder, all working through io interfaces.
+
+```go-exercise
+//! task: The Bale has no struct tags, so Marshal writes the Go names. Give each field its tag: snake_case keys (`id`, `sku`, `yards`, `in_stock`), a `color` that is omitted when empty, and an `Internal` note that never leaves the shop. Then Unmarshal must read the wire's `in_stock` back into the struct.
+//! expect: {"id":1,"sku":"DWP-016","yards":16,"in_stock":true}
+//! expect: DWP-017 indigo false
+//! hint: Tags are read by reflection at runtime; `json:"-"` hides a field, `,omitempty` drops it when zero, and Unmarshal matches keys to tags before it matches them to names.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type Bale struct {
+	ID       int64
+	SKU      string
+	Yards    int
+	Color    string
+	InStock  bool
+	Internal string
+}
+
+func main() {
+	bale := Bale{ID: 1, SKU: "DWP-016", Yards: 16, InStock: true, Internal: "bought at 900 per yard"}
+	data, _ := json.Marshal(bale)
+	fmt.Println(string(data))
+
+	var b Bale
+	wire := []byte(`{"id":2,"sku":"DWP-017","yards":12,"color":"indigo","in_stock":false}`)
+	if err := json.Unmarshal(wire, &b); err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	fmt.Println(b.SKU, b.Color, b.InStock)
+}
+```
+
+```go-solution
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type Bale struct {
+	ID       int64  `json:"id"`
+	SKU      string `json:"sku"`
+	Yards    int    `json:"yards"`
+	Color    string `json:"color,omitempty"`
+	InStock  bool   `json:"in_stock"`
+	Internal string `json:"-"`
+}
+
+func main() {
+	bale := Bale{ID: 1, SKU: "DWP-016", Yards: 16, InStock: true, Internal: "bought at 900 per yard"}
+	data, _ := json.Marshal(bale)
+	fmt.Println(string(data))
+
+	var b Bale
+	wire := []byte(`{"id":2,"sku":"DWP-017","yards":12,"color":"indigo","in_stock":false}`)
+	if err := json.Unmarshal(wire, &b); err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	fmt.Println(b.SKU, b.Color, b.InStock)
+}
+```
 
 ---
 
@@ -1094,6 +1978,89 @@ func main() {
 For simple counters, atomic operations are faster than a mutex; they translate to single CPU instructions.
 
 The Go discipline of shared state: **prefer channels for communication; use mutexes for protecting data structures; use atomics for counters and flags**. The right tool depends on the access pattern; the discipline is to think about it explicitly rather than reaching for the most familiar primitive.
+
+```go-exercise
+//! task: A thousand goroutines each add a hundred yards to the shop's running total. Write `Increment` and `Value` so the count is guarded by the mutex. Without the lock, `c.count++` is three steps (read, add, write), and two goroutines interleaving them lose increments: run it unguarded with `go run -race` and the race detector will say so.
+//! expect: 100000
+//! hint: Lock, then `defer` the Unlock on the very next line, so the lock is released whatever happens after.
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+type Counter struct {
+	mu    sync.Mutex
+	count int
+}
+
+func (c *Counter) Increment() {
+	panic("not yet")
+}
+
+func (c *Counter) Value() int {
+	panic("not yet")
+}
+
+func main() {
+	var c Counter
+	var wg sync.WaitGroup
+	for g := 0; g < 1000; g++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := 0; i < 100; i++ {
+				c.Increment()
+			}
+		}()
+	}
+	wg.Wait()
+	fmt.Println(c.Value())
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+type Counter struct {
+	mu    sync.Mutex
+	count int
+}
+
+func (c *Counter) Increment() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.count++
+}
+
+func (c *Counter) Value() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.count
+}
+
+func main() {
+	var c Counter
+	var wg sync.WaitGroup
+	for g := 0; g < 1000; g++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := 0; i < 100; i++ {
+				c.Increment()
+			}
+		}()
+	}
+	wg.Wait()
+	fmt.Println(c.Value())
+}
+```
 
 ---
 
@@ -1196,6 +2163,82 @@ func createBale(w http.ResponseWriter, r *http.Request) {
 
 This is the shape of a typical Go service. Less magic than Django, less boilerplate than Java Spring, more explicit than Express. Each piece is small and predictable.
 
+```go-exercise
+//! task: Since Go 1.22 the standard ServeMux knows methods and path parameters, so the shape of chi's routes can be written without chi. Fill in `newMux`: `GET /api/bales` answers `list`; `GET /api/bales/{id}` answers `bale ` followed by the id from `r.PathValue`; `POST /api/bales` answers 201 and `created`. The fourth request is the mux's own doing: when the path matches but the method does not, it answers 405 for you.
+//! expect: GET /api/bales -> 200 list
+//! expect: GET /api/bales/DWP-016 -> 200 bale DWP-016
+//! expect: POST /api/bales -> 201 created
+//! expect: DELETE /api/bales -> 405 Method Not Allowed
+//! hint: The pattern is "METHOD /path/{name}"; write the status with w.WriteHeader before the body, and read the parameter with r.PathValue("id").
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+)
+
+func newMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	return mux
+}
+
+func main() {
+	mux := newMux()
+	for _, rq := range []struct{ method, path string }{
+		{"GET", "/api/bales"},
+		{"GET", "/api/bales/DWP-016"},
+		{"POST", "/api/bales"},
+		{"DELETE", "/api/bales"},
+	} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest(rq.method, rq.path, nil))
+		fmt.Printf("%s %s -> %d %s\n", rq.method, rq.path, w.Code, strings.TrimSpace(w.Body.String()))
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+)
+
+func newMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/bales", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "list")
+	})
+	mux.HandleFunc("GET /api/bales/{id}", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "bale "+r.PathValue("id"))
+	})
+	mux.HandleFunc("POST /api/bales", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, "created")
+	})
+	return mux
+}
+
+func main() {
+	mux := newMux()
+	for _, rq := range []struct{ method, path string }{
+		{"GET", "/api/bales"},
+		{"GET", "/api/bales/DWP-016"},
+		{"POST", "/api/bales"},
+		{"DELETE", "/api/bales"},
+	} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest(rq.method, rq.path, nil))
+		fmt.Printf("%s %s -> %d %s\n", rq.method, rq.path, w.Code, strings.TrimSpace(w.Body.String()))
+	}
+}
+```
+
 ---
 
 ### Letter 16: On Database Access — sql and sqlx
@@ -1259,6 +2302,108 @@ The `db` struct tags map columns to fields. `SelectContext` runs the query and f
 For more complex needs, ORMs exist: **GORM** is the most popular. The Go community is divided: some teams adopt GORM for productivity; others stay with plain SQL or sqlx for transparency and performance.
 
 My recommendation for typical Go services: **sqlx with hand‑written SQL** for queries; **migrations through golang‑migrate or goose**; consider an ORM only if your application is so CRUD‑heavy that the boilerplate justifies the abstraction.
+
+```go-exercise
+//! task: There is no Postgres in this sandbox, so the shop's `Store` is an interface and `MemStore` keeps the bales in a map. Write `MemStore.GetBale`: return the bale when the SKU is there; when it is not, return an error that wraps `sql.ErrNoRows` with the SKU, so the caller's `errors.Is` still sees the sentinel through the wrapping.
+//! expect: DWP-016 16 yards
+//! expect: DWP-999 not in stock
+//! hint: fmt.Errorf with the %w verb wraps; errors.Is unwraps, so the handler keeps working when the map becomes a real database.
+package main
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"fmt"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+type Store interface {
+	GetBale(ctx context.Context, sku string) (Bale, error)
+}
+
+type MemStore struct {
+	bales map[string]Bale
+}
+
+func (s *MemStore) GetBale(ctx context.Context, sku string) (Bale, error) {
+	panic("not yet")
+}
+
+func main() {
+	var store Store = &MemStore{bales: map[string]Bale{
+		"DWP-016": {SKU: "DWP-016", Yards: 16},
+		"DWP-017": {SKU: "DWP-017", Yards: 12},
+	}}
+	ctx := context.Background()
+	for _, sku := range []string{"DWP-016", "DWP-999"} {
+		bale, err := store.GetBale(ctx, sku)
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			fmt.Println(sku, "not in stock")
+		case err != nil:
+			fmt.Println("error:", err)
+		default:
+			fmt.Println(bale.SKU, bale.Yards, "yards")
+		}
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"fmt"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+type Store interface {
+	GetBale(ctx context.Context, sku string) (Bale, error)
+}
+
+type MemStore struct {
+	bales map[string]Bale
+}
+
+func (s *MemStore) GetBale(ctx context.Context, sku string) (Bale, error) {
+	bale, ok := s.bales[sku]
+	if !ok {
+		return Bale{}, fmt.Errorf("bale %s: %w", sku, sql.ErrNoRows)
+	}
+	return bale, nil
+}
+
+func main() {
+	var store Store = &MemStore{bales: map[string]Bale{
+		"DWP-016": {SKU: "DWP-016", Yards: 16},
+		"DWP-017": {SKU: "DWP-017", Yards: 12},
+	}}
+	ctx := context.Background()
+	for _, sku := range []string{"DWP-016", "DWP-999"} {
+		bale, err := store.GetBale(ctx, sku)
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			fmt.Println(sku, "not in stock")
+		case err != nil:
+			fmt.Println("error:", err)
+		default:
+			fmt.Println(bale.SKU, bale.Yards, "yards")
+		}
+	}
+}
+```
 
 ---
 
@@ -1339,6 +2484,95 @@ resp, err := client.ListBales(ctx, &pb.ListBalesRequest{InStockOnly: true})
 For internal service‑to‑service communication, gRPC is faster, more efficient, and more typesafe than REST/JSON. For browser‑facing APIs, REST/JSON remains dominant (browsers can't speak HTTP/2 streaming natively without WebSockets).
 
 The Go cloud ecosystem is gRPC‑heavy. Kubernetes uses gRPC internally. Many databases (CockroachDB, etcd) expose gRPC APIs. Learning gRPC for Go services pays back when you start composing services.
+
+```go-exercise
+//! task: Protocol Buffers' wire format is small enough to write by hand. Each field begins with a tag byte, `field<<3 | wireType`: strings are wire type 2 (tag, then the length as a varint, then the bytes) and int32 is wire type 0 (tag, then the value as a varint). Write `encodeBale` for the `message Bale { string id = 1; string sku = 2; int32 yards = 3; }` of the .proto, fields in tag order, using the `varint` given.
+//! expect: 0a02623112074457502d3031361810
+//! expect: 15 bytes as protobuf, 38 bytes as JSON
+//! hint: Three fields, three appends: the tag for field 1 is 0x0a, for field 2 is 0x12, for field 3 is 0x18; the first two carry a length, the third carries the number itself.
+package main
+
+import (
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+)
+
+type Bale struct {
+	ID    string `json:"id"`
+	SKU   string `json:"sku"`
+	Yards int32  `json:"yards"`
+}
+
+// varint: seven bits per byte, low bits first, high bit set while more follow.
+func varint(n uint64) []byte {
+	var out []byte
+	for n >= 0x80 {
+		out = append(out, byte(n)|0x80)
+		n >>= 7
+	}
+	return append(out, byte(n))
+}
+
+func encodeBale(b Bale) []byte {
+	panic("not yet")
+}
+
+func main() {
+	b := Bale{ID: "b1", SKU: "DWP-016", Yards: 16}
+	wire := encodeBale(b)
+	js, _ := json.Marshal(b)
+	fmt.Println(hex.EncodeToString(wire))
+	fmt.Printf("%d bytes as protobuf, %d bytes as JSON\n", len(wire), len(js))
+}
+```
+
+```go-solution
+package main
+
+import (
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+)
+
+type Bale struct {
+	ID    string `json:"id"`
+	SKU   string `json:"sku"`
+	Yards int32  `json:"yards"`
+}
+
+// varint: seven bits per byte, low bits first, high bit set while more follow.
+func varint(n uint64) []byte {
+	var out []byte
+	for n >= 0x80 {
+		out = append(out, byte(n)|0x80)
+		n >>= 7
+	}
+	return append(out, byte(n))
+}
+
+func encodeBale(b Bale) []byte {
+	var out []byte
+	out = append(out, 1<<3|2)
+	out = append(out, varint(uint64(len(b.ID)))...)
+	out = append(out, b.ID...)
+	out = append(out, 2<<3|2)
+	out = append(out, varint(uint64(len(b.SKU)))...)
+	out = append(out, b.SKU...)
+	out = append(out, 3<<3|0)
+	out = append(out, varint(uint64(b.Yards))...)
+	return out
+}
+
+func main() {
+	b := Bale{ID: "b1", SKU: "DWP-016", Yards: 16}
+	wire := encodeBale(b)
+	js, _ := json.Marshal(b)
+	fmt.Println(hex.EncodeToString(wire))
+	fmt.Printf("%d bytes as protobuf, %d bytes as JSON\n", len(wire), len(js))
+}
+```
 
 ---
 
@@ -1435,6 +2669,85 @@ The framework runs the loop enough times to get statistically meaningful timing.
 
 Coverage: `go test -cover`. Excellent default. The Go testing tooling is one of the most pleasant in any language.
 
+```go-exercise
+//! task: The table-driven test, run from main so you can watch it. Run it once as it stands: one case fails, and the message reads exactly as `go test` would print it. Fix `IsLarge` so the boundary holds (a bale of exactly twenty yards is not large), then add the fifth case the letter lists, `{"just over", 21, true}`. One line.
+//! expect: PASS small
+//! expect: PASS medium
+//! expect: PASS large
+//! expect: PASS boundary
+//! expect: PASS just over
+//! expect: 5 cases, 0 failed
+//! hint: Read the FAIL line before touching anything; it names the input, what came out, and what was wanted, which is the whole point of the table.
+package main
+
+import "fmt"
+
+func IsLarge(yards int) bool {
+	return yards >= 20
+}
+
+func main() {
+	cases := []struct {
+		name  string
+		yards int
+		want  bool
+	}{
+		{"small", 5, false},
+		{"medium", 15, false},
+		{"large", 25, true},
+		{"boundary", 20, false},
+	}
+
+	failed := 0
+	for _, tc := range cases {
+		got := IsLarge(tc.yards)
+		if got != tc.want {
+			failed++
+			fmt.Printf("FAIL %s: IsLarge(%d) = %v, want %v\n", tc.name, tc.yards, got, tc.want)
+			continue
+		}
+		fmt.Println("PASS", tc.name)
+	}
+	fmt.Printf("%d cases, %d failed\n", len(cases), failed)
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+func IsLarge(yards int) bool {
+	return yards > 20
+}
+
+func main() {
+	cases := []struct {
+		name  string
+		yards int
+		want  bool
+	}{
+		{"small", 5, false},
+		{"medium", 15, false},
+		{"large", 25, true},
+		{"boundary", 20, false},
+		{"just over", 21, true},
+	}
+
+	failed := 0
+	for _, tc := range cases {
+		got := IsLarge(tc.yards)
+		if got != tc.want {
+			failed++
+			fmt.Printf("FAIL %s: IsLarge(%d) = %v, want %v\n", tc.name, tc.yards, got, tc.want)
+			continue
+		}
+		fmt.Println("PASS", tc.name)
+	}
+	fmt.Printf("%d cases, %d failed\n", len(cases), failed)
+}
+```
+
 ---
 
 ### Letter 19: On Modules, Versioning, and the Build
@@ -1493,6 +2806,116 @@ ssh server systemctl restart aminata-shop
 
 This deployment simplicity is one of Go's most valuable properties. It is why so much of the cloud infrastructure is in Go: a single binary is the easiest thing to deploy.
 
+```go-exercise
+//! task: Three packages in Aminata's shop each ask for their own version of the same module; `go mod tidy` must pick one. Write `selectVersion`: return the highest version compared number by number (so v1.10.9 is newer than v1.9.0, whatever the alphabet says), and return the error shown when two requirements differ in major version, since a v2 is a different module with a different import path.
+//! expect: github.com/go-chi/chi/v5: v5.0.10
+//! expect: github.com/lib/pq: v1.10.9
+//! expect: github.com/jmoiron/sqlx: v1.3.5 and v2.0.1 are different modules
+//! hint: Sorting strings is the trap the starter falls into; parse first, then compare the three numbers in order, and check the first of them against the winner's before anything else.
+package main
+
+import (
+	"fmt"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// parse turns "v1.10.9" into [1 10 9].
+func parse(v string) [3]int {
+	var n [3]int
+	for i, part := range strings.SplitN(strings.TrimPrefix(v, "v"), ".", 3) {
+		n[i], _ = strconv.Atoi(part)
+	}
+	return n
+}
+
+func selectVersion(reqs []string) (string, error) {
+	sorted := append([]string(nil), reqs...)
+	sort.Strings(sorted)
+	return sorted[len(sorted)-1], nil
+}
+
+func main() {
+	mods := []struct {
+		name string
+		reqs []string
+	}{
+		{"github.com/go-chi/chi/v5", []string{"v5.0.8", "v5.0.10", "v5.0.9"}},
+		{"github.com/lib/pq", []string{"v1.9.0", "v1.10.9", "v1.10.2"}},
+		{"github.com/jmoiron/sqlx", []string{"v1.3.5", "v2.0.1"}},
+	}
+	for _, m := range mods {
+		v, err := selectVersion(m.reqs)
+		if err != nil {
+			fmt.Println(m.name+":", err)
+			continue
+		}
+		fmt.Println(m.name+":", v)
+	}
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+// parse turns "v1.10.9" into [1 10 9].
+func parse(v string) [3]int {
+	var n [3]int
+	for i, part := range strings.SplitN(strings.TrimPrefix(v, "v"), ".", 3) {
+		n[i], _ = strconv.Atoi(part)
+	}
+	return n
+}
+
+func newer(a, b [3]int) bool {
+	for i := 0; i < 3; i++ {
+		if a[i] != b[i] {
+			return a[i] > b[i]
+		}
+	}
+	return false
+}
+
+func selectVersion(reqs []string) (string, error) {
+	best := reqs[0]
+	for _, r := range reqs[1:] {
+		if parse(r)[0] != parse(best)[0] {
+			return "", fmt.Errorf("%s and %s are different modules", best, r)
+		}
+		if newer(parse(r), parse(best)) {
+			best = r
+		}
+	}
+	return best, nil
+}
+
+func main() {
+	mods := []struct {
+		name string
+		reqs []string
+	}{
+		{"github.com/go-chi/chi/v5", []string{"v5.0.8", "v5.0.10", "v5.0.9"}},
+		{"github.com/lib/pq", []string{"v1.9.0", "v1.10.9", "v1.10.2"}},
+		{"github.com/jmoiron/sqlx", []string{"v1.3.5", "v2.0.1"}},
+	}
+	for _, m := range mods {
+		v, err := selectVersion(m.reqs)
+		if err != nil {
+			fmt.Println(m.name+":", err)
+			continue
+		}
+		fmt.Println(m.name+":", v)
+	}
+}
+```
+
 ---
 
 ### Letter 20: On Profiling, pprof, and the Tight Inner Loop
@@ -1538,6 +2961,90 @@ For memory: `go tool pprof http://localhost:6060/debug/pprof/heap`. For goroutin
 
 This visibility is shipped in the standard library. No external profiler installation. No instrumentation library. The pprof endpoints are always there; you just enable them.
 
+```go-exercise
+//! task: The profile's `list processBale` put 2.15 of its 2.34 seconds on `encode`, and here is why: it is called once per cut, though the bale does not change between cuts. Measure, then optimize: move the encode above the loop so it runs once per bale. The total must not change; the count of calls must.
+//! expect: total 494
+//! expect: encode called 2 times
+//! hint: Do not make encode faster; make it run less, which is what the profiler was telling you line by line.
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+var encodes int
+
+func encode(b Bale) []byte {
+	encodes++
+	return []byte(b.SKU + ":" + strconv.Itoa(b.Yards))
+}
+
+func processBale(b Bale) int {
+	total := 0
+	for cut := 1; cut <= b.Yards; cut++ {
+		key := encode(b)
+		total += len(key) + cut
+	}
+	return total
+}
+
+func main() {
+	bales := []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-017", Yards: 12}}
+	total := 0
+	for _, b := range bales {
+		total += processBale(b)
+	}
+	fmt.Println("total", total)
+	fmt.Println("encode called", encodes, "times")
+}
+```
+
+```go-solution
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+type Bale struct {
+	SKU   string
+	Yards int
+}
+
+var encodes int
+
+func encode(b Bale) []byte {
+	encodes++
+	return []byte(b.SKU + ":" + strconv.Itoa(b.Yards))
+}
+
+func processBale(b Bale) int {
+	total := 0
+	key := encode(b)
+	for cut := 1; cut <= b.Yards; cut++ {
+		total += len(key) + cut
+	}
+	return total
+}
+
+func main() {
+	bales := []Bale{{SKU: "DWP-016", Yards: 16}, {SKU: "DWP-017", Yards: 12}}
+	total := 0
+	for _, b := range bales {
+		total += processBale(b)
+	}
+	fmt.Println("total", total)
+	fmt.Println("encode called", encodes, "times")
+}
+```
+
 ---
 
 ## Part VII: The Boundary
@@ -1571,6 +3078,94 @@ Go is a tool for a specific class of work. It is not universal.
 
 For Aminata's shop in our running example: Django for the web back‑office and content‑heavy parts; Go for the payment‑webhook processor that must handle bursty traffic with strict latency guarantees; Flutter for the customer mobile app; everything orchestrated by Kubernetes. Each technology used where it earns its place.
 
+```go-exercise
+//! task: The starter is the enthusiast's answer: Go for everything. Write `choose` as the letter decides, in this order: data science goes to Python; a web CRUD with admin and forms goes to Django; a phone app goes to Flutter; anything that must hold many concurrent connections or ship as one static binary goes to Go; and what remains stays in the language the team already knows.
+//! expect: back-office: Django
+//! expect: payment-webhooks: Go
+//! expect: customer-app: Flutter
+//! expect: sales-forecast: Python
+//! expect: warehouse-cli: Go
+//! expect: nightly-ledger: Java
+//! hint: A chain of ifs in the letter's order, each returning early; the team's language is the fall-through, not a special case.
+package main
+
+import "fmt"
+
+type Problem struct {
+	Name         string
+	DataScience  bool
+	CrudForms    bool
+	PhoneApp     bool
+	ManyConns    bool
+	SingleBinary bool
+	TeamKnows    string
+}
+
+func choose(p Problem) string {
+	return "Go"
+}
+
+func main() {
+	shop := []Problem{
+		{Name: "back-office", CrudForms: true, TeamKnows: "Python"},
+		{Name: "payment-webhooks", ManyConns: true, TeamKnows: "Python"},
+		{Name: "customer-app", PhoneApp: true, TeamKnows: "Python"},
+		{Name: "sales-forecast", DataScience: true, TeamKnows: "Python"},
+		{Name: "warehouse-cli", SingleBinary: true, TeamKnows: "Java"},
+		{Name: "nightly-ledger", TeamKnows: "Java"},
+	}
+	for _, p := range shop {
+		fmt.Printf("%s: %s\n", p.Name, choose(p))
+	}
+}
+```
+
+```go-solution
+package main
+
+import "fmt"
+
+type Problem struct {
+	Name         string
+	DataScience  bool
+	CrudForms    bool
+	PhoneApp     bool
+	ManyConns    bool
+	SingleBinary bool
+	TeamKnows    string
+}
+
+func choose(p Problem) string {
+	if p.DataScience {
+		return "Python"
+	}
+	if p.CrudForms {
+		return "Django"
+	}
+	if p.PhoneApp {
+		return "Flutter"
+	}
+	if p.ManyConns || p.SingleBinary {
+		return "Go"
+	}
+	return p.TeamKnows
+}
+
+func main() {
+	shop := []Problem{
+		{Name: "back-office", CrudForms: true, TeamKnows: "Python"},
+		{Name: "payment-webhooks", ManyConns: true, TeamKnows: "Python"},
+		{Name: "customer-app", PhoneApp: true, TeamKnows: "Python"},
+		{Name: "sales-forecast", DataScience: true, TeamKnows: "Python"},
+		{Name: "warehouse-cli", SingleBinary: true, TeamKnows: "Java"},
+		{Name: "nightly-ledger", TeamKnows: "Java"},
+	}
+	for _, p := range shop {
+		fmt.Printf("%s: %s\n", p.Name, choose(p))
+	}
+}
+```
+
 ---
 
 ### Letter 22: On the Boundary and the Engineer Who Crosses It
@@ -1588,6 +3183,76 @@ The builder who completes this treatise can:
 - Choose Go for the workloads where it fits and reject it where it does not.
 
 This is a professional capability, valuable on every continent, and especially leveraged for the African builder who must master many roles: the engineer who can write the API in Go, the worker in Go, and the CLI tool in Go, all from one mental model — has compressed several jobs into one skill.
+
+```go-exercise
+//! task: The shop's old ledger knows one thing: `legacyLog(line string)`. The new code speaks only to `io.Writer`, and the compiler refuses the crossing until the shapes match. Give `legacyWriter` a `Write(p []byte) (int, error)` method that hands each line to `legacyLog` (without its trailing newline) and reports the bytes taken, so that Fprintf and the JSON encoder cross the boundary without knowing it is there.
+//! expect: [ledger] bale DWP-016 received, 16 yards
+//! expect: [ledger] {"sku":"DWP-016","yards":16}
+//! hint: One method is the whole adapter; the signature is io.Writer's, the body is a call to the old function, and the return is len(p), nil.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+)
+
+type Bale struct {
+	SKU   string `json:"sku"`
+	Yards int    `json:"yards"`
+}
+
+// The old side of the boundary. It cannot change.
+func legacyLog(line string) {
+	fmt.Println("[ledger]", line)
+}
+
+// The adapter: a type with no fields and one method.
+type legacyWriter struct{}
+
+func main() {
+	var w io.Writer = legacyWriter{}
+	bale := Bale{SKU: "DWP-016", Yards: 16}
+	fmt.Fprintf(w, "bale %s received, %d yards\n", bale.SKU, bale.Yards)
+	json.NewEncoder(w).Encode(bale)
+}
+```
+
+```go-solution
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"strings"
+)
+
+type Bale struct {
+	SKU   string `json:"sku"`
+	Yards int    `json:"yards"`
+}
+
+// The old side of the boundary. It cannot change.
+func legacyLog(line string) {
+	fmt.Println("[ledger]", line)
+}
+
+// The adapter: a type with no fields and one method.
+type legacyWriter struct{}
+
+func (legacyWriter) Write(p []byte) (int, error) {
+	legacyLog(strings.TrimSuffix(string(p), "\n"))
+	return len(p), nil
+}
+
+func main() {
+	var w io.Writer = legacyWriter{}
+	bale := Bale{SKU: "DWP-016", Yards: 16}
+	fmt.Fprintf(w, "bale %s received, %d yards\n", bale.SKU, bale.Yards)
+	json.NewEncoder(w).Encode(bale)
+}
+```
 
 ---
 
