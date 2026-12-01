@@ -48,6 +48,37 @@ The implication runs through the entire book. Everything that follows, the purif
 
 And that is the wonder to end on. The material of thought, of every photograph and every ledger and every model that writes a sentence, is not something rare dug from a single mountain. It is the stuff of the dune, the riverbed, the Bida furnace and the glass in your window; the second most common element there is, waiting in plain sight since the crust cooled for someone to notice that it could be made to say yes and no. The universe did not hide the thinking material. It spread it everywhere, and left the finding to us.
 
+```rust-exercise
+//! task: The Masagá glassworkers of Bida and the chipmaker begin with the same molecule, SiO₂: one silicon (28.085) bound to two oxygens (15.999 each). Write `silicon_fraction`, the share of quartz that is silicon by mass, so the program can say how much of a tonne of white Bida sand is the thinking element and how much is the oxygen the furnace must strip away.
+//! expect: Silicon is 46.7% of quartz by mass
+//! expect: A tonne of Bida sand holds 467 kg of silicon and 533 kg of oxygen
+//! hint: A fraction by mass is the mass of the part over the mass of the whole molecule, and the whole is one silicon plus two oxygens.
+fn silicon_fraction(si: f64, o: f64) -> f64 {
+    todo!("mass of silicon over the mass of SiO2")
+}
+
+fn main() {
+    let f = silicon_fraction(28.085, 15.999);
+    let tonne = 1000.0;
+    println!("Silicon is {:.1}% of quartz by mass", f * 100.0);
+    println!(
+        "A tonne of Bida sand holds {:.0} kg of silicon and {:.0} kg of oxygen",
+        f * tonne,
+        tonne - f * tonne
+    );
+}
+```
+
+```rust-solution
+fn silicon_fraction(si: f64, o: f64) -> f64 { si / (si + 2.0 * o) }
+fn main() {
+    let f = silicon_fraction(28.085, 15.999);
+    let tonne = 1000.0;
+    println!("Silicon is {:.1}% of quartz by mass", f * 100.0);
+    println!("A tonne of Bida sand holds {:.0} kg of silicon and {:.0} kg of oxygen", f * tonne, tonne - f * tonne);
+}
+```
+
 ### Letter 2: On the Silicon Atom and the Four Hands
 
 Dear Reader,
@@ -102,6 +133,43 @@ There is a second consequence of the lattice that I will plant here and harvest 
 
 I find it marvellous that so much comes from so little. A number, four. A rule, that hands must be shared. A theorem, that four hands spread to the corners of a tetrahedron. From these alone, with no further instruction, come the hardness of a diamond, the melting point of silicon, the impossibility of current in the pure crystal, and the possibility, which is the subject of the rest of this book, of changing that with a few atoms placed well. Nobody designed the lattice. It was waiting in the arithmetic of electrons, and the first time anyone saw it, in the X-ray photographs of the Braggs a century ago, they were not inventing but reading.
 
+```rust-exercise
+//! task: In the village of four hands, every silicon atom clasps four neighbours, and every clasp is shared by the two atoms who make it. Write `hands_and_bonds`, which for a crystal of a given number of atoms returns how many hands are offered and how many bonds result; then write `atoms_per_cm3`, which counts the atoms in a cubic centimetre from the repeating box, 0.543 nm on a side, holding eight.
+//! expect: A box of 10 cells a side: 8000 atoms, 32000 hands, 16000 bonds
+//! expect: A cubic centimetre of silicon: 5.0e22 atoms
+//! hint: Four hands per atom, but a bond is one handclasp counted from two sides; and a nanometre is 10⁻⁷ centimetres, so cube the box edge in those units and divide eight by it.
+fn hands_and_bonds(atoms: u64) -> (u64, u64) {
+    todo!("hands offered, bonds formed")
+}
+
+fn atoms_per_cm3(box_nm: f64, atoms_per_box: f64) -> f64 {
+    todo!("atoms in one cubic centimetre")
+}
+
+fn main() {
+    let cells_per_side: u64 = 10;
+    let atoms = 8 * cells_per_side.pow(3);
+    let (hands, bonds) = hands_and_bonds(atoms);
+    println!("A box of {} cells a side: {} atoms, {} hands, {} bonds", cells_per_side, atoms, hands, bonds);
+    println!("A cubic centimetre of silicon: {:.1e} atoms", atoms_per_cm3(0.543, 8.0));
+}
+```
+
+```rust-solution
+fn hands_and_bonds(atoms: u64) -> (u64, u64) { (4 * atoms, 2 * atoms) }
+fn atoms_per_cm3(box_nm: f64, atoms_per_box: f64) -> f64 {
+    let edge_cm = box_nm * 1e-7;
+    atoms_per_box / edge_cm.powi(3)
+}
+fn main() {
+    let cells_per_side: u64 = 10;
+    let atoms = 8 * cells_per_side.pow(3);
+    let (hands, bonds) = hands_and_bonds(atoms);
+    println!("A box of {} cells a side: {} atoms, {} hands, {} bonds", cells_per_side, atoms, hands, bonds);
+    println!("A cubic centimetre of silicon: {:.1e} atoms", atoms_per_cm3(0.543, 8.0));
+}
+```
+
 ### Letter 3: On Conductors, Insulators and the Thing in Between
 
 Dear Reader,
@@ -148,6 +216,52 @@ The gap also explains why a solar panel works, and why it is silicon. Light arri
 
 I want to leave you with the shape of what we have found, because it will recur. Conduction is not a property of the carrier but of the arrangement: the same electron that is frozen in a full band is free in an empty one. Freedom requires not just the ability to move but somewhere to move to. This is true of a stadium, of a market lane at the hour the stalls are packed, of a road in Lagos at six in the evening, and of an electron in a crystal. The physics did not borrow the idea from the stadium nor the stadium from the physics; both are instances of one fact about full containers. And the number that decides whether a solid is a frozen tier, a free field or something that can be commanded is one quantity, the width of a gap that silicon happens to have set at 1.1 electron-volts, a number small enough to cross and large enough to hold. If it were much larger, silicon would be a gemstone; much smaller, a dull metal. It is what it is, and so there are computers.
 
+```rust-exercise
+//! task: Baba Yara has a locked stairway between its tiers, and the height of that stairway decides whether a solid is a frozen tier, a free field or something that can be argued with. Write `classify`, which takes a band gap in electron-volts and returns `"conductor"` when there is no gap at all, `"semiconductor"` when the gap is under 3 eV, and `"insulator"` otherwise; then write `thermal_quanta`, how many room-temperature portions of 0.026 eV it takes to climb a gap.
+//! expect: copper 0.00 eV: conductor
+//! expect: germanium 0.67 eV: semiconductor
+//! expect: silicon 1.10 eV: semiconductor
+//! expect: gallium arsenide 1.42 eV: semiconductor
+//! expect: diamond 5.50 eV: insulator
+//! expect: silicon dioxide 9.00 eV: insulator
+//! expect: Silicon's stairway is 42 steps of room warmth high
+//! hint: The three kinds of solid are one number compared against two boundaries; a `match` or an `if` chain in the right order will do, and a gap divided by the thermal energy is the count of steps.
+fn classify(gap_ev: f64) -> &'static str {
+    todo!("conductor, semiconductor or insulator")
+}
+
+fn thermal_quanta(gap_ev: f64) -> f64 {
+    todo!("gap over 0.026 eV")
+}
+
+fn main() {
+    let solids = [
+        ("copper", 0.0),
+        ("germanium", 0.67),
+        ("silicon", 1.1),
+        ("gallium arsenide", 1.42),
+        ("diamond", 5.5),
+        ("silicon dioxide", 9.0),
+    ];
+    for (name, gap) in solids {
+        println!("{} {:.2} eV: {}", name, gap, classify(gap));
+    }
+    println!("Silicon's stairway is {:.0} steps of room warmth high", thermal_quanta(1.1));
+}
+```
+
+```rust-solution
+fn classify(gap_ev: f64) -> &'static str {
+    if gap_ev <= 0.0 { "conductor" } else if gap_ev < 3.0 { "semiconductor" } else { "insulator" }
+}
+fn thermal_quanta(gap_ev: f64) -> f64 { gap_ev / 0.026 }
+fn main() {
+    let solids = [("copper", 0.0), ("germanium", 0.67), ("silicon", 1.1), ("gallium arsenide", 1.42), ("diamond", 5.5), ("silicon dioxide", 9.0)];
+    for (name, gap) in solids { println!("{} {:.2} eV: {}", name, gap, classify(gap)); }
+    println!("Silicon's stairway is {:.0} steps of room warmth high", thermal_quanta(1.1));
+}
+```
+
 ### Letter 4: On Doping and the Guest Who Changes the Village
 
 Dear Reader,
@@ -192,6 +306,37 @@ I will add one caution that the figures hide. Doping works because phosphorus an
 
 I find in doping the purest example I know of a principle that recurs through engineering and through life: that the effect of a thing depends not on its quantity but on whether it acts. A million silent atoms weigh nothing against one that speaks. Men learned to colour cloth with a handful of leaves in a river of water long before anyone understood an electron, and when the physicists finally understood why one phosphorus atom in a million turns an insulator into a conductor, they found the dyers had been right all along: it is the guest who changes the village.
 
+```rust-exercise
+//! task: The indigo at Kofar Mata sets the colour, not the water. In silicon the lattice holds 5 × 10²² atoms per cubic centimetre and the carriers obey n · p = nᵢ², with nᵢ = 10¹⁰. Write `dope`, which takes the power of ten of the phosphorus concentration and returns how many silicon atoms there are for each guest, and the power of ten of the holes that remain; work in exponents, as the chipmaker does in his head.
+//! expect: 10^15 donors: one guest in 50000000 atoms, electrons 10^15, holes 10^5
+//! expect: 10^16 donors: one guest in 5000000 atoms, electrons 10^16, holes 10^4
+//! expect: 10^19 donors: one guest in 5000 atoms, electrons 10^19, holes 10^1
+//! hint: Dividing powers of ten subtracts exponents: 5 × 10²² over 10ⁿ is 5 × 10²²⁻ⁿ, and nᵢ² is 10²⁰, so the holes are 10²⁰ over the electrons.
+fn dope(donor_exp: u32) -> (u64, u32) {
+    todo!("(silicon atoms per guest, exponent of the hole count)")
+}
+
+fn main() {
+    for donor_exp in [15, 16, 19] {
+        let (atoms_per_guest, hole_exp) = dope(donor_exp);
+        println!(
+            "10^{} donors: one guest in {} atoms, electrons 10^{}, holes 10^{}",
+            donor_exp, atoms_per_guest, donor_exp, hole_exp
+        );
+    }
+}
+```
+
+```rust-solution
+fn dope(donor_exp: u32) -> (u64, u32) { (5 * 10u64.pow(22 - donor_exp), 20 - donor_exp) }
+fn main() {
+    for donor_exp in [15, 16, 19] {
+        let (atoms_per_guest, hole_exp) = dope(donor_exp);
+        println!("10^{} donors: one guest in {} atoms, electrons 10^{}, holes 10^{}", donor_exp, atoms_per_guest, donor_exp, hole_exp);
+    }
+}
+```
+
 ### Letter 5: On the PN Junction and the One-Way Road
 
 Dear Reader,
@@ -231,6 +376,56 @@ The junction has two further gifts, and they are mirrors of each other. In forwa
 The implication for everything to come is this: a junction gives us control over the flow of carriers through a region of silicon, using nothing but the arrangement of dopants and the voltage we apply. Two junctions placed back to back, with a third electrode to raise and lower the hill between them, will give us a switch that one voltage can open and close. That is the next letter, and it is the device from which all the rest of this book is built.
 
 I ask you to notice how much we got for how little. We did not build a valve. We placed phosphorus on one side and boron on the other and let the carriers do what crowds do, diffuse; and the crystal organised itself into a one-way road, built its own hill to the exact height of 0.7 volts, and stood ready to pass current in one direction, to glow when pushed, and to generate electricity when lit. None of this was designed. It was what two kinds of doped silicon do when they touch, and it was there, latent in the periodic table, before anyone thought to look. The one who looked found a border post already staffed.
+
+```rust-exercise
+//! task: The Seme border post is a gate made of ions. Write `seme`, which takes the voltage across a silicon junction (positive is forward, p side high) and returns the gate's state: `Open` with the current in milliamps through a 100 Ω load once the 0.7 V hill is overcome, `Closed` when it is not, and `Breakdown` once a reverse push reaches −50 V, the point at which the designer's gate gives way.
+//! expect: -60.0 V: breakdown, the gate gives way
+//! expect: -5.0 V: closed, nanoamps leak
+//! expect: 0.3 V: closed, nanoamps leak
+//! expect: 0.7 V: open, 0.0 mA
+//! expect: 1.2 V: open, 5.0 mA
+//! expect: 3.3 V: open, 26.0 mA
+//! hint: Only the voltage above the hill drives current through the load, so the milliamps are (V − 0.7) / 100 Ω, times a thousand; check for breakdown first, then the hill.
+enum Gate {
+    Open(f64),
+    Closed,
+    Breakdown,
+}
+
+fn seme(volts: f64) -> Gate {
+    todo!("which way does the gate face?")
+}
+
+fn main() {
+    for v in [-60.0, -5.0, 0.3, 0.7, 1.2, 3.3] {
+        let state = match seme(v) {
+            Gate::Open(ma) => format!("open, {:.1} mA", ma),
+            Gate::Closed => "closed, nanoamps leak".to_string(),
+            Gate::Breakdown => "breakdown, the gate gives way".to_string(),
+        };
+        println!("{:.1} V: {}", v, state);
+    }
+}
+```
+
+```rust-solution
+enum Gate { Open(f64), Closed, Breakdown }
+fn seme(volts: f64) -> Gate {
+    if volts <= -50.0 { Gate::Breakdown }
+    else if volts >= 0.7 { Gate::Open((volts - 0.7) / 100.0 * 1000.0) }
+    else { Gate::Closed }
+}
+fn main() {
+    for v in [-60.0, -5.0, 0.3, 0.7, 1.2, 3.3] {
+        let state = match seme(v) {
+            Gate::Open(ma) => format!("open, {:.1} mA", ma),
+            Gate::Closed => "closed, nanoamps leak".to_string(),
+            Gate::Breakdown => "breakdown, the gate gives way".to_string(),
+        };
+        println!("{:.1} V: {}", v, state);
+    }
+}
+```
 
 ### Letter 6: On the Transistor and the Tap
 
@@ -279,6 +474,42 @@ I have described an n-channel device, in which electrons carry the current and a
 
 I want you to feel the strangeness of the thing. No valve. No moving part. No contact between the hand and the stream. A field, reaching through a few atoms of glass, persuades the surface of a crystal to change its nature from p to n, and a river of electrons flows where a moment ago there was a closed border. The whole of digital civilisation runs on the fact that silicon's surface can be talked into changing sides, and the oxide that allowed the gate to speak without touching was, as we saw in the first letter, the quiet property that chose the element. The borehole tap in Kano was a MOSFET before anyone made one, and the MOSFET is a tap whose water is thought.
 
+```rust-exercise
+//! task: The borehole tap outside Kano is a MOSFET: the hand on the gate does no work in the stream. Write `drain_current_ua`, the current through the channel in microamps for a gate voltage Vgs, using the square law I = (K/2)(Vgs − VT)² with K = 180 µA/V² and a threshold VT = 0.7 V, and no current at all while the gate has not yet reached the threshold.
+//! expect: Vgs 0.0 V: 0.0 µA, tap closed
+//! expect: Vgs 0.5 V: 0.0 µA, tap closed
+//! expect: Vgs 0.7 V: 0.0 µA, tap closed
+//! expect: Vgs 0.9 V: 3.6 µA, tap open
+//! expect: Vgs 1.2 V: 22.5 µA, tap open
+//! expect: Vgs 1.8 V: 108.9 µA, tap open
+//! hint: Below the threshold the surface is still p-type and nothing flows; above it, square the excess voltage and scale by half of K.
+fn drain_current_ua(vgs: f64) -> f64 {
+    todo!("the square law, zero below threshold")
+}
+
+fn main() {
+    for vgs in [0.0, 0.5, 0.7, 0.9, 1.2, 1.8] {
+        let i = drain_current_ua(vgs);
+        let tap = if i > 0.0 { "open" } else { "closed" };
+        println!("Vgs {:.1} V: {:.1} µA, tap {}", vgs, i, tap);
+    }
+}
+```
+
+```rust-solution
+fn drain_current_ua(vgs: f64) -> f64 {
+    let (k, vt) = (180.0, 0.7);
+    if vgs <= vt { 0.0 } else { k / 2.0 * (vgs - vt).powi(2) }
+}
+fn main() {
+    for vgs in [0.0, 0.5, 0.7, 0.9, 1.2, 1.8] {
+        let i = drain_current_ua(vgs);
+        let tap = if i > 0.0 { "open" } else { "closed" };
+        println!("Vgs {:.1} V: {:.1} µA, tap {}", vgs, i, tap);
+    }
+}
+```
+
 ### Letter 7: On CMOS and the Pair That Never Both Open
 
 Dear Reader,
@@ -326,6 +557,56 @@ The implication is the modern phone. A phone's processor holds something over te
 Almost is the price. The off transistor is not perfectly off. Below threshold a small subthreshold current still flows through the channel, and it grows exponentially as the threshold is lowered, which is exactly what lowering the supply voltage demands. Through a gate oxide a few atoms thick, electrons tunnel, a quantum effect that classical reasoning cannot forbid. Multiply a leakage of a nanoamp or less by ten billion transistors and you have a current of amps flowing while the chip does nothing, and by the mid-2000s leakage had grown to rival the switching power it was supposed to avoid. The industry's answers, the high-k gate insulator, the FinFET that wraps the gate round the channel to shut it more firmly, the power gating of idle blocks, are all attempts to make the closed door close properly. We shall take them in turn in Part IV. For now, hold the balance: CMOS gave us a logic that costs nothing at rest, and the rest of the industry's history is the effort to keep that promise as the transistor shrank toward the atom.
 
 It moves me that the right design, once found, is so complete. Two mirror-image switches, one input, one output, and the rule that the pair never both open: from this come logic that drives its output firmly in both directions, energy spent only on change, and the idle silence of ten billion switches waiting in a pocket in Nairobi for a thumb. The engineers did not so much invent CMOS as find the one arrangement that the physics would accept without charging rent, and the bank's interlocked doors show that the arrangement was never specific to silicon. Whenever two reservoirs must be bridged without being joined, this is the shape the bridge must take.
+
+```rust-exercise
+//! task: The bank on Broad Street has two interlocked doors, and so does the CMOS inverter. Write `inverter`, which for an input returns (output, p-channel conducting, n-channel conducting), remembering that a high gate opens the n-channel and closes the p-channel; then write `switch_energy_fj`, the chamber-full of air lost per passage, C · V² in femtojoules for a node of C femtofarads at V volts.
+//! expect: input 0: PMOS open, NMOS shut, output 1, static current 0
+//! expect: input 1: PMOS shut, NMOS open, output 0, static current 0
+//! expect: Each switch at 0.8 V costs 0.32 fJ; at 0.4 V, 0.08 fJ
+//! hint: The n-channel conducts exactly when the input is high, the p-channel exactly when it is low, and the output is high only when the p-channel connects it to the supply; the energy has a square in it, which is why halving the voltage quarters the cost.
+fn inverter(input: bool) -> (bool, bool, bool) {
+    todo!("(output, pmos conducting, nmos conducting)")
+}
+
+fn switch_energy_fj(c_ff: f64, volts: f64) -> f64 {
+    todo!("C times V squared")
+}
+
+fn main() {
+    for input in [false, true] {
+        let (out, pmos, nmos) = inverter(input);
+        let door = |open: bool| if open { "open" } else { "shut" };
+        let both_open = pmos && nmos;
+        println!(
+            "input {}: PMOS {}, NMOS {}, output {}, static current {}",
+            input as u8, door(pmos), door(nmos), out as u8, if both_open { "flows" } else { "0" }
+        );
+    }
+    println!(
+        "Each switch at 0.8 V costs {:.2} fJ; at 0.4 V, {:.2} fJ",
+        switch_energy_fj(0.5, 0.8),
+        switch_energy_fj(0.5, 0.4)
+    );
+}
+```
+
+```rust-solution
+fn inverter(input: bool) -> (bool, bool, bool) {
+    let nmos = input;
+    let pmos = !input;
+    (pmos, pmos, nmos)
+}
+fn switch_energy_fj(c_ff: f64, volts: f64) -> f64 { c_ff * volts * volts }
+fn main() {
+    for input in [false, true] {
+        let (out, pmos, nmos) = inverter(input);
+        let door = |open: bool| if open { "open" } else { "shut" };
+        let both_open = pmos && nmos;
+        println!("input {}: PMOS {}, NMOS {}, output {}, static current {}", input as u8, door(pmos), door(nmos), out as u8, if both_open { "flows" } else { "0" });
+    }
+    println!("Each switch at 0.8 V costs {:.2} fJ; at 0.4 V, {:.2} fJ", switch_energy_fj(0.5, 0.8), switch_energy_fj(0.5, 0.4));
+}
+```
 
 ## Part II: From Switch to Logic
 
@@ -377,6 +658,69 @@ Why does this matter to the builder? Because it means the whole of logic design 
 I should correct one impression the elegance might give. That NAND can build everything does not mean it should build everything directly. The OR made from three NANDs is slower and larger than an OR built straight from six transistors in its own complementary form, and designers use the richer library when speed matters. Functional completeness is a theorem about possibility, not a recipe for the fastest circuit. But the theorem is what makes the recipe possible: because any function can be reduced to one gate, any function can be reduced to a small set of gates, and so to a layout, and so to a pattern of light on a wafer. Without it, every new function would need a new kind of device.
 
 Reflect on what has been shown. Four transistors, arranged so that the pair never both open, produce an operation; that operation, repeated, produces every operation; and so every computation that has ever run or ever will, from the ledger of a Kigali cooperative to the training of a language model, is a net of one knot. The fisherman of Ganvié did not learn this from Boole or De Morgan, and they did not learn it from him; the sufficiency of one well-chosen operation is simply a fact about how complexity is made, and it was true before there were nets or gates to show it.
+
+```rust-exercise
+//! task: The fisherman of Ganvié ties one knot, the sheet bend, and from it makes every net. Here the one knot is `nand`, and it counts each time it is tied. Build `not`, `and`, `or` and `xor` from `nand` alone, as the letter does, with one knot for NOT, two for AND, three for OR and four for XOR, so that the truth table comes out right and the count of knots across its four rows is exactly forty.
+//! expect: A B | NOT A  AND  OR  XOR
+//! expect: 0 0 |   1     0   0   0
+//! expect: 0 1 |   1     0   1   1
+//! expect: 1 0 |   0     0   1   1
+//! expect: 1 1 |   0     1   1   0
+//! expect: knots tied: 40
+//! hint: NOT X is NAND(X, X); a knot already tied can be used twice, so AND needs only two, OR is De Morgan's law, and XOR starts with the NAND of both inputs and uses it in two more.
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+static KNOTS: AtomicUsize = AtomicUsize::new(0);
+
+fn nand(a: bool, b: bool) -> bool {
+    KNOTS.fetch_add(1, Ordering::Relaxed);
+    !(a && b)
+}
+
+fn not(x: bool) -> bool {
+    todo!("one knot")
+}
+
+fn and(a: bool, b: bool) -> bool {
+    todo!("two knots")
+}
+
+fn or(a: bool, b: bool) -> bool {
+    todo!("three knots")
+}
+
+fn xor(a: bool, b: bool) -> bool {
+    todo!("four knots")
+}
+
+fn main() {
+    println!("A B | NOT A  AND  OR  XOR");
+    for (a, b) in [(false, false), (false, true), (true, false), (true, true)] {
+        println!(
+            "{} {} |   {}     {}   {}   {}",
+            a as u8, b as u8, not(a) as u8, and(a, b) as u8, or(a, b) as u8, xor(a, b) as u8
+        );
+    }
+    println!("knots tied: {}", KNOTS.load(Ordering::Relaxed));
+}
+```
+
+```rust-solution
+use std::sync::atomic::{AtomicUsize, Ordering};
+static KNOTS: AtomicUsize = AtomicUsize::new(0);
+fn nand(a: bool, b: bool) -> bool { KNOTS.fetch_add(1, Ordering::Relaxed); !(a && b) }
+fn not(x: bool) -> bool { nand(x, x) }
+fn and(a: bool, b: bool) -> bool { let t = nand(a, b); nand(t, t) }
+fn or(a: bool, b: bool) -> bool { nand(nand(a, a), nand(b, b)) }
+fn xor(a: bool, b: bool) -> bool { let t = nand(a, b); nand(nand(a, t), nand(b, t)) }
+fn main() {
+    println!("A B | NOT A  AND  OR  XOR");
+    for (a, b) in [(false, false), (false, true), (true, false), (true, true)] {
+        println!("{} {} |   {}     {}   {}   {}", a as u8, b as u8, not(a) as u8, and(a, b) as u8, or(a, b) as u8, xor(a, b) as u8);
+    }
+    println!("knots tied: {}", KNOTS.load(Ordering::Relaxed));
+}
+```
 
 ### Letter 9: On the Adder and the Market Woman's Carry
 
@@ -445,6 +789,60 @@ The implication reaches past addition. Subtraction is addition of a negated numb
 
 I find something quietly magnificent in the fact that the fastest adders in the world and the trader at Balogun run the same algorithm, and that the trick which lets a processor add in a dozen gate delays, looking at every column at once and asking only whether it will generate or pass, is the trick a good trader learns without being taught. The carry is a small thing, one bit, the humblest message one column can send to the next; and the discovery that this message can be predicted rather than awaited is the difference between a machine that computes and one that merely counts.
 
+```rust-exercise
+//! task: The trader at Balogun adds columns, not numbers, and the only thing that passes between columns is the carry. Write `ripple_add`, which takes two numbers as digits in any base, least significant digit first, and returns the sum's digits (one longer, for the final carry) together with how many times she had to murmur "and one to carry". The same function must serve her base ten and the chip's base two.
+//! expect: 4750 + 2380 = 7130, and one to carry 2 times
+//! expect: 1011 + 0110 = 10001, and one to carry 3 times
+//! expect: 11111111 + 00000001 = 100000000, and one to carry 8 times
+//! hint: Walk the columns from the right with one `carry` variable: each column's total is a + b + carry, the digit written is that total modulo the base, and the new carry is the total divided by the base.
+fn ripple_add(a: &[u8], b: &[u8], base: u8) -> (Vec<u8>, u32) {
+    todo!("one full adder per column, the carry on a wire between them")
+}
+
+fn digits(s: &str) -> Vec<u8> {
+    s.bytes().rev().map(|c| c - b'0').collect()
+}
+
+fn show(d: &[u8]) -> String {
+    let s: String = d.iter().rev().map(|x| (b'0' + x) as char).collect();
+    let t = s.trim_start_matches('0');
+    if t.is_empty() { "0".to_string() } else { t.to_string() }
+}
+
+fn main() {
+    for (a, b, base) in [("4750", "2380", 10), ("1011", "0110", 2), ("11111111", "00000001", 2)] {
+        let (sum, carries) = ripple_add(&digits(a), &digits(b), base);
+        println!("{} + {} = {}, and one to carry {} times", a, b, show(&sum), carries);
+    }
+}
+```
+
+```rust-solution
+fn ripple_add(a: &[u8], b: &[u8], base: u8) -> (Vec<u8>, u32) {
+    let (mut out, mut carry, mut carries) = (Vec::new(), 0u8, 0u32);
+    for i in 0..a.len().max(b.len()) {
+        let total = a.get(i).copied().unwrap_or(0) + b.get(i).copied().unwrap_or(0) + carry;
+        out.push(total % base);
+        carry = total / base;
+        if carry > 0 { carries += 1; }
+    }
+    out.push(carry);
+    (out, carries)
+}
+fn digits(s: &str) -> Vec<u8> { s.bytes().rev().map(|c| c - b'0').collect() }
+fn show(d: &[u8]) -> String {
+    let s: String = d.iter().rev().map(|x| (b'0' + x) as char).collect();
+    let t = s.trim_start_matches('0');
+    if t.is_empty() { "0".to_string() } else { t.to_string() }
+}
+fn main() {
+    for (a, b, base) in [("4750", "2380", 10), ("1011", "0110", 2), ("11111111", "00000001", 2)] {
+        let (sum, carries) = ripple_add(&digits(a), &digits(b), base);
+        println!("{} + {} = {}, and one to carry {} times", a, b, show(&sum), carries);
+    }
+}
+```
+
 ### Letter 10: On Memory Cells and the Two Who Hold Each Other Up
 
 Dear Reader,
@@ -490,6 +888,56 @@ Now you can see why a computer is built as it is. SRAM is fast, since the ring d
 
 It is worth pausing on how memory turned out to be made. Not a mark in a substance, as writing is, nor a groove in a disc, but a standing relation between two active parts, or a charge held against its own leaking by faithful routine. The two who lean and the calabash refilled: one is memory as mutual commitment, the other as maintenance, and together they hold every photograph, every balance and every sentence in the digital world. The engineers who found them were not looking for a picture of how communities and households keep what they have. They were looking for a bit that stayed. But the structures were the same, because there are only so many ways for anything to persist.
 
+```rust-exercise
+//! task: Two ways to hold a bit. Write `latch`, two inverters in a ring: each cycle the second inverts Q and the first inverts that, and the bit must come back unchanged however many cycles pass. Then write `calabash`, the DRAM cell: a charge starting at 100 percent that seeps 1 percent every millisecond, refilled to 100 at every multiple of the refresh period if there is one; return how many refills were made and the charge left after the given milliseconds.
+//! expect: Two who lean: write 1, hold 1000 cycles, still 1
+//! expect: Calabash refilled every 64 ms: 3 refills, 92% full after 200 ms, reads 1
+//! expect: Calabash never refilled: 0 refills, 0% full after 200 ms, reads 0
+//! hint: The ring is `!(!q)` repeated; the calabash is a loop over each millisecond that first leaks (never below zero) and then, if the millisecond is a multiple of the period, refills and counts.
+fn latch(q: bool, cycles: u32) -> bool {
+    todo!("inverter feeding inverter, round and round")
+}
+
+fn calabash(ms: u32, refresh_every: Option<u32>) -> (u32, u32) {
+    todo!("(refills, percent of charge left)")
+}
+
+fn main() {
+    let q = latch(true, 1000);
+    println!("Two who lean: write 1, hold 1000 cycles, still {}", q as u8);
+    for (label, period) in [("refilled every 64 ms", Some(64)), ("never refilled", None)] {
+        let (refills, charge) = calabash(200, period);
+        let reads = if charge > 50 { 1 } else { 0 };
+        println!("Calabash {}: {} refills, {}% full after 200 ms, reads {}", label, refills, charge, reads);
+    }
+}
+```
+
+```rust-solution
+fn latch(q: bool, cycles: u32) -> bool {
+    let mut q = q;
+    for _ in 0..cycles { let qbar = !q; q = !qbar; }
+    q
+}
+fn calabash(ms: u32, refresh_every: Option<u32>) -> (u32, u32) {
+    let (mut charge, mut refills) = (100u32, 0u32);
+    for t in 1..=ms {
+        charge = charge.saturating_sub(1);
+        if let Some(p) = refresh_every { if t % p == 0 { charge = 100; refills += 1; } }
+    }
+    (refills, charge)
+}
+fn main() {
+    let q = latch(true, 1000);
+    println!("Two who lean: write 1, hold 1000 cycles, still {}", q as u8);
+    for (label, period) in [("refilled every 64 ms", Some(64)), ("never refilled", None)] {
+        let (refills, charge) = calabash(200, period);
+        let reads = if charge > 50 { 1 } else { 0 };
+        println!("Calabash {}: {} refills, {}% full after 200 ms, reads {}", label, refills, charge, reads);
+    }
+}
+```
+
 ### Letter 11: On the Clock and the Drum That Keeps the Village in Step
 
 Dear Reader,
@@ -531,6 +979,68 @@ The implication for the reader who would build is that the clock frequency, the 
 
 I find the drum a thing of beauty in itself. Three billion times a second, a single signal rises across a landscape of a billion switches, and at each rising everything that was in flux becomes, for a few picoseconds, exact; and from those exact instants, strung together, we build the fiction that a computer moves cleanly from state to state. It does not. It thrashes and settles and thrashes again, and what makes it a computer is only that it is never asked a question except on the beat. The drummer at the festival knows this: the dance is not in the feet but in the agreement about when the feet count.
 
+```rust-exercise
+//! task: The master drum sets its tempo by the slowest dancer. Write `path_delay`, the picoseconds a signal needs to cross a path given the delays of its gates in turn, and `clock_ghz`, the fastest beat a period in picoseconds allows; the period of any path is its delay plus the 30 ps of setup time and 20 ps of skew that the letter describes. The program then finds the critical path and shows what splitting it buys.
+//! expect: ripple carry: 384 ps
+//! expect: lookahead: 180 ps
+//! expect: decoder: 80 ps
+//! expect: critical path: ripple carry, period 434 ps, clock 2.3 GHz
+//! expect: after splitting it: lookahead, period 230 ps, clock 4.3 GHz
+//! hint: Gates in series add their delays; and a frequency is one over a period, so a period in picoseconds gives 1000 / T gigahertz.
+fn path_delay(gates: &[u32]) -> u32 {
+    todo!("the sum of the gate delays along the path")
+}
+
+fn clock_ghz(period_ps: u32) -> f64 {
+    todo!("one over the period, in GHz")
+}
+
+const SETUP_PS: u32 = 30;
+const SKEW_PS: u32 = 20;
+
+fn slowest<'a>(paths: &'a [(&'a str, Vec<u32>)]) -> &'a (&'a str, Vec<u32>) {
+    paths.iter().max_by_key(|(_, g)| path_delay(g)).unwrap()
+}
+
+fn main() {
+    let paths: Vec<(&str, Vec<u32>)> = vec![
+        ("ripple carry", vec![12; 32]),
+        ("lookahead", vec![15; 12]),
+        ("decoder", vec![15, 15, 12, 18, 20]),
+    ];
+    for (name, gates) in &paths {
+        println!("{}: {} ps", name, path_delay(gates));
+    }
+    let (name, gates) = slowest(&paths);
+    let period = path_delay(gates) + SETUP_PS + SKEW_PS;
+    println!("critical path: {}, period {} ps, clock {:.1} GHz", name, period, clock_ghz(period));
+    let (name, gates) = slowest(&paths[1..]);
+    let period = path_delay(gates) + SETUP_PS + SKEW_PS;
+    println!("after splitting it: {}, period {} ps, clock {:.1} GHz", name, period, clock_ghz(period));
+}
+```
+
+```rust-solution
+fn path_delay(gates: &[u32]) -> u32 { gates.iter().sum() }
+fn clock_ghz(period_ps: u32) -> f64 { 1000.0 / period_ps as f64 }
+const SETUP_PS: u32 = 30;
+const SKEW_PS: u32 = 20;
+
+fn slowest<'a>(paths: &'a [(&'a str, Vec<u32>)]) -> &'a (&'a str, Vec<u32>) {
+    paths.iter().max_by_key(|(_, g)| path_delay(g)).unwrap()
+}
+fn main() {
+    let paths: Vec<(&str, Vec<u32>)> = vec![("ripple carry", vec![12; 32]), ("lookahead", vec![15; 12]), ("decoder", vec![15, 15, 12, 18, 20])];
+    for (name, gates) in &paths { println!("{}: {} ps", name, path_delay(gates)); }
+    let (name, gates) = slowest(&paths);
+    let period = path_delay(gates) + SETUP_PS + SKEW_PS;
+    println!("critical path: {}, period {} ps, clock {:.1} GHz", name, period, clock_ghz(period));
+    let (name, gates) = slowest(&paths[1..]);
+    let period = path_delay(gates) + SETUP_PS + SKEW_PS;
+    println!("after splitting it: {}, period {} ps, clock {:.1} GHz", name, period, clock_ghz(period));
+}
+```
+
 ### Letter 12: On the Datapath and the Control Unit
 
 Dear Reader,
@@ -571,6 +1081,93 @@ The implication is that there are only two kinds of thing on a processor's floor
 
 I find a particular pleasure in the fact that a thinking machine, when you open it, divides into something that can do everything and knows nothing, and something that knows what to do and can do nothing. Neither half is intelligent. The datapath is canals; the control unit is a man with a schedule. And yet, together, driven by the drum, they fetch, decode and execute without rest, and from `add x1, x2, x3` three billion times a second comes every ledger, every image and every sentence the machine has ever produced. The farmers of Gezira built their half of this a century ago, in earth and concrete and a schedule on a card. The engineers built the other half in silicon. They are the same design.
 
+```rust-exercise
+//! task: The canals of Gezira are the datapath; the gatekeeper with his schedule is the control unit. The `Cpu` below is the canals: an accumulator, a program counter that advances by 4, and four registers, with x2 holding 4,750 and x3 holding 2,380. Write `control`, the gatekeeper: a `match` on the instruction that opens the right gates, loading a register into the accumulator, adding one to it, storing it back, or halting, and reports whether the machine should go on.
+//! expect: pc 0 LOAD x2: acc 4750, x1 0
+//! expect: pc 4 ADD x3: acc 7130, x1 0
+//! expect: pc 8 STORE x1: acc 7130, x1 7130
+//! expect: pc 12 HALT: acc 7130, x1 7130
+//! expect: 3 instructions executed, x1 holds 7130
+//! hint: Every arm of the match is one configuration of the gates: which register is read, whether the adder is in the path, where the result is written; and every arm but HALT lets the program counter take its next step.
+struct Cpu {
+    acc: u32,
+    pc: u32,
+    regs: [u32; 4],
+}
+
+enum Instr {
+    Load(usize),
+    Add(usize),
+    Store(usize),
+    Halt,
+}
+
+fn control(cpu: &mut Cpu, instr: &Instr) -> bool {
+    todo!("set the gates; return false only on Halt")
+}
+
+fn name(instr: &Instr) -> String {
+    match instr {
+        Instr::Load(r) => format!("LOAD x{}", r),
+        Instr::Add(r) => format!("ADD x{}", r),
+        Instr::Store(r) => format!("STORE x{}", r),
+        Instr::Halt => "HALT".to_string(),
+    }
+}
+
+fn main() {
+    let program = [Instr::Load(2), Instr::Add(3), Instr::Store(1), Instr::Halt];
+    let mut cpu = Cpu { acc: 0, pc: 0, regs: [0, 0, 4750, 2380] };
+    let mut executed = 0;
+    loop {
+        let instr = &program[(cpu.pc / 4) as usize];
+        let pc = cpu.pc;
+        let running = control(&mut cpu, instr);
+        println!("pc {} {}: acc {}, x1 {}", pc, name(instr), cpu.acc, cpu.regs[1]);
+        if !running { break; }
+        executed += 1;
+    }
+    println!("{} instructions executed, x1 holds {}", executed, cpu.regs[1]);
+}
+```
+
+```rust-solution
+struct Cpu { acc: u32, pc: u32, regs: [u32; 4] }
+enum Instr { Load(usize), Add(usize), Store(usize), Halt }
+fn control(cpu: &mut Cpu, instr: &Instr) -> bool {
+    match instr {
+        Instr::Load(r) => cpu.acc = cpu.regs[*r],
+        Instr::Add(r) => cpu.acc += cpu.regs[*r],
+        Instr::Store(r) => cpu.regs[*r] = cpu.acc,
+        Instr::Halt => return false,
+    }
+    cpu.pc += 4;
+    true
+}
+fn name(instr: &Instr) -> String {
+    match instr {
+        Instr::Load(r) => format!("LOAD x{}", r),
+        Instr::Add(r) => format!("ADD x{}", r),
+        Instr::Store(r) => format!("STORE x{}", r),
+        Instr::Halt => "HALT".to_string(),
+    }
+}
+fn main() {
+    let program = [Instr::Load(2), Instr::Add(3), Instr::Store(1), Instr::Halt];
+    let mut cpu = Cpu { acc: 0, pc: 0, regs: [0, 0, 4750, 2380] };
+    let mut executed = 0;
+    loop {
+        let instr = &program[(cpu.pc / 4) as usize];
+        let pc = cpu.pc;
+        let running = control(&mut cpu, instr);
+        println!("pc {} {}: acc {}, x1 {}", pc, name(instr), cpu.acc, cpu.regs[1]);
+        if !running { break; }
+        executed += 1;
+    }
+    println!("{} instructions executed, x1 holds {}", executed, cpu.regs[1]);
+}
+```
+
 ### Letter 13: On the Instruction Set and the Treaty Between Hardware and Software
 
 Dear Reader,
@@ -592,6 +1189,61 @@ The implication for this continent is concrete, and I will state it plainly beca
 There is one more lesson in the treaty, and it concerns the word architecture itself. Nothing in the ISA is physical. It is a specification, a text, an agreement, and yet it outlives every chip ever built to it. The x86 processors of 1978 are dust; the treaty they implemented runs in a data centre tonight. The hardware is the implementation; the architecture is the idea; and the idea is what persists. When we return to the sand in the next part, to the furnaces and crystals and the printing of light, remember that all of that heroic physical labour exists to realise, in matter, a document that some engineers agreed upon, and that the document would remain true if every fab on earth were to close.
 
 I find this the most hopeful fact in the book so far. Between the thinking of a programmer and the physics of a crystal stands not a machine but a text, and a text can be read by anyone. The traders of the Sahel did not need to own the market to speak its language; they needed only to learn it. The treaty between hardware and software is of the same nature, and one of its versions has now been written so that any builder who can read may sign.
+
+```rust-exercise
+//! task: Three RISC-V words arrive at the control unit, and the treaty says exactly where each field lies: opcode in bits 0–6, rd in 7–11, rs1 in 15–19, rs2 in 20–24, funct7 in 25–31. The decoder is written; the clerk who reads a field out of the word is not. Write `field(word, lo, len)`: the `len` bits starting at bit `lo`, as a number.
+//! expect: add x1, x2, x3
+//! expect: sub x4, x5, x6
+//! expect: addi x7, x0, 42
+//! hint: Shift the word right by `lo` so the field starts at bit zero, then keep only `len` bits with a mask of `(1 << len) - 1`. The treaty is nothing but these two operations, agreed to the bit.
+fn field(word: u32, lo: u32, len: u32) -> u32 {
+    todo!("read `len` bits of `word` starting at bit `lo`")
+}
+
+fn decode(word: u32) -> String {
+    let opcode = field(word, 0, 7);
+    let rd = field(word, 7, 5);
+    let rs1 = field(word, 15, 5);
+    let rs2 = field(word, 20, 5);
+    let funct7 = field(word, 25, 7);
+    match opcode {
+        0x33 => format!("{} x{}, x{}, x{}", if funct7 == 0x20 { "sub" } else { "add" }, rd, rs1, rs2),
+        0x13 => format!("addi x{}, x{}, {}", rd, rs1, (word as i32) >> 20),
+        _ => String::from("a word the treaty does not know"),
+    }
+}
+
+fn main() {
+    for word in [0x003100B3u32, 0x40628233, 0x02A00393] {
+        println!("{}", decode(word));
+    }
+}
+```
+
+```rust-solution
+fn field(word: u32, lo: u32, len: u32) -> u32 {
+    (word >> lo) & ((1 << len) - 1)
+}
+
+fn decode(word: u32) -> String {
+    let opcode = field(word, 0, 7);
+    let rd = field(word, 7, 5);
+    let rs1 = field(word, 15, 5);
+    let rs2 = field(word, 20, 5);
+    let funct7 = field(word, 25, 7);
+    match opcode {
+        0x33 => format!("{} x{}, x{}, x{}", if funct7 == 0x20 { "sub" } else { "add" }, rd, rs1, rs2),
+        0x13 => format!("addi x{}, x{}, {}", rd, rs1, (word as i32) >> 20),
+        _ => String::from("a word the treaty does not know"),
+    }
+}
+
+fn main() {
+    for word in [0x003100B3u32, 0x40628233, 0x02A00393] {
+        println!("{}", decode(word));
+    }
+}
+```
 
 ## Part III: The Crystal
 
@@ -615,6 +1267,35 @@ Why does the industry endure this expense? Because of what one wrong atom does. 
 
 Stand back and consider what has been done. A grey rock from the ground has been reduced in a furnace older than Rome, turned into a gas, sorted by its boiling point until a billion atoms stand in a row with no stranger among them, and laid down again as a solid. Nothing in this chain is clever in the sense of being a trick; every step is a known property of matter, applied with patience and at scale. The Nok smith and the Delta distiller already held the two ideas between them. What the twentieth century added was the decision to carry both to the end, past gold, past anything, to the point where the material is pure enough to be told what to be. And the next letter is about telling it.
 
+```rust-exercise
+//! task: A cubic centimetre of silicon holds 5 × 10²² atoms. The furnace at Nok leaves two nines, the goldsmith of Kumasi three, the Siemens columns nine. Write `strangers(nines)`: how many foreign atoms remain in that cubic centimetre when the silicon is pure to that many nines.
+//! expect: 2 nines, the arc furnace: 5.0e20 strangers per cm3
+//! expect: 3 nines, Kumasi gold: 5.0e19 strangers per cm3
+//! expect: 9 nines, polysilicon: 5.0e13 strangers per cm3
+//! hint: Each nine of purity leaves one stranger in ten times fewer; n nines means one in 10^n. `10f64.powi(n as i32)` is the census of the village.
+fn strangers(nines: u32) -> f64 {
+    todo!("5e22 atoms, one stranger in 10^nines")
+}
+
+fn main() {
+    for (nines, grade) in [(2, "the arc furnace"), (3, "Kumasi gold"), (9, "polysilicon")] {
+        println!("{} nines, {}: {:.1e} strangers per cm3", nines, grade, strangers(nines));
+    }
+}
+```
+
+```rust-solution
+fn strangers(nines: u32) -> f64 {
+    5e22 / 10f64.powi(nines as i32)
+}
+
+fn main() {
+    for (nines, grade) in [(2, "the arc furnace"), (3, "Kumasi gold"), (9, "polysilicon")] {
+        println!("{} nines, {}: {:.1e} strangers per cm3", nines, grade, strangers(nines));
+    }
+}
+```
+
 ### Letter 15: On the Czochralski Crystal and the Ingot Pulled from the Melt
 
 Dear Reader,
@@ -634,6 +1315,38 @@ Why does the melt copy the seed and not do something of its own? Because freezin
 Two more facts belong to this letter because they shape all that follows. First, the quartz crucible dissolves slightly into the melt, so that every Czochralski crystal contains oxygen, roughly a few parts per million, held between the silicon atoms. This was once thought a contamination; it turned out to strengthen the wafer against warping in the furnaces to come, and to attract other impurities to itself and away from the transistors, and so it is tolerated and even relied upon. Second, because the melt is stirred and the dopant is in the melt, the finished crystal is doped evenly from end to end, and its electrical resistance, measured at the top and the bottom, tells the grower that the crystal is uniform. This is the first *characterisation* of a chip: a measurement of a property that cannot be seen, made to stand in for a structure that cannot be inspected atom by atom.
 
 Think of what hangs from that cable at the end of the pull. A column of silicon the weight of a grown man, in which a hundred kilograms of atoms, more than 10²⁷ of them, stand in one unbroken lattice, so that the orientation chosen by a seed the thickness of a pencil is obeyed two metres away by atoms that never touched it. We did not design this obedience. It is the property of matter that like settles beside like, and all the Czochralski method does is give that property a quiet enough room to work in. A baobab lays down a ring a year and is a thousand years growing. The crystal grows a centimetre an hour and is a day in the making, and it is more perfect than any living thing has ever been, because it has only one thing to be.
+
+```rust-exercise
+//! task: The puller at the cable has pulled a 300 millimetre ingot, and the potter of Dada would like to know what hangs from it. Write `ingot_kg(diameter_mm, length_m)`: the mass of a cylinder of silicon, whose density is 2.33 grams per cubic centimetre. The time on the cable, at a millimetre a minute, is already reckoned.
+//! expect: 1.0 m ingot: 165 kg, 16.7 hours on the cable
+//! expect: 2.0 m ingot: 329 kg, 33.3 hours on the cable
+//! hint: A cylinder's volume is π·r²·L. Work in centimetres so the density applies directly (300 mm is 30 cm across, so r = 15), then divide the grams by a thousand.
+fn ingot_kg(diameter_mm: f64, length_m: f64) -> f64 {
+    todo!("pi r^2 L in cm^3, times 2.33 g/cm^3, in kilograms")
+}
+
+fn main() {
+    for length_m in [1.0, 2.0] {
+        let minutes = length_m * 1000.0; // one millimetre a minute
+        println!("{:.1} m ingot: {:.0} kg, {:.1} hours on the cable", length_m, ingot_kg(300.0, length_m), minutes / 60.0);
+    }
+}
+```
+
+```rust-solution
+fn ingot_kg(diameter_mm: f64, length_m: f64) -> f64 {
+    let r_cm = diameter_mm / 20.0;
+    let volume_cm3 = std::f64::consts::PI * r_cm * r_cm * (length_m * 100.0);
+    volume_cm3 * 2.33 / 1000.0
+}
+
+fn main() {
+    for length_m in [1.0, 2.0] {
+        let minutes = length_m * 1000.0; // one millimetre a minute
+        println!("{:.1} m ingot: {:.0} kg, {:.1} hours on the cable", length_m, ingot_kg(300.0, length_m), minutes / 60.0);
+    }
+}
+```
 
 ### Letter 16: On the Wafer and the Mirror Made of Sand
 
@@ -656,6 +1369,40 @@ Finally the wafer is cleaned, in a succession of baths of ammonia and peroxide a
 <figure class="art"><img src="art/silicon/wafer.webp" srcset="art/silicon/wafer-700.webp 700w, art/silicon/wafer.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" width="1400" height="526" alt="A polished 300 mm silicon wafer, tilted in the light, its surface a grid of identical dark rectangular dies" loading="lazy" decoding="async"><figcaption>A wafer: a slice of one single crystal, polished flatter than any mirror, carrying its grid of dies. Every die is the same chip, printed by the same light.</figcaption></figure>
 
 Look at the disc in this picture and see it as the fab sees it: not a mirror but a page, with its notch for orientation and its faint grid of rectangles yet to be drawn, each rectangle a *die* that will become one chip. Hundreds of dies on one wafer, all to be written at once, by the same light, in the same steps, so that the whole cost of what follows is divided by the number of good dies the page yields. Every choice from here, the size of a chip, the price of a phone, the economics of a nation's fab, descends from the arithmetic of this circle. We have the crystal, the purity and the page. In the next part we learn to write on it, and the writing is done with light.
+
+```rust-exercise
+//! task: This program divides the area of a 300 millimetre wafer by the area of a die and calls the quotient the number of dies, but a wafer is a circle and a die is a rectangle, and the dies that straddle the rim are lost. Use the fab's rule of thumb instead: dies per wafer = ⌊π·d²/(4·A) − π·d/√(2·A)⌋.
+//! expect: die of 50 mm2: 1319 dies on the wafer
+//! expect: die of 100 mm2: 640 dies on the wafer
+//! expect: die of 400 mm2: 143 dies on the wafer
+//! expect: die of 800 mm2: 64 dies on the wafer
+//! hint: The first term is the naive quotient you already have; the second is the ring of broken dies along the rim, roughly the circumference divided by a die's diagonal. Subtract it, then take the floor.
+fn dies_per_wafer(diameter_mm: f64, die_mm2: f64) -> u32 {
+    let wafer_area = std::f64::consts::PI * diameter_mm * diameter_mm / 4.0;
+    (wafer_area / die_mm2) as u32
+}
+
+fn main() {
+    for die in [50.0, 100.0, 400.0, 800.0] {
+        println!("die of {:.0} mm2: {} dies on the wafer", die, dies_per_wafer(300.0, die));
+    }
+}
+```
+
+```rust-solution
+fn dies_per_wafer(diameter_mm: f64, die_mm2: f64) -> u32 {
+    let pi = std::f64::consts::PI;
+    let whole = pi * diameter_mm * diameter_mm / (4.0 * die_mm2);
+    let rim = pi * diameter_mm / (2.0 * die_mm2).sqrt();
+    (whole - rim).floor() as u32
+}
+
+fn main() {
+    for die in [50.0, 100.0, 400.0, 800.0] {
+        println!("die of {:.0} mm2: {} dies on the wafer", die, dies_per_wafer(300.0, die));
+    }
+}
+```
 
 ## Part IV: The Printing of Light
 
@@ -717,6 +1464,37 @@ Two difficulties remain, and both are matters of degree rather than kind. The fi
 
 The second difficulty is the limit of light. A lens cannot focus light into a spot much smaller than the light's own wavelength, and the finest line a scanner can print is roughly proportional to the wavelength divided by the lens's gathering power. This is why the industry has descended from 365 to 193 to 13.5 nanometres, and why, between those steps, it learned to print one pattern in two or more exposures and to use water as part of the lens. We shall come to those letters. For now hold the whole of it: coat, expose, develop, act, strip; repeat with a new stencil; repeat sixty times; and the pattern of a city grows on a mirror of sand. The Egba women did not know they were practising lithography. The fab engineers, most of them, do not know they are making adire. The structure is the same, and it was there before either of them, waiting to be found by whoever needed to put a pattern where their hands could not reach.
 
+```rust-exercise
+//! task: The finest line a scanner can print is Rayleigh's: R = k₁·λ/NA, the wavelength divided by the lens's gathering power, scaled by a factor k₁ that a comfortable single exposure holds near 0.4. Write `finest_line_nm(k1, wavelength_nm, na)` and see why the fab filled the gap under its lens with water, and then abandoned the lens altogether.
+//! expect: 193 nm in air, NA 0.93: 83.0 nm
+//! expect: 193 nm through water, NA 1.35: 57.2 nm
+//! expect: 13.5 nm EUV, NA 0.33: 16.4 nm
+//! hint: It is one multiplication and one division. Water does not change the light; it changes NA, and NA is in the denominator.
+fn finest_line_nm(k1: f64, wavelength_nm: f64, na: f64) -> f64 {
+    todo!("Rayleigh: k1 times wavelength over NA")
+}
+
+fn main() {
+    let scanners = [("193 nm in air", 193.0, 0.93), ("193 nm through water", 193.0, 1.35), ("13.5 nm EUV", 13.5, 0.33)];
+    for (name, wavelength, na) in scanners {
+        println!("{}, NA {}: {:.1} nm", name, na, finest_line_nm(0.4, wavelength, na));
+    }
+}
+```
+
+```rust-solution
+fn finest_line_nm(k1: f64, wavelength_nm: f64, na: f64) -> f64 {
+    k1 * wavelength_nm / na
+}
+
+fn main() {
+    let scanners = [("193 nm in air", 193.0, 0.93), ("193 nm through water", 193.0, 1.35), ("13.5 nm EUV", 13.5, 0.33)];
+    for (name, wavelength, na) in scanners {
+        println!("{}, NA {}: {:.1} nm", name, na, finest_line_nm(0.4, wavelength, na));
+    }
+}
+```
+
 ### Letter 18: On Etching and Deposition and the Sculptor Who Both Carves and Adds
 
 Dear Reader,
@@ -763,6 +1541,73 @@ Go now to Kano, or Zaria, or across the Sahel to Djenné, and watch a wall built
 
 Here is the deep thing. A sculptor in stone only removes; a potter only adds; the chip demands both, in alternation, dozens of times, and because every step acts on the *whole wafer*, each step must be chosen so that it harms nothing already made. This is the discipline called *selectivity*: the etch that cuts silicon dioxide must leave the silicon nitride beneath it standing, so that nitride can be laid as an *etch stop*, a floor the etch cannot pass. The strip that removes resist must not touch the metal under it. Every recipe in a fab is a pair of promises, that it will act on this and that it will spare that, and a chip is possible because such pairs exist in chemistry for every material the chip is made of. There is a quiet wonder in this. Nature happened to supply, in a few dozen gases and acids, a set of tools each of which touches one thing and ignores the others, so that a blind sculptor, working on a surface he can never see, in an order written down beforehand, can carve and add his way to a city. The mud mason and the plasma engineer are the same craftsman, and the craft was there in the chemistry before either picked up a tool.
 
+```rust-exercise
+//! task: The wall at Djenné is the sum of its coats, and so is the wafer: a stack of layers, each a material and a thickness in nanometres, the last laid on top. Deposition is written. Write `etch`: it removes up to `nm` of the named material from the top of the stack, layer by layer, and must stop the moment the top layer is a different material, because that layer is its etch stop.
+//! expect: copper 25 nm
+//! expect: nitride 20 nm
+//! expect: oxide 100 nm
+//! expect: 145 nm above the silicon
+//! hint: Look at `stack.last_mut()`. If it is the named material, eat from it (thinning it, or popping it and carrying the remainder on); if it is anything else, or the stack is empty, the etch has met its floor and the loop ends.
+fn deposit(stack: &mut Vec<(&'static str, u32)>, material: &'static str, nm: u32) {
+    stack.push((material, nm));
+}
+
+fn etch(stack: &mut Vec<(&'static str, u32)>, material: &str, nm: u32) {
+    todo!("remove up to `nm` of `material` from the top; stop at any other material")
+}
+
+fn main() {
+    let mut stack = Vec::new();
+    deposit(&mut stack, "oxide", 100);
+    deposit(&mut stack, "nitride", 20);
+    deposit(&mut stack, "oxide", 60);
+    etch(&mut stack, "oxide", 100); // asks for more than is there: the nitride floor must hold
+    deposit(&mut stack, "copper", 40);
+    etch(&mut stack, "copper", 15);
+    for (material, nm) in stack.iter().rev() {
+        println!("{} {} nm", material, nm);
+    }
+    println!("{} nm above the silicon", stack.iter().map(|(_, nm)| nm).sum::<u32>());
+}
+```
+
+```rust-solution
+fn deposit(stack: &mut Vec<(&'static str, u32)>, material: &'static str, nm: u32) {
+    stack.push((material, nm));
+}
+
+fn etch(stack: &mut Vec<(&'static str, u32)>, material: &str, mut nm: u32) {
+    while nm > 0 {
+        match stack.last_mut() {
+            Some((top, thickness)) if *top == material => {
+                if *thickness > nm {
+                    *thickness -= nm;
+                    nm = 0;
+                } else {
+                    nm -= *thickness;
+                    stack.pop();
+                }
+            }
+            _ => break,
+        }
+    }
+}
+
+fn main() {
+    let mut stack = Vec::new();
+    deposit(&mut stack, "oxide", 100);
+    deposit(&mut stack, "nitride", 20);
+    deposit(&mut stack, "oxide", 60);
+    etch(&mut stack, "oxide", 100); // asks for more than is there: the nitride floor must hold
+    deposit(&mut stack, "copper", 40);
+    etch(&mut stack, "copper", 15);
+    for (material, nm) in stack.iter().rev() {
+        println!("{} {} nm", material, nm);
+    }
+    println!("{} nm above the silicon", stack.iter().map(|(_, nm)| nm).sum::<u32>());
+}
+```
+
 ### Letter 19: On Ion Implantation and the Rain of Atoms
 
 Dear Reader,
@@ -780,6 +1625,39 @@ The magnet, too, has a cousin in the farmyard. When the harvest is threshed, the
 There is a price for firing atoms into a crystal, and it is damage. Each ion that ploughs into the lattice knocks hundreds of silicon atoms from their sites before it stops, leaving a wake of disorder; at a heavy dose the top layer is turned to glass, with no lattice at all. And the dopant atoms, when they stop, lie wherever they halted, between the lattice sites rather than on them, and a boron atom between sites is electrically useless: it must sit *in* the lattice, holding hands with four neighbours, before its missing hand becomes a hole. So every implant is followed by an *anneal*. The wafer is heated, in the older process to around 1,000 °C for a minute in a furnace, in the modern one by lamps or a laser to a higher temperature for a second or even a millisecond, and in that heat the atoms become mobile enough to find their places again: the lattice knits itself closed, and the dopants settle onto the sites they displace, where they become what they were sent to be. The anneal must be hot enough to heal and short enough that the dopants do not wander, since every second at temperature spreads the carefully drawn regions a little, and at modern dimensions a little is too much. Hence the race to shorter anneals: the heat must come and go before the atoms have time to do anything but go home.
 
 Consider what has been accomplished when the anneal is done. A patch of the wafer, drawn by a stencil of light, now contains a precisely counted number of chosen atoms, at a chosen depth, each sitting correctly in a lattice that has healed around it, with no visible mark anywhere that anything happened. It is as if a farmer could plant a field, have the soil close over every seed, and walk away leaving the ground as smooth as before, with the certainty that every seed lies at the right depth, because he counted them as they left his hand. The crystal's own tendency to repair itself, to find the lowest-energy arrangement when given heat and a moment, does the second half of the work for nothing. We fire the rain; the silicon receives it and heals. The two halves fit as if they were made for each other, and they were not made at all.
+
+```rust-exercise
+//! task: The implanter counts its seeds as a dose, ions per square centimetre, and its energy buries them to a depth in nanometres. The groundnut farmer wants the planting density: strangers per cubic centimetre. Write `concentration(dose_per_cm2, depth_nm)`, spreading the dose evenly through that depth, and the program will also tell you how many strangers that is per million silicon atoms, against the 5 × 10²² atoms in a cubic centimetre.
+//! expect: threshold adjust: 2.0e17 per cm3, 4 strangers per million
+//! expect: source and drain: 3.3e20 per cm3, 6667 strangers per million
+//! expect: deep well: 1.0e17 per cm3, 2 strangers per million
+//! hint: Seeds per field divided by the depth of the furrow gives seeds per volume; the only care is units. A nanometre is 1e-7 centimetres.
+fn concentration(dose_per_cm2: f64, depth_nm: f64) -> f64 {
+    todo!("dose over depth, with the depth in centimetres")
+}
+
+fn main() {
+    let implants = [("threshold adjust", 1e12, 50.0), ("source and drain", 1e15, 30.0), ("deep well", 1e13, 1000.0)];
+    for (name, dose, depth) in implants {
+        let c = concentration(dose, depth);
+        println!("{}: {:.1e} per cm3, {:.0} strangers per million", name, c, c / 5e22 * 1e6);
+    }
+}
+```
+
+```rust-solution
+fn concentration(dose_per_cm2: f64, depth_nm: f64) -> f64 {
+    dose_per_cm2 / (depth_nm * 1e-7)
+}
+
+fn main() {
+    let implants = [("threshold adjust", 1e12, 50.0), ("source and drain", 1e15, 30.0), ("deep well", 1e13, 1000.0)];
+    for (name, dose, depth) in implants {
+        let c = concentration(dose, depth);
+        println!("{}: {:.1e} per cm3, {:.0} strangers per million", name, c, c / 5e22 * 1e6);
+    }
+}
+```
 
 ### Letter 20: On the Oxide and the Gift That Chose Silicon
 
@@ -821,6 +1699,42 @@ The escape was to change the material rather than the thickness. Capacitance dep
 </figure>
 
 I want you to notice the shape of this history, because it recurs. A property of matter, discovered and not designed, made an industry possible. The industry rode that property for fifty years, thinning the oxide generation after generation. Then it met a wall that was not an engineering wall but a physical one, the thickness of five atoms and the wave nature of the electron, and it did not break through the wall; it went around, by finding another property of matter, the high dielectric constant of a metal oxide, that had been waiting in the periodic table all along. The gift that chose silicon was the first of these gifts. Hafnium was the second. There is no reason to think they are the last. The elements were all made in stars long before anyone needed them, with their oxides and their dielectric constants fixed, and chipmaking is in large part the slow discovery of which gift answers which need.
+
+```rust-exercise
+//! task: This program believes the oxide grows at a steady rate, as if fresh silicon were always at the surface. But the growth is self-limiting: new oxygen must diffuse through the glass already made. Deal and Grove wrote the law as x² + A·x = B·t, with A = 165 nm and B = 11700 nm² per hour for dry oxygen at 1,000 °C. Solve it for the thickness x and watch the doubling of time stop doubling the oxide.
+//! expect: 1 h in the furnace: 53.5 nm
+//! expect: 2 h in the furnace: 91.3 nm
+//! expect: 4 h in the furnace: 149.0 nm
+//! expect: 8 h in the furnace: 234.4 nm
+//! hint: It is a quadratic in x with a positive root: x = (−A + √(A² + 4·B·t)) / 2. When x is small the x² term hardly matters and growth is linear; when x is large it dominates and growth slows to a square root.
+const A: f64 = 165.0;
+const B: f64 = 11700.0;
+
+fn oxide_nm(hours: f64) -> f64 {
+    B * hours / A
+}
+
+fn main() {
+    for hours in [1.0, 2.0, 4.0, 8.0] {
+        println!("{:.0} h in the furnace: {:.1} nm", hours, oxide_nm(hours));
+    }
+}
+```
+
+```rust-solution
+const A: f64 = 165.0;
+const B: f64 = 11700.0;
+
+fn oxide_nm(hours: f64) -> f64 {
+    (-A + (A * A + 4.0 * B * hours).sqrt()) / 2.0
+}
+
+fn main() {
+    for hours in [1.0, 2.0, 4.0, 8.0] {
+        println!("{:.0} h in the furnace: {:.1} nm", hours, oxide_nm(hours));
+    }
+}
+```
 
 ### Letter 21: On Metal Layers and the City Built Upward
 
@@ -877,6 +1791,48 @@ The implications reach further than you might think. In the early decades the tr
 
 Stand back and count the storeys. Ten to fifteen levels of copper, each patterned by its own lithography, each polished flat before the next is laid, each connected to its neighbours by vias in their hundreds of millions, the whole rising perhaps ten micrometres above the silicon, a tenth of the thickness of a hair, and containing within that height, on a chip the size of a thumbnail, more kilometres of wire than there are roads in Lagos. We did not design the shape of this city from nothing; the hierarchy of roads is forced on anyone who must move flow across a plane, and it would be found by any civilisation building either chips or cities. What we did was discover that copper could be inlaid like silver in ebony, and polished like a floor, and stacked like a mud wall, and that the same rules which lay out a metropolis would lay out a thinking machine.
 
+```rust-exercise
+//! task: A signal must cross a millimetre of copper, and the question is whether to send it down a Mushin side street or over the Third Mainland Bridge. Write `resistance_ohm(length_um, width_nm, thickness_nm)` for a square-sectioned copper wire, R = ρ·L/(w·t), with ρ = 1.7 × 10⁻⁸ ohm-metres. The capacitance, 0.2 femtofarads per micrometre, and the RC delay are already reckoned; compare them with one tick of a 4 gigahertz clock.
+//! expect: 30 nm wire, 1 mm long: 18889 ohm, 3777.8 ps
+//! expect: 60 nm wire, 1 mm long: 4722 ohm, 944.4 ps
+//! expect: 1000 nm wire, 1 mm long: 17 ohm, 3.4 ps
+//! expect: one tick at 4 GHz: 250 ps
+//! hint: Put everything in metres before you divide: a micrometre is 1e-6 m and a nanometre 1e-9 m. Halving the width quarters the cross-section, so the resistance, and the delay, go up fourfold.
+const RHO: f64 = 1.7e-8;
+
+fn resistance_ohm(length_um: f64, width_nm: f64, thickness_nm: f64) -> f64 {
+    todo!("rho L over the cross-section, all in metres")
+}
+
+fn main() {
+    let length_um = 1000.0;
+    for width in [30.0, 60.0, 1000.0] {
+        let r = resistance_ohm(length_um, width, width);
+        let c = 0.2e-15 * length_um;
+        println!("{:.0} nm wire, 1 mm long: {:.0} ohm, {:.1} ps", width, r, r * c * 1e12);
+    }
+    println!("one tick at 4 GHz: {:.0} ps", 1e12 / 4e9);
+}
+```
+
+```rust-solution
+const RHO: f64 = 1.7e-8;
+
+fn resistance_ohm(length_um: f64, width_nm: f64, thickness_nm: f64) -> f64 {
+    RHO * (length_um * 1e-6) / ((width_nm * 1e-9) * (thickness_nm * 1e-9))
+}
+
+fn main() {
+    let length_um = 1000.0;
+    for width in [30.0, 60.0, 1000.0] {
+        let r = resistance_ohm(length_um, width, width);
+        let c = 0.2e-15 * length_um;
+        println!("{:.0} nm wire, 1 mm long: {:.0} ohm, {:.1} ps", width, r, r * c * 1e12);
+    }
+    println!("one tick at 4 GHz: {:.0} ps", 1e12 / 4e9);
+}
+```
+
 ### Letter 22: On EUV and the Light Made from Tin
 
 Dear Reader,
@@ -894,6 +1850,45 @@ The mirrors themselves are the third difficulty, and the one that most nearly ma
 Now the machine. It is the size of a bus and weighs some 180 tonnes; it is shipped in dozens of containers aboard several cargo aircraft and takes months to assemble on site. It holds the wafer on a stage that moves at speed and settles to within a nanometre, and scans the mask's image across each field while both move in opposite directions. It costs, in its first generation, roughly 150 to 200 million dollars; the newer *high-NA* version, with larger mirrors that gather light more sharply and print finer lines, is reported at roughly twice that. It is made by one company, ASML of Veldhoven in the Netherlands, which does not make the mirrors (Zeiss) or the laser (Trumpf, in Germany) or most of its many thousand other parts, but which alone knows how to make them work together. There is no second supplier because the problem required a quarter of a century of continuous spending by a consortium of the whole industry before it worked at all, and no one else began when it began. A handful of these machines, perhaps a few dozen built each year, print the finest layers of every leading-edge chip on earth.
 
 And the light is made from *tin*. The element whose ions glow at 13.5 nanometres is the metal of cassiterite, the ore that has been dug on the Jos Plateau since before colonial times and made Nigeria, for much of the twentieth century, one of the world's great tin producers, and that is dug today by hand in the hills of North Kivu. I do not know whose tin fills the droplet generator in Veldhoven; the quantities are small and the sources many. But the atom is the same atom, with the same electrons at the same energies, and when a Jos miner holds a lump of cassiterite he holds the element that, stripped of its outer electrons by a laser, gives off the light that writes the world's thoughts. That is worth a moment. The frontier of the industry, its most exotic and expensive act, depends on a property of a common metal that no one chose: that tin, of all the elements, when heated to a star's temperature, happens to glow most brightly at a wavelength that molybdenum and silicon, layered, happen to reflect. The machine is the most complex that humans have built. The reason it works is a coincidence in the periodic table, found and used.
+
+```rust-exercise
+//! task: Two sums from the tin star. First, the energy a photon carries, E = hc/λ, with hc = 1239.84 electron-volt-nanometres: write `photon_ev(wavelength_nm)`. Second, the drummers' relay: each multilayer mirror passes on 70 percent of what it receives, and there are eleven between the plasma and the resist. Write `relayed_percent(reflectivity, mirrors)`.
+//! expect: 193 nm photon: 6.42 eV
+//! expect: 13.5 nm photon: 91.84 eV
+//! expect: 11 mirrors at 70%: 2.0% of the light reaches the resist
+//! hint: The photon is a division. The relay is a multiplication repeated once per mirror, which is `powi`, and the drummers' lesson is that the losses multiply rather than add.
+fn photon_ev(wavelength_nm: f64) -> f64 {
+    todo!("hc over lambda")
+}
+
+fn relayed_percent(reflectivity: f64, mirrors: i32) -> f64 {
+    todo!("reflectivity to the power of the number of mirrors, as a percentage")
+}
+
+fn main() {
+    for wavelength in [193.0, 13.5] {
+        println!("{} nm photon: {:.2} eV", wavelength, photon_ev(wavelength));
+    }
+    println!("11 mirrors at 70%: {:.1}% of the light reaches the resist", relayed_percent(0.7, 11));
+}
+```
+
+```rust-solution
+fn photon_ev(wavelength_nm: f64) -> f64 {
+    1239.84 / wavelength_nm
+}
+
+fn relayed_percent(reflectivity: f64, mirrors: i32) -> f64 {
+    reflectivity.powi(mirrors) * 100.0
+}
+
+fn main() {
+    for wavelength in [193.0, 13.5] {
+        println!("{} nm photon: {:.2} eV", wavelength, photon_ev(wavelength));
+    }
+    println!("11 mirrors at 70%: {:.1}% of the light reaches the resist", relayed_percent(0.7, 11));
+}
+```
 
 ### Letter 23: On the Node and the Honest Naming of Small Things
 
@@ -941,6 +1936,36 @@ The market taught you this long ago. In Lagos the measure for garri or rice is t
 
 Why dwell on a matter of naming? Because the whole of this book's promise is that you should see the thing itself and not its label, and the node name is where the label most tempts us. What has truly happened, from 1971 to today, is that the gate pitch has fallen from ten micrometres to fifty nanometres, two hundredfold, while the gate has changed shape twice to keep its grip; that the voltage fell from five volts to under one and then stopped; that the number of transistors a dollar buys has risen a hundred million times and has lately slowed. These are measurable, and they are magnificent, and they do not need a fictitious nanometre to be so. Moore's law was never a law. It was an observation about how much a determined industry could do each year when it decided to, and the honest wonder is not that a number fell on schedule but that human beings, generation after generation, found a new shape, a new material, a new light, exactly when the old one ran out, and that the periodic table had each of them waiting.
 
+```rust-exercise
+//! task: Look into the bucket. A two-input NAND, four transistors, occupies a cell three contacted gate pitches wide and six metal pitches tall. Write `density_mtr_per_mm2(gate_pitch_nm, metal_pitch_nm)`: the millions of transistors that fit in a square millimetre of such cells. Then notice that nothing on the "3 nm" line measures three nanometres.
+//! expect: "7 nm": gate pitch 57, metal pitch 40 -> 97 million transistors per mm2
+//! expect: "5 nm": gate pitch 51, metal pitch 30 -> 145 million transistors per mm2
+//! expect: "3 nm": gate pitch 48, metal pitch 24 -> 193 million transistors per mm2
+//! hint: Four transistors over the cell's area in square nanometres gives transistors per nm²; a square millimetre is 10¹² of those, and a million is 10⁶. The weight, not the name of the rubber.
+fn density_mtr_per_mm2(gate_pitch_nm: f64, metal_pitch_nm: f64) -> f64 {
+    todo!("4 transistors in a cell 3 gate pitches by 6 metal pitches, per square millimetre, in millions")
+}
+
+fn main() {
+    for (name, gate_pitch, metal_pitch) in [("7 nm", 57.0, 40.0), ("5 nm", 51.0, 30.0), ("3 nm", 48.0, 24.0)] {
+        println!("\"{}\": gate pitch {}, metal pitch {} -> {:.0} million transistors per mm2", name, gate_pitch, metal_pitch, density_mtr_per_mm2(gate_pitch, metal_pitch));
+    }
+}
+```
+
+```rust-solution
+fn density_mtr_per_mm2(gate_pitch_nm: f64, metal_pitch_nm: f64) -> f64 {
+    let cell_nm2 = 3.0 * gate_pitch_nm * 6.0 * metal_pitch_nm;
+    4.0 / cell_nm2 * 1e12 / 1e6
+}
+
+fn main() {
+    for (name, gate_pitch, metal_pitch) in [("7 nm", 57.0, 40.0), ("5 nm", 51.0, 30.0), ("3 nm", 48.0, 24.0)] {
+        println!("\"{}\": gate pitch {}, metal pitch {} -> {:.0} million transistors per mm2", name, gate_pitch, metal_pitch, density_mtr_per_mm2(gate_pitch, metal_pitch));
+    }
+}
+```
+
 ### Letter 24: On Yield, Defects and the Room Cleaner Than Any Hospital
 
 Dear Reader,
@@ -986,6 +2011,49 @@ The honest footnote to the formula is that defects are not perfectly random; the
 A farmer, indeed, would have found this law without a fab. Picture a field of okra after a hailstorm, with the stones fallen at random. Divide the field into small beds and most beds escaped untouched; divide the same field into a few great beds and nearly every bed has a stone in it. The hail is the same; the counting is different; and if the crop can be sold only by the unbroken bed, the farmer with small beds eats and the farmer with large beds does not. The defect density is the hail's density per hectare, the die is the bed, and the exponential is simply the arithmetic of how likely it is that nothing fell in a given patch. Every market woman who sorts a crate of tomatoes from Jos into the whole, the bruised and the spoiled knows the practice that follows from this law, and the industry calls it *binning*. A large die whose defect fell in one of its many identical units, a core, a shader block, a bank of memory, is not thrown away; the dead unit is disabled with a fuse and the chip is sold as a smaller model. The same silicon leaves the fab as three products at three prices, as the same crate of tomatoes leaves the market at three prices, and in both cases the sorting turns what would have been loss into a lower grade. Chips are also sorted by *speed*: each die is tested at rising clock rates, and the ones that stay correct at the highest rate are sold as the fastest model, the others as slower ones. The dies are brothers from one wafer, differing only in where the specks fell and how their atoms happened to settle, and the price list is a map of chance.
 
 Think, finally, of what a cleanroom is. It is a place where the ordinary condition of the earth, which is to be covered with dust, has been suspended by force, so that a surface can stay as pure as it was polished for the weeks it takes to build a city on it. Nothing in the universe is naturally that clean; not the deep sea, not the high air, not the space between the planets, which has its own dust. And the arithmetic that justifies the expense is a formula a shepherd could discover by counting hailstones on his beds. The grandest building and the simplest exponential, each demanding the other: this is the pattern of the industry, and it would be the pattern of any beings, anywhere, who tried to draw something small on something large in a dusty world.
+
+```rust-exercise
+//! task: The hail has fallen on the okra beds. With defects scattered at random at a density D per square centimetre, a die of area A survives with Poisson's probability of no stone in its bed, Y = e^(−A·D). Write `yield_fraction(die_mm2, defects_per_cm2)`; the dies per wafer are counted for you, and the program will tell the market woman how many good chips each wafer brings.
+//! expect: 100 mm2 die at D=0.1: 640 on the wafer, yield 90.5%, 579 good
+//! expect: 800 mm2 die at D=0.1: 64 on the wafer, yield 44.9%, 29 good
+//! expect: 800 mm2 die at D=0.05: 64 on the wafer, yield 67.0%, 43 good
+//! hint: The area is given in square millimetres and the density per square centimetre; a hundred of the one make the other. Then `(-a * d).exp()`.
+fn dies_per_wafer(diameter_mm: f64, die_mm2: f64) -> f64 {
+    let pi = std::f64::consts::PI;
+    (pi * diameter_mm * diameter_mm / (4.0 * die_mm2) - pi * diameter_mm / (2.0 * die_mm2).sqrt()).floor()
+}
+
+fn yield_fraction(die_mm2: f64, defects_per_cm2: f64) -> f64 {
+    todo!("Poisson's zero: e to the minus area times density")
+}
+
+fn main() {
+    for (die, d) in [(100.0, 0.1), (800.0, 0.1), (800.0, 0.05)] {
+        let dies = dies_per_wafer(300.0, die);
+        let y = yield_fraction(die, d);
+        println!("{:.0} mm2 die at D={}: {:.0} on the wafer, yield {:.1}%, {:.0} good", die, d, dies, y * 100.0, (dies * y).round());
+    }
+}
+```
+
+```rust-solution
+fn dies_per_wafer(diameter_mm: f64, die_mm2: f64) -> f64 {
+    let pi = std::f64::consts::PI;
+    (pi * diameter_mm * diameter_mm / (4.0 * die_mm2) - pi * diameter_mm / (2.0 * die_mm2).sqrt()).floor()
+}
+
+fn yield_fraction(die_mm2: f64, defects_per_cm2: f64) -> f64 {
+    (-(die_mm2 / 100.0) * defects_per_cm2).exp()
+}
+
+fn main() {
+    for (die, d) in [(100.0, 0.1), (800.0, 0.1), (800.0, 0.05)] {
+        let dies = dies_per_wafer(300.0, die);
+        let y = yield_fraction(die, d);
+        println!("{:.0} mm2 die at D={}: {:.0} on the wafer, yield {:.1}%, {:.0} good", die, d, dies, y * 100.0, (dies * y).round());
+    }
+}
+```
 
 ### Letter 25: On Packaging and the Die Wired to the World
 
@@ -1034,6 +2102,47 @@ Consider what the package is, then. It is an embassy, a building whose whole pur
 <figcaption style="color:#9e9684;font-size:0.9em">A 2.5D package in section: GPU and a memory tower side by side on a silicon interposer, the substrate below translating fine pitch to coarse, the balls meeting the board.</figcaption>
 </figure>
 
+```rust-exercise
+//! task: The rice at Apapa is repackaged at every stage, and so are the die's signals: pads along the edges for wire bonding, bumps over the whole face for flip-chip, balls over the substrate. Write `along_the_edges` (four sides, one pad per pitch) and `over_the_face` (a square grid, one connection per pitch in each direction), both from a side and a pitch in micrometres.
+//! expect: wire bond, 10 mm die at 50 um pitch: 800 pads along the edges
+//! expect: flip-chip, 10 mm die at 100 um pitch: 10000 bumps over the face
+//! expect: interposer, 10 mm die at 40 um pitch: 62500 micro-bumps over the face
+//! expect: ball grid, 32 mm substrate at 1000 um pitch: 1024 balls over the face
+//! hint: The edges grow with the side; the face grows with its square. Count how many pitches fit along one side, then use that count once for an edge and twice for a face.
+fn along_the_edges(side_um: u32, pitch_um: u32) -> u32 {
+    todo!("pads around the perimeter")
+}
+
+fn over_the_face(side_um: u32, pitch_um: u32) -> u32 {
+    todo!("connections in a grid")
+}
+
+fn main() {
+    println!("wire bond, 10 mm die at 50 um pitch: {} pads along the edges", along_the_edges(10_000, 50));
+    println!("flip-chip, 10 mm die at 100 um pitch: {} bumps over the face", over_the_face(10_000, 100));
+    println!("interposer, 10 mm die at 40 um pitch: {} micro-bumps over the face", over_the_face(10_000, 40));
+    println!("ball grid, 32 mm substrate at 1000 um pitch: {} balls over the face", over_the_face(32_000, 1000));
+}
+```
+
+```rust-solution
+fn along_the_edges(side_um: u32, pitch_um: u32) -> u32 {
+    4 * (side_um / pitch_um)
+}
+
+fn over_the_face(side_um: u32, pitch_um: u32) -> u32 {
+    let per_side = side_um / pitch_um;
+    per_side * per_side
+}
+
+fn main() {
+    println!("wire bond, 10 mm die at 50 um pitch: {} pads along the edges", along_the_edges(10_000, 50));
+    println!("flip-chip, 10 mm die at 100 um pitch: {} bumps over the face", over_the_face(10_000, 100));
+    println!("interposer, 10 mm die at 40 um pitch: {} micro-bumps over the face", over_the_face(10_000, 40));
+    println!("ball grid, 32 mm substrate at 1000 um pitch: {} balls over the face", over_the_face(32_000, 1000));
+}
+```
+
 ### Letter 26: On Testing and the Trial of Every Path
 
 Dear Reader,
@@ -1053,6 +2162,73 @@ Some parts of the chip are too large or too regular to test by scan, and these t
 Then the chip is packaged and tested again, through its balls, in a *final test*; and the chips destined for long lives are *burned in*, run for hours at high temperature and raised voltage, because the components that fail do so disproportionately in their first hours, infant mortality, and a chip that survives its burn-in has passed through the dangerous valley of the bathtub curve and will likely live for years. The last trial is the system test, in which the chip is put into a real board and asked to boot. All of this is costly; a substantial fraction of the price of a chip is the price of proving it works. Designers now speak of *design for test* as they speak of design for speed, and a chip's test architecture, its chains, its self-test engines, its fuses, is planned before its first gate is drawn.
 
 I find this the most human part of the whole story. We have made an object we cannot look inside, with more states than there are particles, and we have not despaired of knowing whether it is sound. Instead we built into it, from the beginning, the means of its own examination: a string through every bead, a sum at the end of every recitation, a confession wired into the silence. The palaver tree holds that a thing can be judged fairly only if it is allowed to speak; the chip speaks because it was designed to, and in a few seconds on the tester it says, in its own voice and in no other way we could have heard, that every path in it was tried and found true. From the furnace of the fourteenth letter to this bench, nothing has been seen; everything has been *inferred*, by chemistry, by light, by counting ions, by polishing to the atom, by the yield of a wafer and the signature of a chain. The whole chain from quartz to chip is an act of faith disciplined by measurement at every step, and it works, and the thing it makes is the thing that will now, in the letters to come, begin to think.
+
+```rust-exercise
+//! task: A chip is never asked whether it works; it is asked questions whose answers are known. Here is one AND gate with three wires, each of which might be stuck at 0 or stuck at 1: six possible faults. Write `faults_caught`, which counts how many of the six are exposed by at least one test pattern, a fault being exposed when the faulty gate answers differently from the good one.
+//! expect: 1 patterns: 3 of 6 faults, 50%
+//! expect: 2 patterns: 5 of 6 faults, 83%
+//! expect: 3 patterns: 6 of 6 faults, 100%
+//! hint: Loop over wire 0, 1, 2 and over stuck-at 0 and 1; for each fault, ask whether any pattern makes `and_gate` with the fault disagree with `and_gate` without it.
+// wire 0 is input a, wire 1 is input b, wire 2 is the output
+fn and_gate(a: u8, b: u8, fault: Option<(usize, u8)>) -> u8 {
+    let (a, b) = match fault {
+        Some((0, v)) => (v, b),
+        Some((1, v)) => (a, v),
+        _ => (a, b),
+    };
+    match fault {
+        Some((2, v)) => v,
+        _ => a & b,
+    }
+}
+
+fn faults_caught(patterns: &[(u8, u8)]) -> usize {
+    todo!("for each of the 6 faults, does some pattern make the faulty answer differ from the good one?")
+}
+
+fn main() {
+    let sets: [&[(u8, u8)]; 3] = [&[(1, 1)], &[(1, 1), (0, 1)], &[(1, 1), (0, 1), (1, 0)]];
+    for patterns in sets {
+        let n = faults_caught(patterns);
+        println!("{} patterns: {} of 6 faults, {}%", patterns.len(), n, 100 * n / 6);
+    }
+}
+```
+
+```rust-solution
+fn and_gate(a: u8, b: u8, fault: Option<(usize, u8)>) -> u8 {
+    let (a, b) = match fault {
+        Some((0, v)) => (v, b),
+        Some((1, v)) => (a, v),
+        _ => (a, b),
+    };
+    match fault {
+        Some((2, v)) => v,
+        _ => a & b,
+    }
+}
+
+fn faults_caught(patterns: &[(u8, u8)]) -> usize {
+    let mut caught = 0;
+    for wire in 0..3 {
+        for stuck in 0..2u8 {
+            let exposed = patterns.iter().any(|&(a, b)| and_gate(a, b, Some((wire, stuck))) != and_gate(a, b, None));
+            if exposed {
+                caught += 1;
+            }
+        }
+    }
+    caught
+}
+
+fn main() {
+    let sets: [&[(u8, u8)]; 3] = [&[(1, 1)], &[(1, 1), (0, 1)], &[(1, 1), (0, 1), (1, 0)]];
+    for patterns in sets {
+        let n = faults_caught(patterns);
+        println!("{} patterns: {} of 6 faults, {}%", patterns.len(), n, 100 * n / 6);
+    }
+}
+```
 
 ## Part V: The Processor
 
@@ -1104,6 +2280,49 @@ Here is the isomorphism, and it is exact. Drive into Nnewi, in Anambra State, to
 Modern cores push far beyond five stages. A high-performance core today has something like fourteen to twenty, because shorter stages mean less logic between flip-flops, and less logic means a faster clock (Letter 11: the beat cannot go faster than the slowest path). It also runs several pipelines side by side, a superscalar design fetching and decoding four, six or eight instructions a tick. But every extra stage raises the price of a wrong guess. When a branch is mispredicted, everything fetched after it in those twenty stages is thrown away. The deeper the line, the more vehicles are half-built when the order turns out to have been wrong. That tension, between a deep pipeline's clock speed and the cost of a flush, shaped processor design for thirty years, and it is the reason the next three letters exist.
 
 Consider what has happened. We have not made any transistor faster. We have not made any step shorter. We have only refused to let hardware stand idle, and the machine became five times, then twenty times, more capable. Throughput is a property not of parts but of arrangement. The same truth that makes a factory in Nnewi profitable makes a phone in Kano responsive, and it was waiting there, in the geometry of time, to be seen.
+
+```rust-exercise
+//! task: At Nnewi, one vehicle still takes every station's time; the line only refuses to let a station stand idle. Write `on_the_line`: the ticks for `n` instructions through `k` stages once they overlap, the first taking all `k` stages and every one after it finishing one tick later. `one_at_a_time` is the schedule of Letter 12 and is given.
+//! expect: 5 stages, 1 instructions: 5 ticks alone, 5 ticks on the line, 1.00x
+//! expect: 5 stages, 5 instructions: 25 ticks alone, 9 ticks on the line, 2.78x
+//! expect: 5 stages, 100 instructions: 500 ticks alone, 104 ticks on the line, 4.81x
+//! expect: 5 stages, 1000 instructions: 5000 ticks alone, 1004 ticks on the line, 4.98x
+//! expect: 20 stages, 1000 instructions: 20000 ticks alone, 1019 ticks on the line, 19.63x
+//! hint: The first instruction fills the line (k ticks); each of the remaining n - 1 leaves one tick behind the one before it.
+fn one_at_a_time(n: u64, k: u64) -> u64 {
+    n * k
+}
+
+fn on_the_line(n: u64, k: u64) -> u64 {
+    todo!("fill the line once, then one per tick")
+}
+
+fn main() {
+    for (k, n) in [(5, 1), (5, 5), (5, 100), (5, 1000), (20, 1000)] {
+        let alone = one_at_a_time(n, k);
+        let line = on_the_line(n, k);
+        println!("{} stages, {} instructions: {} ticks alone, {} ticks on the line, {:.2}x", k, n, alone, line, alone as f64 / line as f64);
+    }
+}
+```
+
+```rust-solution
+fn one_at_a_time(n: u64, k: u64) -> u64 {
+    n * k
+}
+
+fn on_the_line(n: u64, k: u64) -> u64 {
+    k + (n - 1)
+}
+
+fn main() {
+    for (k, n) in [(5, 1), (5, 5), (5, 100), (5, 1000), (20, 1000)] {
+        let alone = one_at_a_time(n, k);
+        let line = on_the_line(n, k);
+        println!("{} stages, {} instructions: {} ticks alone, {} ticks on the line, {:.2}x", k, n, alone, line, alone as f64 / line as f64);
+    }
+}
+```
 
 ### Letter 28: On the Cache and the Shelf Beside the Cook
 
@@ -1169,6 +2388,91 @@ The two loops perform identical arithmetic and the second can run five or ten ti
 
 I find a quiet beauty in this. The hierarchy does not know anything about your program. It has no model of your intentions. It only remembers what you did a moment ago and bets you will do it again, and that single humble bet, locality, is strong enough to make a memory that answers in a third of a microsecond look as if it answered in a nanosecond. The cook by the fire and the silicon by the core have arrived at the same wisdom: keep near you what you reach for, and the far store can be as far as it likes.
 
+```rust-exercise
+//! task: The cook's board holds four things; our cache holds four lines of 64 bytes, direct-mapped, so each line of memory has exactly one slot it may sit in. Write `access`: find the line the address belongs to, the slot that line must use, and report a hit if the line is already there, otherwise bring it in. Then watch the two loops of this letter walk the same table.
+//! expect: row by row: 120 hits, 8 misses, hit rate 93.75%, average 16.25 ticks
+//! expect: column by column: 0 hits, 128 misses, hit rate 0.00%, average 200.00 ticks
+//! hint: line = addr / LINE, slot = line % LINES; a slot remembers which line it holds, and a miss overwrites that memory.
+const LINE: u64 = 64;
+const LINES: usize = 4;
+
+struct Cache {
+    tags: [Option<u64>; LINES],
+}
+
+impl Cache {
+    fn new() -> Self {
+        Cache { tags: [None; LINES] }
+    }
+
+    /// One load of a 4-byte integer. True on a hit; on a miss the line is brought in.
+    fn access(&mut self, addr: u64) -> bool {
+        todo!("which line holds this address, which slot may that line live in, is it there?")
+    }
+}
+
+fn run(name: &str, trace: impl Iterator<Item = u64>) {
+    let mut cache = Cache::new();
+    let (mut hits, mut misses) = (0u32, 0u32);
+    for addr in trace {
+        if cache.access(addr) { hits += 1 } else { misses += 1 }
+    }
+    let n = (hits + misses) as f64;
+    let average = (4.0 * hits as f64 + 200.0 * misses as f64) / n;
+    println!("{}: {} hits, {} misses, hit rate {:.2}%, average {:.2} ticks", name, hits, misses, 100.0 * hits as f64 / n, average);
+}
+
+fn main() {
+    // an 8 x 16 table of 4-byte integers, stored row by row: one row fills one 64-byte line
+    let addr = |i: u64, j: u64| (i * 16 + j) * 4;
+    run("row by row", (0..8).flat_map(|i| (0..16).map(move |j| addr(i, j))));
+    run("column by column", (0..16).flat_map(|j| (0..8).map(move |i| addr(i, j))));
+}
+```
+
+```rust-solution
+const LINE: u64 = 64;
+const LINES: usize = 4;
+
+struct Cache {
+    tags: [Option<u64>; LINES],
+}
+
+impl Cache {
+    fn new() -> Self {
+        Cache { tags: [None; LINES] }
+    }
+
+    fn access(&mut self, addr: u64) -> bool {
+        let line = addr / LINE;
+        let slot = (line % LINES as u64) as usize;
+        if self.tags[slot] == Some(line) {
+            true
+        } else {
+            self.tags[slot] = Some(line);
+            false
+        }
+    }
+}
+
+fn run(name: &str, trace: impl Iterator<Item = u64>) {
+    let mut cache = Cache::new();
+    let (mut hits, mut misses) = (0u32, 0u32);
+    for addr in trace {
+        if cache.access(addr) { hits += 1 } else { misses += 1 }
+    }
+    let n = (hits + misses) as f64;
+    let average = (4.0 * hits as f64 + 200.0 * misses as f64) / n;
+    println!("{}: {} hits, {} misses, hit rate {:.2}%, average {:.2} ticks", name, hits, misses, 100.0 * hits as f64 / n, average);
+}
+
+fn main() {
+    let addr = |i: u64, j: u64| (i * 16 + j) * 4;
+    run("row by row", (0..8).flat_map(|i| (0..16).map(move |j| addr(i, j))));
+    run("column by column", (0..16).flat_map(|j| (0..8).map(move |i| addr(i, j))));
+}
+```
+
 ### Letter 29: On Branch Prediction and the Trader Who Guesses the Customer
 
 Dear Reader,
@@ -1188,6 +2492,71 @@ Now the isomorphism, and here it is the whole principle, not a flourish. Go to B
 And now the footprint. In January 2018 the world learned that this beautiful machinery had a hole in it, and the hole was conceptual rather than a bug. When the processor speculates down a wrong path and then flushes, it restores every register to its correct value. It undoes the computation. But it does not undo the cache. Any memory line that the speculative instructions touched is now sitting in the L1, and a later program can discover which line it was by timing how long each candidate takes to load, 4 ticks for a hit and 200 for a miss. The attack called Spectre arranged exactly this. Train the predictor to expect a bounds check to pass, then call it with an index that fails the check. The processor, predicting "pass," speculatively reads `array[secret_index]` and then uses that secret as an address into a second array, pulling one line of it into the cache. The check fails, the speculation is flushed, the registers are clean; but the cache remembers which line was touched, and that line's number is the secret byte. The trader at Balogun folded the lace back on the shelf, but the bolt she reached for is still lying crooked, and anyone watching knows what she thought he wanted. The mitigations, fences that forbid speculation across certain branches, partitioned predictors, cache flushes on context switches, cost the industry measurable performance, and they are still being refined.
 
 Reflect on what the predictor is. Inside a machine built to follow instructions exactly, there is a small learning system that watches the program's behaviour, forms a model of it, and acts on that model before the facts arrive. It is wrong sometimes, pays the price, and updates. Nobody programs it for your code; it discovers your loops by itself. The processor contains, at its very heart, a trader's intuition rendered in a few kilobytes of SRAM, and most of the speed you experience every day is that intuition being right.
+
+```rust-exercise
+//! task: The trader at Balogun does not change her guess on one surprise; she waits for two. Write `two_bit`: a saturating counter from 0 (strongly not taken) to 3 (strongly taken), starting at 3, predicting taken when it is 2 or more, stepping up on a taken branch and down on a not-taken one, never past its ends. Return how many of the outcomes it predicted correctly. The one-bit predictor is given for comparison.
+//! expect: one bit: 25 of 30 right, 83.3%
+//! expect: two bits: 27 of 30 right, 90.0%
+//! hint: Predict first, then update; the counter moves one step at a time, and `min(3)` and `saturating_sub(1)` are the walls of the thermostat.
+fn one_bit(outcomes: &[bool]) -> usize {
+    let mut last = true;
+    let mut right = 0;
+    for &taken in outcomes {
+        if last == taken { right += 1 }
+        last = taken;
+    }
+    right
+}
+
+fn two_bit(outcomes: &[bool]) -> usize {
+    todo!("a counter 0..=3, predict taken when >= 2, step on each outcome")
+}
+
+fn main() {
+    // a loop of ten inside a loop of three: nine times round, then the exit, three times over
+    let mut outcomes = Vec::new();
+    for _ in 0..3 {
+        outcomes.extend([true; 9]);
+        outcomes.push(false);
+    }
+    for (name, right) in [("one bit", one_bit(&outcomes)), ("two bits", two_bit(&outcomes))] {
+        println!("{}: {} of {} right, {:.1}%", name, right, outcomes.len(), 100.0 * right as f64 / outcomes.len() as f64);
+    }
+}
+```
+
+```rust-solution
+fn one_bit(outcomes: &[bool]) -> usize {
+    let mut last = true;
+    let mut right = 0;
+    for &taken in outcomes {
+        if last == taken { right += 1 }
+        last = taken;
+    }
+    right
+}
+
+fn two_bit(outcomes: &[bool]) -> usize {
+    let mut counter: u8 = 3;
+    let mut right = 0;
+    for &taken in outcomes {
+        if (counter >= 2) == taken { right += 1 }
+        counter = if taken { (counter + 1).min(3) } else { counter.saturating_sub(1) };
+    }
+    right
+}
+
+fn main() {
+    let mut outcomes = Vec::new();
+    for _ in 0..3 {
+        outcomes.extend([true; 9]);
+        outcomes.push(false);
+    }
+    for (name, right) in [("one bit", one_bit(&outcomes)), ("two bits", two_bit(&outcomes))] {
+        println!("{}: {} of {} right, {:.1}%", name, right, outcomes.len(), 100.0 * right as f64 / outcomes.len() as f64);
+    }
+}
+```
 
 ### Letter 30: On Out-of-Order Execution and the Kitchen That Cooks Whatever Is Ready
 
@@ -1218,6 +2587,120 @@ The implication is deep for the builder. The sequential program you write is a c
 
 What strikes me is that the order you see is a courtesy. Beneath it the processor is pure dataflow, each operation firing the instant its inputs exist, with no notion of before and after beyond what the data demands. Sequence is something it reconstructs for your benefit, the way the caterer reconstructs the menu's order at the serving table. The machine has learned that time, inside, need not match time as it is told.
 
+```rust-exercise
+//! task: The head cook in Enugu starts whatever has its ingredients, not whatever is next on the wall. Write `dataflow`: the tick each instruction can start, which is simply when its last operand is ready, with no regard for the instruction in front of it. Walk the program in order and keep a map from register name to the tick its newest value arrives; that map, overwritten on every write, is register renaming, and it is why line 3's `r1` does not wait for line 1's. The in-order schedule is given.
+//! expect: 1: r1 = load [addr] in order @0    dataflow @0
+//! expect: 2: r2 = r1 + 4      in order @250  dataflow @250
+//! expect: 3: r1 = r5 * r6     in order @251  dataflow @0
+//! expect: 4: r7 = r1 + 1      in order @254  dataflow @3
+//! expect: 5: r8 = r7 * r7     in order @255  dataflow @4
+//! expect: 6: r9 = r2 + r8     in order @258  dataflow @251
+//! expect: last result at tick 259 in order, 252 out of order
+//! hint: `in_order` already does everything you need except one thing: it also waits for `next_issue`. Drop that wait.
+use std::collections::HashMap;
+
+struct Instr {
+    text: &'static str,
+    dest: &'static str,
+    srcs: &'static [&'static str],
+    latency: u32,
+}
+
+const PROGRAM: [Instr; 6] = [
+    Instr { text: "r1 = load [addr]", dest: "r1", srcs: &[], latency: 250 },
+    Instr { text: "r2 = r1 + 4", dest: "r2", srcs: &["r1"], latency: 1 },
+    Instr { text: "r1 = r5 * r6", dest: "r1", srcs: &["r5", "r6"], latency: 3 },
+    Instr { text: "r7 = r1 + 1", dest: "r7", srcs: &["r1"], latency: 1 },
+    Instr { text: "r8 = r7 * r7", dest: "r8", srcs: &["r7"], latency: 3 },
+    Instr { text: "r9 = r2 + r8", dest: "r9", srcs: &["r2", "r8"], latency: 1 },
+];
+
+/// Each instruction waits for its operands AND for the one before it to have gone.
+fn in_order(prog: &[Instr]) -> Vec<u32> {
+    let mut ready: HashMap<&str, u32> = HashMap::new();
+    let mut starts = Vec::new();
+    let mut next_issue = 0;
+    for ins in prog {
+        let operands = ins.srcs.iter().map(|r| *ready.get(r).unwrap_or(&0)).max().unwrap_or(0);
+        let start = next_issue.max(operands);
+        ready.insert(ins.dest, start + ins.latency);
+        next_issue = start + 1;
+        starts.push(start);
+    }
+    starts
+}
+
+/// Each instruction waits for its operands only.
+fn dataflow(prog: &[Instr]) -> Vec<u32> {
+    todo!("start the moment the operands are ready")
+}
+
+fn main() {
+    let a = in_order(&PROGRAM);
+    let b = dataflow(&PROGRAM);
+    for (i, ins) in PROGRAM.iter().enumerate() {
+        println!("{}: {:<16} in order @{:<4} dataflow @{}", i + 1, ins.text, a[i], b[i]);
+    }
+    let finish = |starts: &[u32]| starts.iter().zip(PROGRAM.iter()).map(|(s, ins)| s + ins.latency).max().unwrap();
+    println!("last result at tick {} in order, {} out of order", finish(&a), finish(&b));
+}
+```
+
+```rust-solution
+use std::collections::HashMap;
+
+struct Instr {
+    text: &'static str,
+    dest: &'static str,
+    srcs: &'static [&'static str],
+    latency: u32,
+}
+
+const PROGRAM: [Instr; 6] = [
+    Instr { text: "r1 = load [addr]", dest: "r1", srcs: &[], latency: 250 },
+    Instr { text: "r2 = r1 + 4", dest: "r2", srcs: &["r1"], latency: 1 },
+    Instr { text: "r1 = r5 * r6", dest: "r1", srcs: &["r5", "r6"], latency: 3 },
+    Instr { text: "r7 = r1 + 1", dest: "r7", srcs: &["r1"], latency: 1 },
+    Instr { text: "r8 = r7 * r7", dest: "r8", srcs: &["r7"], latency: 3 },
+    Instr { text: "r9 = r2 + r8", dest: "r9", srcs: &["r2", "r8"], latency: 1 },
+];
+
+fn in_order(prog: &[Instr]) -> Vec<u32> {
+    let mut ready: HashMap<&str, u32> = HashMap::new();
+    let mut starts = Vec::new();
+    let mut next_issue = 0;
+    for ins in prog {
+        let operands = ins.srcs.iter().map(|r| *ready.get(r).unwrap_or(&0)).max().unwrap_or(0);
+        let start = next_issue.max(operands);
+        ready.insert(ins.dest, start + ins.latency);
+        next_issue = start + 1;
+        starts.push(start);
+    }
+    starts
+}
+
+fn dataflow(prog: &[Instr]) -> Vec<u32> {
+    let mut ready: HashMap<&str, u32> = HashMap::new();
+    let mut starts = Vec::new();
+    for ins in prog {
+        let start = ins.srcs.iter().map(|r| *ready.get(r).unwrap_or(&0)).max().unwrap_or(0);
+        ready.insert(ins.dest, start + ins.latency);
+        starts.push(start);
+    }
+    starts
+}
+
+fn main() {
+    let a = in_order(&PROGRAM);
+    let b = dataflow(&PROGRAM);
+    for (i, ins) in PROGRAM.iter().enumerate() {
+        println!("{}: {:<16} in order @{:<4} dataflow @{}", i + 1, ins.text, a[i], b[i]);
+    }
+    let finish = |starts: &[u32]| starts.iter().zip(PROGRAM.iter()).map(|(s, ins)| s + ins.latency).max().unwrap();
+    println!("last result at tick {} in order, {} out of order", finish(&a), finish(&b));
+}
+```
+
 ### Letter 31: On Many Cores and the Limits of Many Hands
 
 Dear Reader,
@@ -1243,6 +2726,50 @@ But the story has a second half, and it is the half that makes multicore worth b
 For the builder there is a discipline here. Before parallelising anything, measure the serial fraction, because that fraction, not your core count, sets the ceiling. Then, when threads share data, know that correctness requires a lock or an atomic instruction, and that the lock itself is serial: while one thread holds it, the others are the seven cooks waiting for the salt. The art of parallel programming is almost entirely the art of shrinking p's complement: finding ways to make the serial part smaller, to share less, to give every worker its own pot.
 
 I take from Amdahl a lesson wider than processors. There is no quantity of hands that makes a thing happen faster than its own nature permits; forty minutes of simmering is a fact about rice, not about cooks. The engineers who built eight-core chips did not escape this, and knew they could not. They did the wiser thing: they found work that comes in many pots. That is not a defeat of the law but an understanding of it, and understanding, as always, is where the power was.
+
+```rust-exercise
+//! task: The program below believes that eight hands make the work eight times faster; the rice, which must simmer forty minutes whoever stands round the pot, knows better. Replace the body of `amdahl` with Amdahl's law, S = 1 / ((1 - p) + p / N), where p is the fraction of the time that divides among the workers.
+//! expect: 1 cores: 1.0x
+//! expect: 2 cores: 1.8x
+//! expect: 4 cores: 3.1x
+//! expect: 8 cores: 4.7x
+//! expect: 64 cores: 8.8x
+//! expect: 1024 cores: 9.9x
+//! expect: ceiling: 10.0x
+//! expect: jollof with 8 cooks: 2.4x, 120 minutes become 50
+//! hint: The serial part, 1 - p, takes what it always took; only p is divided by N. With N infinite that term vanishes and the ceiling is 1 / (1 - p).
+fn amdahl(p: f64, n: f64) -> f64 {
+    let _ = p;
+    n
+}
+
+fn main() {
+    for n in [1.0, 2.0, 4.0, 8.0, 64.0, 1024.0] {
+        println!("{} cores: {:.1}x", n, amdahl(0.9, n));
+    }
+    println!("ceiling: {:.1}x", amdahl(0.9, f64::INFINITY));
+    // one cook: 80 minutes of washing, chopping and frying that divide, 40 minutes of simmering that do not
+    let p = 80.0 / 120.0;
+    let s = amdahl(p, 8.0);
+    println!("jollof with 8 cooks: {:.1}x, 120 minutes become {:.0}", s, 120.0 / s);
+}
+```
+
+```rust-solution
+fn amdahl(p: f64, n: f64) -> f64 {
+    1.0 / ((1.0 - p) + p / n)
+}
+
+fn main() {
+    for n in [1.0, 2.0, 4.0, 8.0, 64.0, 1024.0] {
+        println!("{} cores: {:.1}x", n, amdahl(0.9, n));
+    }
+    println!("ceiling: {:.1}x", amdahl(0.9, f64::INFINITY));
+    let p = 80.0 / 120.0;
+    let s = amdahl(p, 8.0);
+    println!("jollof with 8 cooks: {:.1}x, 120 minutes become {:.0}", s, 120.0 / s);
+}
+```
 
 ### Letter 32: On Power, Heat and the Wall
 
@@ -1272,6 +2799,53 @@ And the cooling, which is the wall made physical. In a phone, with no fan, a she
 
 I find it humbling that the most sophisticated objects we make are governed by the same rule as a forge: energy in must equal heat out, and the rate at which heat can leave a surface is a fact of nature with no appeal. The engineers did not break the wall. They turned, as the smith turned, and built the second hearth, and then a thousand hearths. The GPU that trains the models of our age is nothing other than that turn carried to its conclusion. We cross to it now.
 
+```rust-exercise
+//! task: The smith at Awka knows that pumping faster heats the forge in proportion and pumping harder heats it more than in proportion. Write `power`, P = C · V² · f, taking the switched capacitance in nanofarads (the activity factor folded in), the voltage in volts and the clock in gigahertz, so that the answer comes out in watts. Then write `density`: Dennard's scaling, where every dimension shrinks by k and the voltage by `v_factor`, returning the change in watts per square millimetre, that is, the change in power per transistor (C by k, f by 1/k, V by v_factor) divided by the change in area (k²).
+//! expect: 2004 desktop, 1.0 V at 3.0 GHz: 150 W
+//! expect: overclocked, 1.2 V at 3.8 GHz: 274 W
+//! expect: the roadmap's 10 GHz, 1.5 V at 10.0 GHz: 1125 W
+//! expect: phone at idle, 0.6 V at 0.5 GHz: 9 W
+//! expect: Dennard shrink, k = 0.7, V shrinks too: watts per mm2 x1.00
+//! expect: same shrink, V stuck near 1 volt: watts per mm2 x2.04
+//! hint: Nanofarads times gigahertz is 10^-9 times 10^9, so the units cancel and you may multiply the plain numbers. For Dennard, the k from the capacitance and the 1/k from the frequency cancel, which is why everything hangs on the voltage.
+fn power(c_nf: f64, v: f64, f_ghz: f64) -> f64 {
+    todo!("C times V squared times f")
+}
+
+fn density(k: f64, v_factor: f64) -> f64 {
+    todo!("power per transistor change, over area change")
+}
+
+fn main() {
+    let c_nf = 50.0; // the capacitance a desktop chip switches on a typical tick
+    for (name, v, f) in [("2004 desktop", 1.0, 3.0), ("overclocked", 1.2, 3.8), ("the roadmap's 10 GHz", 1.5, 10.0), ("phone at idle", 0.6, 0.5)] {
+        println!("{}, {:.1} V at {:.1} GHz: {:.0} W", name, v, f, power(c_nf, v, f));
+    }
+    println!("Dennard shrink, k = 0.7, V shrinks too: watts per mm2 x{:.2}", density(0.7, 0.7));
+    println!("same shrink, V stuck near 1 volt: watts per mm2 x{:.2}", density(0.7, 1.0));
+}
+```
+
+```rust-solution
+fn power(c_nf: f64, v: f64, f_ghz: f64) -> f64 {
+    c_nf * v * v * f_ghz
+}
+
+fn density(k: f64, v_factor: f64) -> f64 {
+    let per_transistor = k * v_factor * v_factor * (1.0 / k);
+    per_transistor / (k * k)
+}
+
+fn main() {
+    let c_nf = 50.0;
+    for (name, v, f) in [("2004 desktop", 1.0, 3.0), ("overclocked", 1.2, 3.8), ("the roadmap's 10 GHz", 1.5, 10.0), ("phone at idle", 0.6, 0.5)] {
+        println!("{}, {:.1} V at {:.1} GHz: {:.0} W", name, v, f, power(c_nf, v, f));
+    }
+    println!("Dennard shrink, k = 0.7, V shrinks too: watts per mm2 x{:.2}", density(0.7, 0.7));
+    println!("same shrink, V stuck near 1 volt: watts per mm2 x{:.2}", density(0.7, 1.0));
+}
+```
+
 ## Part VI: The GPU
 
 ### Letter 33: On the Picture and the Birth of the GPU
@@ -1293,6 +2867,96 @@ Here is the isomorphism, and it is a stadium. On the day of an Africa Cup of Nat
 The implication reaches beyond pictures. Any problem with the stadium's shape, the same small program over millions of independent points, will run on this machine with the same enormous advantage: weather models over a grid of the atmosphere, the pricing of a million financial options, the folding of a protein, and, as we shall see, the matrix multiplications that are the entire substance of a neural network. The picture shaped the machine. Then the machine was found to fit a great deal more than pictures.
 
 I find it remarkable that the GPU was not designed to think. It was designed to draw explosions in games, by companies competing for teenagers' pocket money, and the problem's structure forced upon them a design that would later turn out to be the right one for the most consequential computation of our time. The engineers were following the mathematics of triangles and pixels wherever it led, and it led somewhere they did not intend. The structure was there first. The machine only discovered it.
+
+```rust-exercise
+//! task: Forty thousand supporters each hold one card; a screen holds two million, and asks for them sixty times a second. Fill in the three methods of `Screen`: pixels per second (width × height × frames), operations per second given the operations each pixel needs, and bytes per second at three bytes a pixel.
+//! expect: 1920x1080 at 60 fps: 124.4 million pixels/s, 10.0 billion ops/s, 373.2 MB/s
+//! expect: 3840x2160 at 60 fps: 497.7 million pixels/s, 39.8 billion ops/s, 1493.0 MB/s
+//! expect: 1080x2400 at 120 fps: 311.0 million pixels/s, 24.9 billion ops/s, 933.1 MB/s
+//! expect: a 1995 processor at 300 million ops/s redraws 1920x1080 1.8 times a second
+//! hint: Everything multiplies: the pixel count is the seed, and ops and bytes are that count times a factor. Keep it in u64; the formatting divides by a million or a billion for you.
+struct Screen {
+    width: u64,
+    height: u64,
+    fps: u64,
+}
+
+impl Screen {
+    fn pixels_per_second(&self) -> u64 {
+        todo!("every pixel of every frame")
+    }
+
+    fn ops_per_second(&self, ops_per_pixel: u64) -> u64 {
+        todo!("a few dozen multiply-adds for each of them")
+    }
+
+    fn bytes_per_second(&self) -> u64 {
+        todo!("red, green and blue, one byte each")
+    }
+}
+
+fn main() {
+    let ops = 80; // transform, edge tests, depth, texture, lighting: a few dozen per pixel
+    let screens = [
+        Screen { width: 1920, height: 1080, fps: 60 },
+        Screen { width: 3840, height: 2160, fps: 60 },
+        Screen { width: 1080, height: 2400, fps: 120 },
+    ];
+    for s in &screens {
+        println!(
+            "{}x{} at {} fps: {:.1} million pixels/s, {:.1} billion ops/s, {:.1} MB/s",
+            s.width, s.height, s.fps,
+            s.pixels_per_second() as f64 / 1e6,
+            s.ops_per_second(ops) as f64 / 1e9,
+            s.bytes_per_second() as f64 / 1e6,
+        );
+    }
+    let one_frame = Screen { width: 1920, height: 1080, fps: 1 };
+    println!("a 1995 processor at 300 million ops/s redraws 1920x1080 {:.1} times a second", 300e6 / one_frame.ops_per_second(ops) as f64);
+}
+```
+
+```rust-solution
+struct Screen {
+    width: u64,
+    height: u64,
+    fps: u64,
+}
+
+impl Screen {
+    fn pixels_per_second(&self) -> u64 {
+        self.width * self.height * self.fps
+    }
+
+    fn ops_per_second(&self, ops_per_pixel: u64) -> u64 {
+        self.pixels_per_second() * ops_per_pixel
+    }
+
+    fn bytes_per_second(&self) -> u64 {
+        self.pixels_per_second() * 3
+    }
+}
+
+fn main() {
+    let ops = 80;
+    let screens = [
+        Screen { width: 1920, height: 1080, fps: 60 },
+        Screen { width: 3840, height: 2160, fps: 60 },
+        Screen { width: 1080, height: 2400, fps: 120 },
+    ];
+    for s in &screens {
+        println!(
+            "{}x{} at {} fps: {:.1} million pixels/s, {:.1} billion ops/s, {:.1} MB/s",
+            s.width, s.height, s.fps,
+            s.pixels_per_second() as f64 / 1e6,
+            s.ops_per_second(ops) as f64 / 1e9,
+            s.bytes_per_second() as f64 / 1e6,
+        );
+    }
+    let one_frame = Screen { width: 1920, height: 1080, fps: 1 };
+    println!("a 1995 processor at 300 million ops/s redraws 1920x1080 {:.1} times a second", 300e6 / one_frame.ops_per_second(ops) as f64);
+}
+```
 
 ### Letter 34: On SIMT and the Loom with a Thousand Shuttles
 
@@ -1345,6 +3009,63 @@ Now the isomorphism, which the plan of this book promised and which is exact. Go
 For the builder, SIMT dictates how to write for this machine. Prefer computations in which all threads of a warp take the same path; where a branch is unavoidable, arrange the data so that threads that agree are neighbours, and the divergence falls on warp boundaries. Prefer memory layouts in which thread i touches element i. Replace small branches with arithmetic, a multiply by zero or one, since a lane computing a useless value costs no more than a masked lane and avoids the second pass. These are not micro-optimisations. On a machine of ten thousand lanes, they are the difference between using the machine and waiting on it.
 
 There is something beautiful in the coincidence of the word. The weavers of Bonwire and the architects of the GPU, three centuries and an ocean apart, both reached for "warp" to name a set of threads commanded as one, and the architects did it in ignorance of the weavers. They were not borrowing. They were naming the same structure, which exists wherever one instruction must move many hands, and which was woven into cloth long before it was etched into sand.
+
+```rust-exercise
+//! task: One treadle, thirty-two shuttles. Write `warps`: how many warps of 32 a number of threads needs (the last one filled out with idle lanes), returning the warp count and the idle lanes. Then `divergence`: a warp whose lanes split between a long path and a short one must run both in turn; return the ticks it takes and the percentage of lane-ticks that did useful work.
+//! expect: 2073600 threads: 64800 warps, 0 idle lanes
+//! expect: 1000 threads: 32 warps, 24 idle lanes
+//! expect: 33 threads: 2 warps, 31 idle lanes
+//! expect: 32 long, 0 short: 10 ticks, lanes busy 100.0%
+//! expect: 20 long, 12 short: 12 ticks, lanes busy 58.3%
+//! expect: 16 long, 16 short: 12 ticks, lanes busy 50.0%
+//! hint: Round the warp count up, not down. A path that no lane takes costs nothing; a path that any lane takes costs its full time for all 32, and only the lanes that chose it are working during it.
+const WARP: u32 = 32;
+
+fn warps(threads: u32) -> (u32, u32) {
+    todo!("warps needed, lanes idle in the last one")
+}
+
+fn divergence(long: u32, short: u32, long_ticks: u32, short_ticks: u32) -> (u32, f64) {
+    todo!("ticks for the warp, and the share of lane-ticks that computed")
+}
+
+fn main() {
+    for threads in [2_073_600, 1000, 33] {
+        let (w, idle) = warps(threads);
+        println!("{} threads: {} warps, {} idle lanes", threads, w, idle);
+    }
+    for (long, short) in [(32, 0), (20, 12), (16, 16)] {
+        let (ticks, busy) = divergence(long, short, 10, 2);
+        println!("{} long, {} short: {} ticks, lanes busy {:.1}%", long, short, ticks, busy);
+    }
+}
+```
+
+```rust-solution
+const WARP: u32 = 32;
+
+fn warps(threads: u32) -> (u32, u32) {
+    let w = (threads + WARP - 1) / WARP;
+    (w, w * WARP - threads)
+}
+
+fn divergence(long: u32, short: u32, long_ticks: u32, short_ticks: u32) -> (u32, f64) {
+    let ticks = if long > 0 { long_ticks } else { 0 } + if short > 0 { short_ticks } else { 0 };
+    let useful = long * long_ticks + short * short_ticks;
+    (ticks, 100.0 * useful as f64 / (ticks * WARP) as f64)
+}
+
+fn main() {
+    for threads in [2_073_600, 1000, 33] {
+        let (w, idle) = warps(threads);
+        println!("{} threads: {} warps, {} idle lanes", threads, w, idle);
+    }
+    for (long, short) in [(32, 0), (20, 12), (16, 16)] {
+        let (ticks, busy) = divergence(long, short, 10, 2);
+        println!("{} long, {} short: {} ticks, lanes busy {:.1}%", long, short, ticks, busy);
+    }
+}
+```
 
 ### Letter 35: On the Streaming Multiprocessor and the Many Small Minds
 
@@ -1404,6 +3125,79 @@ So the rule for the builder is to look at the shape. Work that is one long chain
 
 I am moved by the economy of the SM's idea. The CPU builds a cathedral of prediction and reordering to avoid waiting, and the SM simply declines to wait, because it has made sure there is always something else to do. It is the poorer design, and the humbler one, and for its kind of work it wins by an order of magnitude. There is a lesson there about the value of knowing exactly what your work is shaped like before you decide how to be clever.
 
+```rust-exercise
+//! task: The campaign worker in Kano hides every wait behind the next child in the queue, and the SM hides every 400-tick load behind the next resident warp; so the question is how many warps can be resident. Write `resident_blocks`: a kernel's blocks of 256 threads (8 warps) fit an SM only as far as its 65,536 registers, its 96 KB of shared memory and its ceiling of 64 warps allow, and the answer is the smallest of the three limits.
+//! expect: saxpy: 8 blocks resident, 64 warps, occupancy 100.0%
+//! expect: tiled matmul: 4 blocks resident, 32 warps, occupancy 50.0%
+//! expect: shared-hungry: 3 blocks resident, 24 warps, occupancy 37.5%
+//! expect: greedy: 2 blocks resident, 16 warps, occupancy 25.0%
+//! hint: Three integer divisions, one per resource, then `min`: registers per SM over registers per block (each thread's registers times 256), shared bytes per SM over shared bytes per block, and the warp ceiling over 8.
+const REGISTERS: u32 = 65_536; // 256 KB of 4-byte registers per SM
+const SHARED_BYTES: u32 = 98_304; // 96 KB of shared memory per SM
+const MAX_WARPS: u32 = 64;
+const BLOCK_THREADS: u32 = 256;
+const BLOCK_WARPS: u32 = BLOCK_THREADS / 32;
+
+struct Kernel {
+    name: &'static str,
+    regs_per_thread: u32,
+    shared_per_block: u32,
+}
+
+fn resident_blocks(k: &Kernel) -> u32 {
+    todo!("the tightest of the three limits")
+}
+
+fn main() {
+    let kernels = [
+        Kernel { name: "saxpy", regs_per_thread: 32, shared_per_block: 1_024 },
+        Kernel { name: "tiled matmul", regs_per_thread: 64, shared_per_block: 16_384 },
+        Kernel { name: "shared-hungry", regs_per_thread: 32, shared_per_block: 32_768 },
+        Kernel { name: "greedy", regs_per_thread: 128, shared_per_block: 49_152 },
+    ];
+    for k in &kernels {
+        let blocks = resident_blocks(k);
+        let warps = blocks * BLOCK_WARPS;
+        println!("{}: {} blocks resident, {} warps, occupancy {:.1}%", k.name, blocks, warps, 100.0 * warps as f64 / MAX_WARPS as f64);
+    }
+}
+```
+
+```rust-solution
+const REGISTERS: u32 = 65_536;
+const SHARED_BYTES: u32 = 98_304;
+const MAX_WARPS: u32 = 64;
+const BLOCK_THREADS: u32 = 256;
+const BLOCK_WARPS: u32 = BLOCK_THREADS / 32;
+
+struct Kernel {
+    name: &'static str,
+    regs_per_thread: u32,
+    shared_per_block: u32,
+}
+
+fn resident_blocks(k: &Kernel) -> u32 {
+    let by_registers = REGISTERS / (k.regs_per_thread * BLOCK_THREADS);
+    let by_shared = SHARED_BYTES / k.shared_per_block;
+    let by_warps = MAX_WARPS / BLOCK_WARPS;
+    by_registers.min(by_shared).min(by_warps)
+}
+
+fn main() {
+    let kernels = [
+        Kernel { name: "saxpy", regs_per_thread: 32, shared_per_block: 1_024 },
+        Kernel { name: "tiled matmul", regs_per_thread: 64, shared_per_block: 16_384 },
+        Kernel { name: "shared-hungry", regs_per_thread: 32, shared_per_block: 32_768 },
+        Kernel { name: "greedy", regs_per_thread: 128, shared_per_block: 49_152 },
+    ];
+    for k in &kernels {
+        let blocks = resident_blocks(k);
+        let warps = blocks * BLOCK_WARPS;
+        println!("{}: {} blocks resident, {} warps, occupancy {:.1}%", k.name, blocks, warps, 100.0 * warps as f64 / MAX_WARPS as f64);
+    }
+}
+```
+
 ### Letter 36: On Memory Bandwidth and the Wide River
 
 Dear Reader,
@@ -1455,6 +3249,66 @@ The implication for the builder is a discipline of counting. Before writing a ke
 
 What I admire in the roofline is its honesty. It is two numbers and a minimum, and it tells you, before you write a line, the best you can possibly do, and why. The engineer at Lokoja and the engineer at the keyboard stand before the same truth: the stones are only as fast as the water, and the water is only as fast as the river. All craft lies in using every litre twice.
 
+```rust-exercise
+//! task: HBM did not make the river at Lokoja run faster; it cut a wider channel. Write `gb_per_s`: bandwidth from a bus width in bits, a rate per wire in gigabits a second, and a number of channels or stacks, in gigabytes a second. Then `attainable`: the roofline, the lesser of the machine's peak and bandwidth × intensity, in TFLOP/s.
+//! expect: DDR5 desktop, 2 channels x 64 bits at 4.8 Gb/s: 76.8 GB/s
+//! expect: GDDR6X card, 384 bits at 21 Gb/s: 1008.0 GB/s
+//! expect: HBM3, 5 stacks x 1024 bits at 6.4 Gb/s: 4096.0 GB/s
+//! expect: saxpy, 0.17 flop/B, on HBM3: 0.68 TFLOP/s of 60
+//! expect: saxpy on GDDR6X: 0.17 TFLOP/s of 60
+//! expect: 4096^2 matmul, 683 flop/B, on HBM3: 60.00 TFLOP/s of 60
+//! hint: Eight bits to a byte, so divide the bit rate by 8 and multiply by the channels. The roofline is one `min`.
+fn gb_per_s(bus_bits: f64, gbit_per_wire: f64, channels: f64) -> f64 {
+    todo!("width times speed, in bytes")
+}
+
+fn attainable(peak_tflops: f64, bandwidth_tbs: f64, intensity: f64) -> f64 {
+    todo!("the roof or the slope, whichever is lower")
+}
+
+fn main() {
+    let ddr = gb_per_s(64.0, 4.8, 2.0);
+    let gddr = gb_per_s(384.0, 21.0, 1.0);
+    let hbm = gb_per_s(1024.0, 6.4, 5.0);
+    println!("DDR5 desktop, 2 channels x 64 bits at 4.8 Gb/s: {:.1} GB/s", ddr);
+    println!("GDDR6X card, 384 bits at 21 Gb/s: {:.1} GB/s", gddr);
+    println!("HBM3, 5 stacks x 1024 bits at 6.4 Gb/s: {:.1} GB/s", hbm);
+
+    let peak = 60.0; // TFLOP/s, single precision
+    let saxpy = 2.0 / 12.0; // y = a*x + y: 2 flops, 12 bytes moved
+    let matmul = 4096.0 / 6.0; // 2N^3 flops over 3N^2 * 4 bytes
+    println!("saxpy, {:.2} flop/B, on HBM3: {:.2} TFLOP/s of 60", saxpy, attainable(peak, hbm / 1000.0, saxpy));
+    println!("saxpy on GDDR6X: {:.2} TFLOP/s of 60", attainable(peak, gddr / 1000.0, saxpy));
+    println!("4096^2 matmul, {:.0} flop/B, on HBM3: {:.2} TFLOP/s of 60", matmul, attainable(peak, hbm / 1000.0, matmul));
+}
+```
+
+```rust-solution
+fn gb_per_s(bus_bits: f64, gbit_per_wire: f64, channels: f64) -> f64 {
+    bus_bits * gbit_per_wire / 8.0 * channels
+}
+
+fn attainable(peak_tflops: f64, bandwidth_tbs: f64, intensity: f64) -> f64 {
+    peak_tflops.min(bandwidth_tbs * intensity)
+}
+
+fn main() {
+    let ddr = gb_per_s(64.0, 4.8, 2.0);
+    let gddr = gb_per_s(384.0, 21.0, 1.0);
+    let hbm = gb_per_s(1024.0, 6.4, 5.0);
+    println!("DDR5 desktop, 2 channels x 64 bits at 4.8 Gb/s: {:.1} GB/s", ddr);
+    println!("GDDR6X card, 384 bits at 21 Gb/s: {:.1} GB/s", gddr);
+    println!("HBM3, 5 stacks x 1024 bits at 6.4 Gb/s: {:.1} GB/s", hbm);
+
+    let peak = 60.0;
+    let saxpy = 2.0 / 12.0;
+    let matmul = 4096.0 / 6.0;
+    println!("saxpy, {:.2} flop/B, on HBM3: {:.2} TFLOP/s of 60", saxpy, attainable(peak, hbm / 1000.0, saxpy));
+    println!("saxpy on GDDR6X: {:.2} TFLOP/s of 60", attainable(peak, gddr / 1000.0, saxpy));
+    println!("4096^2 matmul, {:.0} flop/B, on HBM3: {:.2} TFLOP/s of 60", matmul, attainable(peak, hbm / 1000.0, matmul));
+}
+```
+
 ### Letter 37: On the Shader and the Little Program for Every Pixel
 
 Dear Reader,
@@ -1497,6 +3351,32 @@ Here is the isomorphism, and it is a floor. In the ruins of Carthage, outside Tu
 The implication reaches far past pretty colours. Any computation that can be written as "for each point, a function of that point and some shared parameters" fits this mould and runs at the GPU's full breadth: image filters, where each output pixel is a function of the input pixels around it; physical simulations on a grid, where each cell's next state is a function of its neighbours' last; the generation of terrain, clouds and textures from noise functions. For years before CUDA, scientists bent this picture-drawing machinery to their own ends by encoding their data as images and their algorithms as fragment shaders, and the next letter tells how that improvisation became a discipline. Today you can do the same in a browser, with WebGPU, from a phone in Accra, for nothing.
 
 I find it a wonder that this shader has no idea it is drawing anything. It knows one coordinate and one moment, computes a colour, and is gone. Two million of its kind, each ignorant of all the others, together produce rings and waves that seem to breathe. There is no painter. There is only a rule, faithfully applied everywhere at once, and the picture is what the rule looks like when it is applied. That, you may recall from Letter 2, is also how a crystal comes to be.
+
+```rust-exercise
+//! task: The master at Carthage writes a rule, not a picture: a tessera at row `i`, column `j` is `#` if `i + j` is a multiple of four, `+` if it lies near the fountain at the centre of the 8×4 floor (squared distance in doubled units at most 13), `.` otherwise. Write `tessera`, the fragment shader every workman runs for his own stone.
+//! expect: #..+#...
+//! expect: ..+#++.#
+//! expect: ..#+++#.
+//! expect: .#.++#..
+//! hint: The fountain sits between columns 3 and 4 and between rows 1 and 2, so double the coordinates (`2*j - 7`, `2*i - 3`) and the centre becomes exact; the function knows one position and the rule, and nothing of the picture.
+fn tessera(i: usize, j: usize) -> char {
+    todo!("a colour for this one stone")
+}
+fn main() {
+    for i in 0..4 { let row: String = (0..8).map(|j| tessera(i, j)).collect(); println!("{}", row); }
+}
+```
+
+```rust-solution
+fn tessera(i: usize, j: usize) -> char {
+    let (dx, dy) = (2 * j as i32 - 7, 2 * i as i32 - 3);
+    let d2 = dx * dx + dy * dy;
+    if (i + j) % 4 == 0 { '#' } else if d2 <= 13 { '+' } else { '.' }
+}
+fn main() {
+    for i in 0..4 { let row: String = (0..8).map(|j| tessera(i, j)).collect(); println!("{}", row); }
+}
+```
 
 ### Letter 38: On GPGPU and the Loom That Learned Arithmetic
 
@@ -1551,6 +3431,46 @@ The implication for the builder is that this door is open to you. The CUDA model
 
 I find it fitting that the first general machine was a loom, and that the machine which brought general computing to its present power was a loom again. The thread, the warp, the pattern, the card: we did not choose this vocabulary twice by accident. The structure of commanding many threads with one pattern was discovered in cloth, lost to history, and found again in sand, and each time it was found it turned out to be a way of computing anything.
 
+```rust-exercise
+//! task: Eight lanes each hold one number, and no lane may read the whole array. Write `reduce_step`: every pair of neighbours is summed by one thread, so the array halves at each barrier, and eight numbers become one in ⌈log₂ 8⌉ = 3 steps rather than seven.
+//! expect: step 1: 4 5 14 8
+//! expect: step 2: 9 22
+//! expect: step 3: 31
+//! expect: sum 31 in 3 steps
+//! hint: `chunks(2)` hands you the pairs, as `threadIdx` hands each thread its two neighbours; each chunk's sum is one lane's work for the step.
+fn reduce_step(lanes: &[u32]) -> Vec<u32> {
+    todo!("one step of the tree, every pair at once")
+}
+fn main() {
+    let mut lanes = vec![3, 1, 4, 1, 5, 9, 2, 6];
+    let mut step = 0;
+    while lanes.len() > 1 {
+        lanes = reduce_step(&lanes);
+        step += 1;
+        let s: Vec<String> = lanes.iter().map(|n| n.to_string()).collect();
+        println!("step {}: {}", step, s.join(" "));
+    }
+    println!("sum {} in {} steps", lanes[0], step);
+}
+```
+
+```rust-solution
+fn reduce_step(lanes: &[u32]) -> Vec<u32> {
+    lanes.chunks(2).map(|p| p.iter().sum()).collect()
+}
+fn main() {
+    let mut lanes = vec![3, 1, 4, 1, 5, 9, 2, 6];
+    let mut step = 0;
+    while lanes.len() > 1 {
+        lanes = reduce_step(&lanes);
+        step += 1;
+        let s: Vec<String> = lanes.iter().map(|n| n.to_string()).collect();
+        println!("step {}: {}", step, s.join(" "));
+    }
+    println!("sum {} in {} steps", lanes[0], step);
+}
+```
+
 ### Letter 39: On the Tensor Core and the Multiplication That Runs the World
 
 Dear Reader,
@@ -1572,6 +3492,45 @@ Here is the isomorphism, and it lies in two kinds of scale. In the Dawanau grain
 The implication is one you will meet whenever you run a model on your own hardware: the question "which precision?" is not a detail but the first decision. Quantising a trained model to INT8 or FP8 roughly quadruples how many of its weights your memory holds and your bandwidth delivers, which, as Letter 40 will show, is usually what decides whether it runs on a phone at all. Done carefully, with a scale per block of weights, the loss in the model's quality is small; done carelessly, the model forgets. It is the merchant's trade: how coarse may the scale be before the error stops averaging and starts to tell?
 
 I take a strange pleasure in the thought that the most powerful arithmetic engines ever built are powerful precisely because they are permitted to be slightly wrong. The committee of billions tolerates what no ledger could, and the engineers, understanding this, cut the bits away and gained a factor of four. There is in that a deep lesson about matching the tool to the truth of the task: precision is not a virtue in itself, only a fit, and the millet merchant and the goldsmith have both known it for a thousand years.
+
+```rust-exercise
+//! task: A tensor core performs, in one instruction, D = A × B + C on a 4×4 tile. Write `mma`: start from C, add every product `a[i][k] * b[k][j]` into `d[i][j]`, and count the multiply-adds so you see how much one instruction swallows.
+//! expect:   6   3   4   6
+//! expect:   1  10   3   5
+//! expect:  10   8  10   7
+//! expect:   3   3   3   3
+//! expect: 64 multiply-adds in one instruction
+//! hint: Three nested loops over i, j, k; each element of A meets every column of B, which is the reuse the fixed wiring exploits, and 4 × 4 × 4 tells you the count before you run it.
+type M4 = [[i32; 4]; 4];
+fn mma(a: &M4, b: &M4, c: &M4) -> (M4, u32) {
+    todo!("the tile product, accumulated into C")
+}
+fn main() {
+    let a = [[1, 2, 0, 1], [0, 1, 3, 0], [2, 0, 1, 1], [1, 1, 1, 1]];
+    let b = [[2, 0, 1, 0], [1, 1, 0, 2], [0, 3, 1, 1], [1, 0, 2, 1]];
+    let c = [[1, 1, 1, 1], [0, 0, 0, 0], [5, 5, 5, 5], [-1, -1, -1, -1]];
+    let (d, ops) = mma(&a, &b, &c);
+    for row in d { println!("{:3} {:3} {:3} {:3}", row[0], row[1], row[2], row[3]); }
+    println!("{} multiply-adds in one instruction", ops);
+}
+```
+
+```rust-solution
+type M4 = [[i32; 4]; 4];
+fn mma(a: &M4, b: &M4, c: &M4) -> (M4, u32) {
+    let mut d = *c; let mut ops = 0;
+    for i in 0..4 { for j in 0..4 { for k in 0..4 { d[i][j] += a[i][k] * b[k][j]; ops += 1; } } }
+    (d, ops)
+}
+fn main() {
+    let a = [[1, 2, 0, 1], [0, 1, 3, 0], [2, 0, 1, 1], [1, 1, 1, 1]];
+    let b = [[2, 0, 1, 0], [1, 1, 0, 2], [0, 3, 1, 1], [1, 0, 2, 1]];
+    let c = [[1, 1, 1, 1], [0, 0, 0, 0], [5, 5, 5, 5], [-1, -1, -1, -1]];
+    let (d, ops) = mma(&a, &b, &c);
+    for row in d { println!("{:3} {:3} {:3} {:3}", row[0], row[1], row[2], row[3]); }
+    println!("{} multiply-adds in one instruction", ops);
+}
+```
 
 ### Letter 40: On the Neural Network in Silicon
 
@@ -1636,6 +3595,53 @@ The NPU in a phone closes the scale. The chip in a mid-range Tecno or Infinix ca
 
 So here is where Part VI has brought us. The neural network is matrix multiplication; the GPU is the machine that multiplies matrices faster than any other, because the pictures it was built to draw had taught it to do one thing for a million points at once; its limit is not its arithmetic but its memory, and so the art is in moving fewer bytes, in smaller formats, through shorter paths. The quartz of Letter 1 has become a crystal, a wafer, a transistor, a gate, a core, a warp, a tensor core, and now a mind of sorts, which speaks in a phone in Kano. I cannot find this anything but astonishing: that learning should be a matter of multiplying numbers, that multiplying numbers should be a matter of moving charge along wires with discipline, and that the wires should be made of the most ordinary thing on earth. The structure was always there, in the mathematics and the silicon alike, waiting for hands patient enough to carry the bucket one arm's length at a time.
 
+```rust-exercise
+//! task: One unit of a network, weights times inputs plus bias, then ReLU, is already written. To fit it in the phone's NPU you must quantise its weights to the millet merchant's precision: write `quantise`, which takes the scale as the largest absolute weight divided by 127 and rounds each weight to an `i8`, so the unit can be run again from the coarse weights and the error seen.
+//! expect: int8 weights: [39, 127, -61, 98]
+//! expect: scale 0.0095
+//! expect: fp32 unit: 2.001
+//! expect: int8 unit: 2.006
+//! hint: The largest weight must land exactly on 127; every other weight is `(w / scale).round()`, and dequantising is the reverse multiplication the program already does for you.
+fn quantise(w: &[f32]) -> (Vec<i8>, f32) {
+    todo!("a scale and the rounded weights")
+}
+fn unit(w: &[f32], x: &[f32], bias: f32) -> f32 {
+    let s: f32 = w.iter().zip(x).map(|(a, b)| a * b).sum::<f32>() + bias;
+    s.max(0.0)
+}
+fn main() {
+    let x = [0.8, 0.3, -1.5, 0.4];
+    let w = [0.37, 1.21, -0.58, 0.93];
+    let (q, scale) = quantise(&w);
+    let back: Vec<f32> = q.iter().map(|&v| v as f32 * scale).collect();
+    println!("int8 weights: {:?}", q);
+    println!("scale {:.4}", scale);
+    println!("fp32 unit: {:.3}", unit(&w, &x, 0.1));
+    println!("int8 unit: {:.3}", unit(&back, &x, 0.1));
+}
+```
+
+```rust-solution
+fn quantise(w: &[f32]) -> (Vec<i8>, f32) {
+    let scale = w.iter().fold(0.0f32, |m, x| m.max(x.abs())) / 127.0;
+    (w.iter().map(|x| (x / scale).round() as i8).collect(), scale)
+}
+fn unit(w: &[f32], x: &[f32], bias: f32) -> f32 {
+    let s: f32 = w.iter().zip(x).map(|(a, b)| a * b).sum::<f32>() + bias;
+    s.max(0.0)
+}
+fn main() {
+    let x = [0.8, 0.3, -1.5, 0.4];
+    let w = [0.37, 1.21, -0.58, 0.93];
+    let (q, scale) = quantise(&w);
+    let back: Vec<f32> = q.iter().map(|&v| v as f32 * scale).collect();
+    println!("int8 weights: {:?}", q);
+    println!("scale {:.4}", scale);
+    println!("fp32 unit: {:.3}", unit(&w, &x, 0.1));
+    println!("int8 unit: {:.3}", unit(&back, &x, 0.1));
+}
+```
+
 ## Part VII: The System
 
 ### Letter 41: On the Board, the Bus and the Roads Between
@@ -1682,6 +3688,40 @@ When the GPU became the centre of the machine rather than a guest on it, the roa
 
 Step back and see the whole: a board is a country of towns joined by roads of different widths and purposes, every road a compromise between distance, width and speed, every chip a town that must be fed power along copper sheets and spoken to along copper traces at the edge of what copper can carry. At the frequencies these roads now run, a trace is no longer a wire; it is a waveguide, and the engineer who lays it out must think like an antenna designer, matching impedances and keeping the return path beneath the signal, or the message that left one chip whole arrives at the next as noise. In the next letter we go up one more level and ask what happens when the towns are not chips on a board but boards in racks, and the country is a hall the size of a football ground, drawing power enough to light a city.
 
+```rust-exercise
+//! task: A PCI Express lane sends its bits one after another at so many gigatransfers a second, and 130 bits on the wire carry 128 of payload. Write `road_gbs`: lanes times transfers, times 128/130, divided by eight bits to a byte, giving gigabytes a second each way, and see how the graphics card's road compares with its own memory.
+//! expect: Gen4 x16: 31.5 GB/s each way
+//! expect: Gen5 x16: 63.0 GB/s each way
+//! expect: SSD on Gen4 x4: 7.9 GB/s
+//! expect: HBM at 3000 GB/s is 48 Gen5 roads wide
+//! hint: Gen4 is 16 GT/s a lane and Gen5 doubles it; the encoding costs two bits in every 130, and a gigatransfer is one bit per lane, not one byte.
+fn road_gbs(gt_per_s: u32, lanes: u32) -> f64 {
+    todo!("the width of the road")
+}
+fn main() {
+    let gen4 = road_gbs(16, 16);
+    let gen5 = road_gbs(32, 16);
+    println!("Gen4 x16: {:.1} GB/s each way", gen4);
+    println!("Gen5 x16: {:.1} GB/s each way", gen5);
+    println!("SSD on Gen4 x4: {:.1} GB/s", road_gbs(16, 4));
+    println!("HBM at 3000 GB/s is {:.0} Gen5 roads wide", 3000.0 / gen5);
+}
+```
+
+```rust-solution
+fn road_gbs(gt_per_s: u32, lanes: u32) -> f64 {
+    gt_per_s as f64 * lanes as f64 * 128.0 / 130.0 / 8.0
+}
+fn main() {
+    let gen4 = road_gbs(16, 16);
+    let gen5 = road_gbs(32, 16);
+    println!("Gen4 x16: {:.1} GB/s each way", gen4);
+    println!("Gen5 x16: {:.1} GB/s each way", gen5);
+    println!("SSD on Gen4 x4: {:.1} GB/s", road_gbs(16, 4));
+    println!("HBM at 3000 GB/s is {:.0} Gen5 roads wide", 3000.0 / gen5);
+}
+```
+
 ### Letter 42: On the Data Centre and the City of Chips
 
 Dear Reader,
@@ -1699,6 +3739,41 @@ Here is the isomorphism, and it is not a loose one. A data centre is a city, and
 The city needs roads to other cities, and these are the fibre. Light carries the traffic, in glass strands thinner than a hair, and under the Atlantic and the Indian Ocean lie cables that land on African shores at Lagos, Accra, Lomé, Mombasa, Cape Town and a few dozen other points: Equiano, 2Africa, and their older siblings. The light travels at about two thirds of its speed in vacuum, and the distance from Lagos to London and back costs on the order of a tenth of a second before any chip has done anything. That is why a data centre is placed near its users as well as near its power, and why a voice assistant that must answer within a human breath cannot be hosted on the far side of the planet forever. Africa today hosts a small fraction of the world's data centre capacity, in Johannesburg and Cape Town first, then Nairobi, Lagos, Casablanca and Cairo; estimates vary but the continent's share is near one percent, against nearly a fifth of the world's people. The reasons are the ones this letter has already given you: the power is not reliable, so every centre must build its own; the power is expensive, and a centre is mostly a power bill; the capital is scarce; and the fibre inland is thin. None of these is a law of physics. Each is an engineering problem with a known solution, which is the most hopeful sentence in this book.
 
 So where is the cloud? It is a hall beside a substation beside a river or a cold coast, full of cabinets of boards of chips of transistors made from sand, each cabinet drinking what a village drinks, the whole of it answering a question whispered in Hausa a continent away and returning the answer before the whisperer has blinked. I find it hard to decide which half of that sentence is the more astonishing: that the sand can think, or that we have built it a city to think in and strung it to every pocket on earth with threads of glass.
+
+```rust-exercise
+//! task: A hall of a thousand racks at a hundred kilowatts each is a hundred-megawatt machine for turning electricity into arithmetic, and the building draws PUE times what reaches the chips. Write `day_bill`: the megawatt-hours the hall draws in a day and what they cost at the tariff in cents per kilowatt-hour, so a careless building and a careful one can be set side by side.
+//! expect: PUE 2.0: 4800 MWh a day, 384000 dollars
+//! expect: PUE 1.1: 2640 MWh a day, 211200 dollars
+//! expect: cooling well saves 172800 dollars a day
+//! expect: the hall drinks a day what 6.4 million Nigerians drink
+//! hint: Racks times kilowatts times PUE is kilowatts at the gate; twenty-four hours and a thousand turn it into MWh, and a MWh is a thousand kWh each costing the tariff.
+fn day_bill(racks: u32, kw_per_rack: u32, pue: f64, cents_per_kwh: u32) -> (f64, f64) {
+    todo!("megawatt-hours and dollars for one day")
+}
+fn main() {
+    let (careless_mwh, careless) = day_bill(1000, 100, 2.0, 8);
+    let (best_mwh, best) = day_bill(1000, 100, 1.1, 8);
+    println!("PUE 2.0: {:.0} MWh a day, {:.0} dollars", careless_mwh, careless);
+    println!("PUE 1.1: {:.0} MWh a day, {:.0} dollars", best_mwh, best);
+    println!("cooling well saves {:.0} dollars a day", careless - best);
+    println!("the hall drinks a day what {:.1} million Nigerians drink", best_mwh * 1000.0 * 365.0 / 150.0 / 1e6);
+}
+```
+
+```rust-solution
+fn day_bill(racks: u32, kw_per_rack: u32, pue: f64, cents_per_kwh: u32) -> (f64, f64) {
+    let mwh = racks as f64 * kw_per_rack as f64 * pue * 24.0 / 1000.0;
+    (mwh, mwh * 1000.0 * cents_per_kwh as f64 / 100.0)
+}
+fn main() {
+    let (careless_mwh, careless) = day_bill(1000, 100, 2.0, 8);
+    let (best_mwh, best) = day_bill(1000, 100, 1.1, 8);
+    println!("PUE 2.0: {:.0} MWh a day, {:.0} dollars", careless_mwh, careless);
+    println!("PUE 1.1: {:.0} MWh a day, {:.0} dollars", best_mwh, best);
+    println!("cooling well saves {:.0} dollars a day", careless - best);
+    println!("the hall drinks a day what {:.1} million Nigerians drink", best_mwh * 1000.0 * 365.0 / 150.0 / 1e6);
+}
+```
 
 ### Letter 43: On the Phone and the City on a Chip
 
@@ -1755,6 +3830,50 @@ Here is the isomorphism, and it is one that an African reader will recognise mor
 Now the economics, because this is where Africa stands. That Tecno in Nairobi was designed by a Chinese company in Shenzhen that sells more phones in Africa than any other. Its chip was designed by a fabless company in Taiwan, MediaTek, around processor cores licensed from ARM in Cambridge, and manufactured by TSMC on a process a generation or two behind the newest; the phone may have been assembled in a plant in Ethiopia, where its maker has built phones for more than a decade. The processor cores alone would have been the most powerful computer in the world in the 1990s. The whole device gives, for roughly a hundred dollars, about the computing power of a good laptop of a decade ago, because every ten years or so the fab moves two or three generations and the same transistors cost a fifth as much. That is Moore's law arriving in a pocket in Nairobi, late and discounted, and it is why the continent that skipped the landline and the bank branch has a billion of these in its hands. It is also why the reader of this book has, already, a machine capable of running every program in this library.
 
 Hold the two cities together, the one in the hall and the one on the chip. They are the same city. Both are a shared enclosure of specialised quarters joined by roads and fed by a single supply, and both are governed by the one law that rules all of this book: moving information costs energy in proportion to distance, so keep what talks together close together. The data centre spends megawatts obeying that law across kilometres of fibre. The phone obeys it across a square centimetre, on a few watts, in your hand, while you walk. When you next look at a phone, remember that there is a compound house inside it with ten billion doors, and every one of them was placed by someone who understood precisely why it belonged there.
+
+```rust-exercise
+//! task: The phone's household has a big stove and a small one: a big core doing 4 units of work a millisecond at 2000 mW, a small core doing 1 unit at 300 mW. Write `schedule`: use the small core whenever it meets the deadline, otherwise the big one, and return the core's name, the milliseconds taken and the microjoules spent (milliwatts times milliseconds).
+//! expect: count steps: small core, 1 ms, 300 uJ
+//! expect: transcribe a Hausa voice note: small core, 30 ms, 9000 uJ
+//! expect: open the heavy app: big core, 15 ms, 30000 uJ
+//! expect: clean the dim photo: big core, 10 ms, 20000 uJ
+//! expect: household total 59300 uJ; the big stove alone would burn 65500 uJ
+//! hint: Time is work divided by speed; the small core's time against the deadline is the whole decision, and energy is the chosen core's power times its time.
+const BIG: (u32, u32) = (4, 2000);
+const SMALL: (u32, u32) = (1, 300);
+fn schedule(work: u32, deadline_ms: u32) -> (&'static str, u32, u32) {
+    todo!("which stove, how long, how much")
+}
+fn main() {
+    let tasks = [("count steps", 1, 100), ("transcribe a Hausa voice note", 30, 50), ("open the heavy app", 60, 30), ("clean the dim photo", 40, 20)];
+    let (mut total, mut all_big) = (0, 0);
+    for (task, work, deadline) in tasks {
+        let (core, ms, uj) = schedule(work, deadline);
+        println!("{}: {} core, {} ms, {} uJ", task, core, ms, uj);
+        total += uj; all_big += work * BIG.1 / BIG.0;
+    }
+    println!("household total {} uJ; the big stove alone would burn {} uJ", total, all_big);
+}
+```
+
+```rust-solution
+const BIG: (u32, u32) = (4, 2000);
+const SMALL: (u32, u32) = (1, 300);
+fn schedule(work: u32, deadline_ms: u32) -> (&'static str, u32, u32) {
+    let (name, (speed, mw)) = if work / SMALL.0 <= deadline_ms { ("small", SMALL) } else { ("big", BIG) };
+    (name, work / speed, work * mw / speed)
+}
+fn main() {
+    let tasks = [("count steps", 1, 100), ("transcribe a Hausa voice note", 30, 50), ("open the heavy app", 60, 30), ("clean the dim photo", 40, 20)];
+    let (mut total, mut all_big) = (0, 0);
+    for (task, work, deadline) in tasks {
+        let (core, ms, uj) = schedule(work, deadline);
+        println!("{}: {} core, {} ms, {} uJ", task, core, ms, uj);
+        total += uj; all_big += work * BIG.1 / BIG.0;
+    }
+    println!("household total {} uJ; the big stove alone would burn {} uJ", total, all_big);
+}
+```
 
 ## Part VIII: The World
 
@@ -1815,6 +3934,46 @@ Why does the chain take this shape, with every link in a different country, rath
 
 So the most complex object humans make is made by no one. It is made by a chain of specialists, most of whom have never met, each trusting that the link before them will deliver and the link after them will buy, exactly as the salt miner at Taghaza trusted a gold trader he would never see. That trust, running across forty nations and ten thousand kilometres, is as much a part of the chip as the silicon. When you hold the phone, you hold a piece of Spruce Pine, of Oberkochen, of Hsinchu, of Penang, of the eastern Congo and the Bushveld of South Africa, bound together by rules kept so faithfully that the whole thing works. Africa is in it. The question of the next two letters is what it would take to be in the other half of it.
 
+```rust-exercise
+//! task: Walk the chain from Spruce Pine to Nairobi, each link a stage, a country and the days it takes. Write `walk`: the total lead time, the number of borders crossed (a border is crossed only when neighbouring links lie in different countries), and the slowest link named with its country, since the chain is only as strong as its narrowest link.
+//! expect: 179 days from Spruce Pine to Nairobi
+//! expect: 4 borders crossed
+//! expect: slowest link: fab in Taiwan
+//! hint: `windows(2)` lets you compare each link with the next, as the caravan master compared each stage with the one before; `max_by_key` finds the link where the days pile up.
+fn walk(chain: &[(&str, &str, u32)]) -> (u32, usize, String) {
+    todo!("days, borders, and the slowest link")
+}
+fn main() {
+    let chain = [
+        ("quartz", "USA", 30), ("polysilicon", "USA", 20), ("wafer", "Japan", 15),
+        ("fab", "Taiwan", 90), ("package and test", "Taiwan", 14), ("assembly", "Ethiopia", 7), ("shop", "Kenya", 3),
+    ];
+    let (days, borders, longest) = walk(&chain);
+    println!("{} days from Spruce Pine to Nairobi", days);
+    println!("{} borders crossed", borders);
+    println!("slowest link: {}", longest);
+}
+```
+
+```rust-solution
+fn walk(chain: &[(&str, &str, u32)]) -> (u32, usize, String) {
+    let days = chain.iter().map(|s| s.2).sum();
+    let borders = chain.windows(2).filter(|w| w[0].1 != w[1].1).count();
+    let longest = chain.iter().max_by_key(|s| s.2).unwrap();
+    (days, borders, format!("{} in {}", longest.0, longest.1))
+}
+fn main() {
+    let chain = [
+        ("quartz", "USA", 30), ("polysilicon", "USA", 20), ("wafer", "Japan", 15),
+        ("fab", "Taiwan", 90), ("package and test", "Taiwan", 14), ("assembly", "Ethiopia", 7), ("shop", "Kenya", 3),
+    ];
+    let (days, borders, longest) = walk(&chain);
+    println!("{} days from Spruce Pine to Nairobi", days);
+    println!("{} borders crossed", borders);
+    println!("slowest link: {}", longest);
+}
+```
+
 ### Letter 45: On the Fab and the Twenty-Billion-Dollar Bet
 
 Dear Reader,
@@ -1835,6 +3994,40 @@ Consider finally what happens when the bet goes wrong in the other direction, wh
 
 So the fab is a twenty-billion-dollar bet placed on a process nobody has yet made work, for customers who have not yet ordered, in a market that will not exist for five years, and it is placed by three companies on earth, every few years, without fail. That anyone takes it is remarkable. That the whole modern world now rests on their continuing to take it is the fact beneath every headline about chips, and it is why the next letter, on Africa, must begin not with the fab but with everything that comes before and after it.
 
+```rust-exercise
+//! task: Twenty billion dollars of tools must be repaid before they are obsolete. Write `cost_per_wafer`: spread the capital, given in billions, over every wafer the fab can start in its years of life (twelve months of `wafers_per_month`, scaled by the utilisation in percent), and watch the price of each wafer climb as the tools sit idle.
+//! expect: to repay in 6 years: 9.1 million dollars a day
+//! expect: at 100% utilisation: 5556 dollars of tools per wafer
+//! expect: at 80% utilisation: 6944 dollars of tools per wafer
+//! expect: at 60% utilisation: 9259 dollars of tools per wafer
+//! expect: per good die, 300 candidates at 90%: 20.6 dollars
+//! hint: The denominator is the bet: years × 12 × wafers a month × utilisation/100; the numerator does not shrink when the customers do not come.
+fn cost_per_wafer(capex_billion: f64, years: u32, wafers_per_month: u32, utilisation_pct: u32) -> f64 {
+    todo!("the tools' share of one wafer")
+}
+fn main() {
+    println!("to repay in 6 years: {:.1} million dollars a day", 20.0e9 / (6.0 * 365.0) / 1e6);
+    for u in [100, 80, 60] {
+        println!("at {}% utilisation: {:.0} dollars of tools per wafer", u, cost_per_wafer(20.0, 6, 50_000, u));
+    }
+    println!("per good die, 300 candidates at 90%: {:.1} dollars", cost_per_wafer(20.0, 6, 50_000, 100) / (300.0 * 0.9));
+}
+```
+
+```rust-solution
+fn cost_per_wafer(capex_billion: f64, years: u32, wafers_per_month: u32, utilisation_pct: u32) -> f64 {
+    let wafers = years as f64 * 12.0 * wafers_per_month as f64 * utilisation_pct as f64 / 100.0;
+    capex_billion * 1e9 / wafers
+}
+fn main() {
+    println!("to repay in 6 years: {:.1} million dollars a day", 20.0e9 / (6.0 * 365.0) / 1e6);
+    for u in [100, 80, 60] {
+        println!("at {}% utilisation: {:.0} dollars of tools per wafer", u, cost_per_wafer(20.0, 6, 50_000, u));
+    }
+    println!("per good die, 300 candidates at 90%: {:.1} dollars", cost_per_wafer(20.0, 6, 50_000, 100) / (300.0 * 0.9));
+}
+```
+
 ### Letter 46: On Africa and the Chip
 
 Dear Reader,
@@ -1853,6 +4046,38 @@ And now the smallest door, which is the one you can open before you finish this 
 
 So here is the honest sum. Africa holds the ground floor of the chain and almost none of the upper floors. The fab is not the next step and should not be; the apprenticeship of packaging and test, the free door of fabless design, the cheap power of the data centre and the refining of our own ore are the steps, and each has been taken before by a nation that was poorer at the time than Morocco or Kenya is now. The continent that invented the apprenticeship knows how a trade is entered. What it has lacked is not the aptitude but the map, and the map is what these letters have tried to draw. The sand is under your feet. The minerals are in your ground. The young minds are in your lecture halls. The microcontroller is in the market for the price of lunch. The missing link is a few hundred thousand people who understand the chain from end to end, and you are now one of them.
 
+```rust-exercise
+//! task: A fabless team in Kigali owns no etcher. It buys wafers on an older process, has them diced and tested at Bouskoura, and sells the chip. Write `unit_cost`: the wafer price shared among the good dies (dies per wafer times yield in percent), plus packaging and test per chip, so the margin at the selling price can be read off.
+//! expect: silicon, package and test: 19.35 dollars a chip
+//! expect: sold at 30.00: margin 35.5%
+//! expect: a shared run of 1 wafer yields 340 sellable chips
+//! hint: Only the good dies pay for the wafer, which is why yield is the whole discipline of the back end; package and test are flat per chip, good or bad.
+fn unit_cost(wafer_usd: f64, dies_per_wafer: u32, yield_pct: u32, package_usd: f64, test_usd: f64) -> f64 {
+    todo!("what one chip costs the team")
+}
+fn main() {
+    let cost = unit_cost(6000.0, 400, 85, 1.20, 0.50);
+    let price = 30.0;
+    println!("silicon, package and test: {:.2} dollars a chip", cost);
+    println!("sold at {:.2}: margin {:.1}%", price, (price - cost) / price * 100.0);
+    println!("a shared run of 1 wafer yields {} sellable chips", 400 * 85 / 100);
+}
+```
+
+```rust-solution
+fn unit_cost(wafer_usd: f64, dies_per_wafer: u32, yield_pct: u32, package_usd: f64, test_usd: f64) -> f64 {
+    let good = dies_per_wafer as f64 * yield_pct as f64 / 100.0;
+    wafer_usd / good + package_usd + test_usd
+}
+fn main() {
+    let cost = unit_cost(6000.0, 400, 85, 1.20, 0.50);
+    let price = 30.0;
+    println!("silicon, package and test: {:.2} dollars a chip", cost);
+    println!("sold at {:.2}: margin {:.1}%", price, (price - cost) / price * 100.0);
+    println!("a shared run of 1 wafer yields {} sellable chips", 400 * 85 / 100);
+}
+```
+
 ### Letter 47: On the Future and the End of the Shrinking
 
 Dear Reader,
@@ -1870,6 +4095,39 @@ Composition reaches upward as well as outward. Memory is already stacked eight a
 Then there are the different bets, and I want to describe them honestly, because they are often sold as successors to the machine of this book when they are not. Neuromorphic chips abandon the clock and the stored program and build silicon neurons that fire when their inputs cross a threshold, as the brain's do, spending energy only on the spikes; for certain kinds of sensing and recognition they are startlingly frugal, and for ordinary computation they are useless. Quantum computers are not faster versions of the machine we have built; they are a different machine, in which the bit is replaced by a quantum state that can hold a superposition and be entangled with others, so that certain specific problems, factoring large numbers, simulating molecules, searching some structured spaces, become tractable that would take the machine of this book longer than the age of the universe. For everything else, which is almost everything, they offer nothing, and they need temperatures near absolute zero and an error-correction overhead that is still being conquered. Neither will replace the transistor. Both will stand beside it, as the GPU stands beside the CPU, each doing the work it was shaped for. The lesson of Part VI generalises: the age of one machine for everything is over, and the age of the right machine for each thing has begun.
 
 Let me close the letter and the chain. The transistor has nearly reached the atom, and in reaching it the engineers have discovered what the Kente weaver and the compound-builder and the city-planner knew: that when a thing cannot be made smaller, the art moves to how things are joined. Everything in these letters has been that art at a different scale. Atoms joined by four bonds into a crystal. Dopants joined to the lattice. Transistors joined into gates, gates into adders, adders into cores, cores into dies, dies into packages, packages onto boards, boards into racks, racks into cities, cities into a network strung with glass around a planet. There was never anything there but composition, and there is no floor under composition. The shrinking has an end, and we have found it. The joining has none.
+
+```rust-exercise
+//! task: The 4004 of 1971 held 2,300 transistors, and the count doubled every two years. Write `moore`, the transistors on a die in a given even year after 1971, and `compose`, what the Kente weaver does when the loom can grow no wider: a frozen die's count times the strips sewn edge to edge times the layers stacked.
+//! expect: 1971: 2300 transistors
+//! expect: the billion is passed in 2009: 1205862400
+//! expect: a die frozen at 50 billion, 12 strips sewn 2 high: 1200000000000
+//! hint: Every two years is one more doubling, and a doubling is a shift left by one; composition is only multiplication, which is the point: there is no floor under it.
+fn moore(year: u32) -> u64 {
+    todo!("2300 doubled once for every two years since 1971")
+}
+fn compose(per_die: u64, strips: u32, layers: u32) -> u64 {
+    todo!("the cloth from the strips")
+}
+fn main() {
+    let mut year = 1971;
+    while moore(year) < 1_000_000_000 { year += 2; }
+    println!("1971: {} transistors", moore(1971));
+    println!("the billion is passed in {}: {}", year, moore(year));
+    println!("a die frozen at 50 billion, 12 strips sewn 2 high: {}", compose(50_000_000_000, 12, 2));
+}
+```
+
+```rust-solution
+fn moore(year: u32) -> u64 { 2300 << ((year - 1971) / 2) }
+fn compose(per_die: u64, strips: u32, layers: u32) -> u64 { per_die * strips as u64 * layers as u64 }
+fn main() {
+    let mut year = 1971;
+    while moore(year) < 1_000_000_000 { year += 2; }
+    println!("1971: {} transistors", moore(1971));
+    println!("the billion is passed in {}: {}", year, moore(year));
+    println!("a die frozen at 50 billion, 12 strips sewn 2 high: {}", compose(50_000_000_000, 12, 2));
+}
+```
 
 ## Epilogue: On the Sand That Learned to Think
 
