@@ -211,6 +211,7 @@ Every letter is built to be remembered, with no extra authoring:
 - The next letter, with its length, as the obvious next tap.
 - Spaced review of kept explanations at 1, 3, 7, 21, 60 days ("Clear to me" steps up, "Still fuzzy" starts over). Due reviews wait at the top of the book and on the front door's sky.
 - Rust code blocks get "run ↗" (Rust Playground; snippets without `fn main` are wrapped in one).
+- Exercises ("Your turn"): a ```` ```rust-exercise ```` block whose top lines are `//! task:`, `//! expect:` (one per output line), `//! hint:`, then the starting code; an optional ```` ```rust-solution ```` block right after. The reader makes it an editor that compiles on the Rust Playground and is solved when the output matches exactly. Reader's code and solved state: localStorage `lv-ex:<book>`. Check a book with `node tools/exercises.mjs rust` (every solution must pass, every starter must not). The Rust book has one per letter.
 - All on the reader's device (localStorage `lv-learn:<book>`, `lv-learn-days`). Keep the letter-title pattern: it is the question.
 
 ## The Sky (front door art)

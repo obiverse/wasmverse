@@ -509,10 +509,11 @@ function renderChapters(chs) {
 
   content.innerHTML = html;
   learn.wire(content, chs, currentBookId, { go: (id) => scrollToChapter(id) });
+  learn.exercises(content, currentBookId);
   learn.runnable(content);
 
   // Add copy buttons to code blocks
-  content.querySelectorAll('pre').forEach(pre => {
+  content.querySelectorAll('pre:not(.ex pre)').forEach(pre => {
     const btn = document.createElement('button');
     btn.className = 'code-copy';
     btn.textContent = 'copy';

@@ -70,6 +70,25 @@ let t = s;       // Move -- only t is valid now
 
 This is the first foundation. Every value has one owner. Ownership can be transferred but not duplicated. When the owner is done, the value is cleaned up. From this single principle, Rust derives its immunity to an entire class of bugs that have plagued computing since its inception.
 
+```rust-exercise
+//! task: Ama has sold her plot to Kofi and signed the deed over. The program will not compile. Make it print who owns the plot now, without copying the deed (no `.clone()`).
+//! expect: Kofi owns Plot 14, Aburi Road
+//! hint: After `let kofi = deed;`, which name still holds the deed? Read the compiler's note: it says where the value moved.
+fn main() {
+    let deed = String::from("Plot 14, Aburi Road");
+    let kofi = deed; // Ama signs the deed over to Kofi
+    println!("Kofi owns {}", deed);
+}
+```
+
+```rust-solution
+fn main() {
+    let deed = String::from("Plot 14, Aburi Road");
+    let kofi = deed; // Ama signs the deed over to Kofi
+    println!("Kofi owns {}", kofi);
+}
+```
+
 <!-- LAB:rust-ownership -->
 
 ### Letter 2: On Borrowing and the Library Card
@@ -131,6 +150,35 @@ The `&mut` borrow is like giving a contractor the keys to your house with the un
 
 This system -- ownership plus borrowing -- gives Rust the ability to pass data to functions without copying and without losing track of who is responsible for cleanup. It is the library card system, enforced by a compiler that never forgets to check whether the book has been returned.
 
+```rust-exercise
+//! task: At the Kenneth Dike Library in Ibadan, the librarian stamps Tunde's card when he returns a book. `stamp` only borrows the card, but it needs to write on it. Make the program compile and print the stamped card, keeping `stamp` a borrow (do not hand the card over).
+//! expect: Card 2291: Things Fall Apart, returned 3 March
+//! hint: A plain `&` is a reader's borrow. Writing needs the exclusive borrow, `&mut`, at both ends: in the signature and at the call, and the owner must be declared `mut`.
+fn stamp(card: &String, date: &str) {
+    card.push_str(", returned ");
+    card.push_str(date);
+}
+
+fn main() {
+    let card = String::from("Card 2291: Things Fall Apart");
+    stamp(&card, "3 March");
+    println!("{}", card);
+}
+```
+
+```rust-solution
+fn stamp(card: &mut String, date: &str) {
+    card.push_str(", returned ");
+    card.push_str(date);
+}
+
+fn main() {
+    let mut card = String::from("Card 2291: Things Fall Apart");
+    stamp(&mut card, "3 March");
+    println!("{}", card);
+}
+```
+
 ### Letter 3: On Lifetimes and the Lease Agreement
 
 You now understand that borrowing is temporary -- a reference does not own the value, and the value must outlive the reference. But how does the compiler know *how long* a borrow lasts? How does it verify that a reference does not outlive the value it points to?
@@ -178,6 +226,33 @@ fn first_word(s: &str) -> &str {
 The above compiles without any lifetime annotations because there is only one input reference, so the output must borrow from it. The compiler infers `fn first_word<'a>(s: &'a str) -> &'a str`. This is lifetime elision at work -- the rules doing the paperwork so you do not have to.
 
 Lifetimes are not something that exists at runtime. They are purely a compile-time analysis. No extra bytes are stored, no extra checks are performed when the program runs. The compiler verifies the relationships, produces the machine code, and the lifetimes vanish. They are the architect's blueprint annotations that ensure the building is sound -- once construction is complete, the annotations are no longer needed, but the soundness they guaranteed persists.
+
+```rust-exercise
+//! task: A matatu conductor in Nairobi calls out the longer of two route names. `longer` returns a borrowed name, but the compiler cannot tell which input the answer is borrowed from. Write the lease into the signature so it compiles.
+//! expect: Calling: Kencom to Kikuyu via Waiyaki Way
+//! hint: Name one lifetime, `'a`, and give it to both inputs and to the output: the answer lives no longer than the shorter of the two leases.
+fn longer(x: &str, y: &str) -> &str {
+    if x.len() > y.len() { x } else { y }
+}
+
+fn main() {
+    let first = String::from("Kencom to Ngong");
+    let second = String::from("Kencom to Kikuyu via Waiyaki Way");
+    println!("Calling: {}", longer(&first, &second));
+}
+```
+
+```rust-solution
+fn longer<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
+}
+
+fn main() {
+    let first = String::from("Kencom to Ngong");
+    let second = String::from("Kencom to Kikuyu via Waiyaki Way");
+    println!("Calling: {}", longer(&first, &second));
+}
+```
 
 ### Letter 4: On the Stack and the Heap — Two Kinds of Storage
 
@@ -229,6 +304,38 @@ let numbers = vec![1, 2, 3, 4, 5];  // 24 bytes stack + 20 bytes heap
 ```
 
 The genius of Rust's ownership system is that it manages heap memory with the *discipline* of stack memory. Because every heap allocation has exactly one owner, and that owner is a stack variable (or another heap allocation with a clear owner), the entire heap is organized into a tree of ownership rooted in stack frames. When a function returns, its stack frame is destroyed, which drops its local variables, which frees their heap allocations, which drops *their* owned values, and so on, recursively. The entire tree is pruned cleanly, with no garbage collector, no reference counting overhead, and no manual `free` calls.
+
+```rust-exercise
+//! task: A `String` is two things: a small, fixed record on the stack and its letters in the heap. Fill in `sizes` so it returns (bytes on the stack, bytes of text on the heap) for any cloth name from the Kumasi market.
+//! expect: Kente: stack 24 bytes, heap 5 bytes
+//! expect: Adinkra cloth from Ntonso: stack 24 bytes, heap 25 bytes
+//! hint: `std::mem::size_of::<String>()` measures the stack record (pointer, length, capacity). The string's own `.len()` counts the bytes in the warehouse.
+fn sizes(cloth: &String) -> (usize, usize) {
+    todo!()
+}
+
+fn main() {
+    for name in ["Kente", "Adinkra cloth from Ntonso"] {
+        let cloth = String::from(name);
+        let (stack, heap) = sizes(&cloth);
+        println!("{}: stack {} bytes, heap {} bytes", cloth, stack, heap);
+    }
+}
+```
+
+```rust-solution
+fn sizes(cloth: &String) -> (usize, usize) {
+    (std::mem::size_of::<String>(), cloth.len())
+}
+
+fn main() {
+    for name in ["Kente", "Adinkra cloth from Ntonso"] {
+        let cloth = String::from(name);
+        let (stack, heap) = sizes(&cloth);
+        println!("{}: stack {} bytes, heap {} bytes", cloth, stack, heap);
+    }
+}
+```
 
 ### Letter 5: On Drop and the Demolition Crew
 
@@ -300,6 +407,46 @@ This is the equivalent of dismissing the demolition crew early: "We are finished
 
 The beauty of `Drop` is that it composes. A struct that contains a `String` and a `Vec<u8>` does not need to implement `Drop` manually -- when the struct is dropped, Rust automatically drops each of its fields, which in turn frees their heap allocations. The demolition crew tears down the building, and as each floor collapses, its contents are also destroyed, recursively, cleanly, completely. No leaks. No double-frees. No forgetting.
 
+```rust-exercise
+//! task: At Kejetia Market every stall must be swept and locked at night, and no trader should have to remember to do it. Implement `Drop` for `Stall` so that each stall prints `Stall N swept and locked` when its owner goes out of scope.
+//! expect: Kejetia opens
+//! expect: Kejetia closes for the night
+//! expect: Stall 2 swept and locked
+//! expect: Stall 1 swept and locked
+//! hint: Write `impl Drop for Stall { fn drop(&mut self) { ... } }`. You never call it yourself; notice the order in which the crew arrives.
+struct Stall {
+    number: u32,
+}
+
+// The demolition crew goes here.
+
+fn main() {
+    println!("Kejetia opens");
+    let _first = Stall { number: 1 };
+    let _second = Stall { number: 2 };
+    println!("Kejetia closes for the night");
+}
+```
+
+```rust-solution
+struct Stall {
+    number: u32,
+}
+
+impl Drop for Stall {
+    fn drop(&mut self) {
+        println!("Stall {} swept and locked", self.number);
+    }
+}
+
+fn main() {
+    println!("Kejetia opens");
+    let _first = Stall { number: 1 };
+    let _second = Stall { number: 2 };
+    println!("Kejetia closes for the night");
+}
+```
+
 ---
 
 ## Part II: Types as Truth
@@ -363,6 +510,54 @@ enum TrafficLight {
 ```
 
 This is the principle of *making illegal states unrepresentable*. The courthouse filing system does not have a drawer labeled "unknown"; every case is classified, and the classification is authoritative. Rust's enums bring this discipline to software.
+
+```rust-exercise
+//! task: A kiosk in Kisumu takes three kinds of payment: cash with an amount, M-Pesa with a transaction code and an amount, or credit written in the book with no money at all. The enum only names two kinds and carries no data. Rewrite `Payment` so that `main` and `describe` compile unchanged.
+//! expect: Cash: 200 shillings
+//! expect: M-Pesa QK7H2: 150 shillings
+//! expect: On credit, pay at month end
+//! hint: Each variant can carry its own shape: a tuple variant like `Cash(u32)`, a struct variant like `Mpesa { code: String, amount: u32 }`, or nothing at all.
+enum Payment {
+    Cash,
+    Mpesa,
+}
+
+fn describe(p: Payment) -> String {
+    match p {
+        Payment::Cash(amount) => format!("Cash: {} shillings", amount),
+        Payment::Mpesa { code, amount } => format!("M-Pesa {}: {} shillings", code, amount),
+        Payment::Credit => String::from("On credit, pay at month end"),
+    }
+}
+
+fn main() {
+    println!("{}", describe(Payment::Cash(200)));
+    println!("{}", describe(Payment::Mpesa { code: String::from("QK7H2"), amount: 150 }));
+    println!("{}", describe(Payment::Credit));
+}
+```
+
+```rust-solution
+enum Payment {
+    Cash(u32),
+    Mpesa { code: String, amount: u32 },
+    Credit,
+}
+
+fn describe(p: Payment) -> String {
+    match p {
+        Payment::Cash(amount) => format!("Cash: {} shillings", amount),
+        Payment::Mpesa { code, amount } => format!("M-Pesa {}: {} shillings", code, amount),
+        Payment::Credit => String::from("On credit, pay at month end"),
+    }
+}
+
+fn main() {
+    println!("{}", describe(Payment::Cash(200)));
+    println!("{}", describe(Payment::Mpesa { code: String::from("QK7H2"), amount: 150 }));
+    println!("{}", describe(Payment::Credit));
+}
+```
 
 ### Letter 7: On Pattern Matching and the Customs Inspector
 
@@ -464,6 +659,58 @@ match &message2 {
 
 The `match` expression is one of Rust's most characteristic features -- the point where the type system, ownership, and control flow converge into a single, elegant mechanism.
 
+```rust-exercise
+//! task: The officer at the Seme border post has no procedure yet for diplomats, so the compiler will not open the border. Add the missing arm, and add a guard so that a visitor whose visa has 0 days left is turned back.
+//! expect: Welcome home, Ifeoma
+//! expect: Welcome, Kwame: 30 days
+//! expect: Turned back: Amadou, visa expired
+//! expect: Diplomatic channel: Ambassador Mensah
+//! hint: Arms are tried from top to bottom, so the guarded arm `Traveller::Visitor { name, visa_days } if visa_days == 0 => ...` must come before the general `Visitor` arm.
+enum Traveller {
+    Citizen(String),
+    Visitor { name: String, visa_days: u32 },
+    Diplomat(String),
+}
+
+fn inspect(t: Traveller) -> String {
+    match t {
+        Traveller::Citizen(name) => format!("Welcome home, {}", name),
+        Traveller::Visitor { name, visa_days } => format!("Welcome, {}: {} days", name, visa_days),
+    }
+}
+
+fn main() {
+    println!("{}", inspect(Traveller::Citizen(String::from("Ifeoma"))));
+    println!("{}", inspect(Traveller::Visitor { name: String::from("Kwame"), visa_days: 30 }));
+    println!("{}", inspect(Traveller::Visitor { name: String::from("Amadou"), visa_days: 0 }));
+    println!("{}", inspect(Traveller::Diplomat(String::from("Ambassador Mensah"))));
+}
+```
+
+```rust-solution
+enum Traveller {
+    Citizen(String),
+    Visitor { name: String, visa_days: u32 },
+    Diplomat(String),
+}
+
+fn inspect(t: Traveller) -> String {
+    match t {
+        Traveller::Citizen(name) => format!("Welcome home, {}", name),
+        Traveller::Visitor { name, visa_days } if visa_days == 0 => format!("Turned back: {}, visa expired", name),
+        Traveller::Visitor { name, visa_days } => format!("Welcome, {}: {} days", name, visa_days),
+        Traveller::Diplomat(name) => format!("Diplomatic channel: {}", name),
+    }
+}
+
+fn main() {
+    println!("{}", inspect(Traveller::Citizen(String::from("Ifeoma"))));
+    println!("{}", inspect(Traveller::Visitor { name: String::from("Kwame"), visa_days: 30 }));
+    println!("{}", inspect(Traveller::Visitor { name: String::from("Amadou"), visa_days: 0 }));
+    println!("{}", inspect(Traveller::Diplomat(String::from("Ambassador Mensah"))));
+}
+```
+
 ### Letter 8: On Option and the Empty Mailbox
 
 In the year 1965, Sir Tony Hoare introduced the null reference into the ALGOL W language. He later called it his "billion-dollar mistake." The problem is simple: if any reference might be null, then *every* reference must be checked before use. Programmers forget. Programs crash. In Java, the `NullPointerException` is the most common runtime error. In C, dereferencing a null pointer is undefined behavior. In JavaScript, `undefined is not a function` has launched a thousand memes.
@@ -540,6 +787,46 @@ if let Some(name) = find_user(1) {
 This is the postal worker glancing at the mailbox flag: if it is up, deliver the mail and process it; if it is down, move on to the next house. Simple, safe, and impossible to forget.
 
 The absence of null is not a restriction -- it is a *liberation*. In a language with null, every reference type carries an invisible question mark: "This might be nothing." You must defend against it everywhere, and you will inevitably miss a spot. In Rust, the *type* tells you whether absence is possible. If a function returns `String`, it *always* returns a string. If it returns `Option<String>`, it *might* not. The type is the truth, and the truth is checked at compile time.
+
+```rust-exercise
+//! task: At the Kumasi post office, a P.O. Box may hold a letter or may be empty. `check_box` says so honestly with an `Option`, but `main` reaches inside without looking. Make it print the letter when there is one, and `empty` when there is not.
+//! expect: Box 112: Letter from Auntie Esi in Takoradi
+//! expect: Box 245: empty
+//! hint: An `Option<String>` is not a `String`. Open it with `match` (one arm for `Some(letter)`, one for `None`), or give a default with `.unwrap_or(...)`.
+fn check_box(number: u32) -> Option<String> {
+    if number == 112 {
+        Some(String::from("Letter from Auntie Esi in Takoradi"))
+    } else {
+        None
+    }
+}
+
+fn main() {
+    for number in [112, 245] {
+        let mail = check_box(number);
+        println!("Box {}: {}", number, mail);
+    }
+}
+```
+
+```rust-solution
+fn check_box(number: u32) -> Option<String> {
+    if number == 112 {
+        Some(String::from("Letter from Auntie Esi in Takoradi"))
+    } else {
+        None
+    }
+}
+
+fn main() {
+    for number in [112, 245] {
+        match check_box(number) {
+            Some(letter) => println!("Box {}: {}", number, letter),
+            None => println!("Box {}: empty", number),
+        }
+    }
+}
+```
 
 ### Letter 9: On Generics and the Universal Blueprint
 
@@ -643,6 +930,48 @@ impl<K: std::hash::Hash + Eq, V> Cache<K, V> {
 
 Here, `K` must be `Hash + Eq` (it must be hashable and comparable for equality) because `HashMap` requires these properties of its keys. You cannot put a type that lacks these abilities into a `HashMap`, just as you cannot build on soil that lacks load-bearing capacity. The constraints are stated, checked, and guaranteed.
 
+```rust-exercise
+//! task: A weigher at Bodija Market wrote `heaviest` for yams counted in whole kilograms. Now the pepper sellers want it for baskets weighed in fractions. Turn the function into one blueprint that serves both, without writing a second copy.
+//! expect: Heaviest yam: 7 kg
+//! expect: Heaviest basket: 12.5 kg
+//! hint: Replace `u32` with a type parameter `T`. The function compares with `>`, so `T` must promise that it can be compared: `<T: PartialOrd>`.
+fn heaviest(weights: &[u32]) -> &u32 {
+    let mut top = &weights[0];
+    for w in weights {
+        if w > top {
+            top = w;
+        }
+    }
+    top
+}
+
+fn main() {
+    let yams = [4, 7, 5];
+    let baskets = [9.0, 12.5, 11.25];
+    println!("Heaviest yam: {} kg", heaviest(&yams));
+    println!("Heaviest basket: {} kg", heaviest(&baskets));
+}
+```
+
+```rust-solution
+fn heaviest<T: PartialOrd>(weights: &[T]) -> &T {
+    let mut top = &weights[0];
+    for w in weights {
+        if w > top {
+            top = w;
+        }
+    }
+    top
+}
+
+fn main() {
+    let yams = [4, 7, 5];
+    let baskets = [9.0, 12.5, 11.25];
+    println!("Heaviest yam: {} kg", heaviest(&yams));
+    println!("Heaviest basket: {} kg", heaviest(&baskets));
+}
+```
+
 ---
 
 ## Part III: Memory as Geography
@@ -702,6 +1031,55 @@ println!("{}", boxed);      // Calls String's Display through Deref
 ```
 
 The safety deposit box is transparent: you reach through it to the item inside. But the box *owns* the item, and when the box is dropped, the item is dropped. Ownership flows through the indirection seamlessly.
+
+```rust-exercise
+//! task: A matatu route is a stop followed by the rest of the route. Written this way, the compiler says the type has infinite size. Put the rest of the route in a safety deposit box so that it compiles and counts the stops.
+//! expect: The route has 3 stops, starting at Ngara
+//! hint: Change the variant to `Stop(String, Box<Route>)`, and wrap each inner route in `Box::new(...)`. `count` can stay as it is: a box lets you reach through to what it holds.
+enum Route {
+    Stop(String, Route),
+    End,
+}
+
+fn count(r: &Route) -> usize {
+    match r {
+        Route::Stop(_, rest) => 1 + count(rest),
+        Route::End => 0,
+    }
+}
+
+fn main() {
+    let route = Route::Stop(String::from("Ngara"),
+        Route::Stop(String::from("Pangani"),
+            Route::Stop(String::from("Thika Road Mall"), Route::End)));
+    if let Route::Stop(first, _) = &route {
+        println!("The route has {} stops, starting at {}", count(&route), first);
+    }
+}
+```
+
+```rust-solution
+enum Route {
+    Stop(String, Box<Route>),
+    End,
+}
+
+fn count(r: &Route) -> usize {
+    match r {
+        Route::Stop(_, rest) => 1 + count(rest),
+        Route::End => 0,
+    }
+}
+
+fn main() {
+    let route = Route::Stop(String::from("Ngara"),
+        Box::new(Route::Stop(String::from("Pangani"),
+            Box::new(Route::Stop(String::from("Thika Road Mall"), Box::new(Route::End))))));
+    if let Route::Stop(first, _) = &route {
+        println!("The route has {} stops, starting at {}", count(&route), first);
+    }
+}
+```
 
 ### Letter 11: On Rc and the Shared Photograph
 
@@ -768,6 +1146,42 @@ struct Node {
 ```
 
 The general guidance is: prefer `Box` when you need single ownership on the heap. Use `Rc` (or `Arc`) only when you genuinely need shared ownership. And when you use `Rc`, be mindful of cycles, for they are the memory leaks that Rust's ownership system cannot, by itself, prevent.
+
+```rust-exercise
+//! task: There is one photograph of the wedding in Enugu, and Adaeze and Obinna both want to keep it. A plain `String` can have only one owner. Share it with `Rc` so that both siblings hold the same photograph, without copying the string.
+//! expect: Adaeze keeps: Wedding in Enugu, 1998
+//! expect: Obinna keeps: Wedding in Enugu, 1998
+//! expect: Holders: 3
+//! expect: Holders after Obinna leaves: 2
+//! hint: Make the photograph with `Rc::new(...)`, and give each sibling `Rc::clone(&photo)`: a new key to the same frame, which raises the count.
+use std::rc::Rc;
+
+fn main() {
+    let photo = String::from("Wedding in Enugu, 1998");
+    let adaeze = photo;
+    let obinna = photo;
+    println!("Adaeze keeps: {}", adaeze);
+    println!("Obinna keeps: {}", obinna);
+    println!("Holders: {}", Rc::strong_count(&photo));
+    drop(obinna);
+    println!("Holders after Obinna leaves: {}", Rc::strong_count(&photo));
+}
+```
+
+```rust-solution
+use std::rc::Rc;
+
+fn main() {
+    let photo = Rc::new(String::from("Wedding in Enugu, 1998"));
+    let adaeze = Rc::clone(&photo);
+    let obinna = Rc::clone(&photo);
+    println!("Adaeze keeps: {}", adaeze);
+    println!("Obinna keeps: {}", obinna);
+    println!("Holders: {}", Rc::strong_count(&photo));
+    drop(obinna);
+    println!("Holders after Obinna leaves: {}", Rc::strong_count(&photo));
+}
+```
 
 ### Letter 12: On RefCell and the Hotel Room Safe
 
@@ -842,6 +1256,44 @@ println!("Final count: {}", *counter.lock().unwrap());  // 10
 
 The hierarchy is clear: `Box<T>` for single ownership on the heap. `Rc<T>` for shared ownership. `RefCell<T>` for interior mutability (runtime-checked borrowing). `Rc<RefCell<T>>` for shared mutable state. And in threaded contexts, `Arc<Mutex<T>>`. Each step adds a capability and a cost. Rust lets you choose exactly the tool you need.
 
+```rust-exercise
+//! task: An esusu group in Ibadan keeps one shared ledger in a `RefCell`. The program compiles, but it panics: the secretary is still reading the ledger when the treasurer opens it to write. End the reading before the writing begins.
+//! expect: Before: 1200 naira
+//! expect: After: 1500 naira
+//! hint: A `.borrow()` lasts as long as the value it returns. Put the reading in its own `{ }` block, or `drop(book)` once you have printed, and the safe can be opened for writing.
+use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let ledger = Rc::new(RefCell::new(vec![500u32, 700]));
+    let treasurer = Rc::clone(&ledger);
+
+    let book = ledger.borrow(); // the secretary reads the ledger
+    println!("Before: {} naira", book.iter().sum::<u32>());
+
+    treasurer.borrow_mut().push(300); // Halima pays her share
+    println!("After: {} naira", ledger.borrow().iter().sum::<u32>());
+}
+```
+
+```rust-solution
+use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let ledger = Rc::new(RefCell::new(vec![500u32, 700]));
+    let treasurer = Rc::clone(&ledger);
+
+    {
+        let book = ledger.borrow(); // the secretary reads the ledger
+        println!("Before: {} naira", book.iter().sum::<u32>());
+    }
+
+    treasurer.borrow_mut().push(300); // Halima pays her share
+    println!("After: {} naira", ledger.borrow().iter().sum::<u32>());
+}
+```
+
 ### Letter 13: On Slices and the Surveyor's Map
 
 A surveyor does not own the land. She creates a *map* -- a precise description of a portion of land, with boundaries clearly marked. The map is useless without the land, and the land exists regardless of the map. But the map gives you a way to talk about a *portion* of something larger, without taking ownership of the whole.
@@ -915,6 +1367,47 @@ words.push("!");          // OK: no active borrows
 ```
 
 This is the surveyor's guarantee: as long as anyone holds a map of a parcel, the land cannot be rezoned. The map's validity depends on the land's stability, and Rust enforces this dependency.
+
+```rust-exercise
+//! task: Akosua records her daily sales at Makola Market. `total` only accepts a whole `Vec`, so it cannot add up a fixed week, or just the middle of it. Change its parameter so one function can total any run of days, wherever they are stored.
+//! expect: Week: 2800 cedis
+//! expect: Tuesday to Thursday: 1150 cedis
+//! expect: Last weekend: 2200 cedis
+//! hint: A surveyor's map of numbers is `&[u32]`. Arrays, vectors, and pieces like `&week[1..4]` can all be lent out as one.
+fn total(sales: &Vec<u32>) -> u32 {
+    let mut sum = 0;
+    for &s in sales {
+        sum += s;
+    }
+    sum
+}
+
+fn main() {
+    let week = [400, 350, 500, 300, 450, 600, 200];
+    let weekend = vec![1000, 1200];
+    println!("Week: {} cedis", total(&week));
+    println!("Tuesday to Thursday: {} cedis", total(&week[1..4]));
+    println!("Last weekend: {} cedis", total(&weekend));
+}
+```
+
+```rust-solution
+fn total(sales: &[u32]) -> u32 {
+    let mut sum = 0;
+    for &s in sales {
+        sum += s;
+    }
+    sum
+}
+
+fn main() {
+    let week = [400, 350, 500, 300, 450, 600, 200];
+    let weekend = vec![1000, 1200];
+    println!("Week: {} cedis", total(&week));
+    println!("Tuesday to Thursday: {} cedis", total(&week[1..4]));
+    println!("Last weekend: {} cedis", total(&weekend));
+}
+```
 
 ---
 
@@ -999,6 +1492,68 @@ This is the medical specialty that requires a general medical license as a prere
 
 The standard library is built on traits. `Display` for formatting, `Debug` for programmer-facing output, `Clone` for deep copying, `PartialEq` for comparison, `Iterator` for sequences -- these are the professional licenses of the Rust ecosystem, and implementing them integrates your types into the language's infrastructure seamlessly.
 
+```rust-exercise
+//! task: Suame Magazine issues a licence to anyone who can describe their trade. The mechanic already holds one; the tailor does not, so `certify(&tailor)` will not compile. Give `Tailor` the `Licensed` trait so both are certified.
+//! expect: Licensed: Kwame repairs engines
+//! expect: Licensed: Efua sews kaba and slit
+//! hint: The licence says what must be done, not how. Write `impl Licensed for Tailor` with its own `trade` method; `certify` needs nothing else.
+trait Licensed {
+    fn trade(&self) -> String;
+}
+
+struct Mechanic { name: String }
+struct Tailor { name: String, garment: String }
+
+impl Licensed for Mechanic {
+    fn trade(&self) -> String {
+        format!("{} repairs engines", self.name)
+    }
+}
+
+fn certify(holder: &impl Licensed) {
+    println!("Licensed: {}", holder.trade());
+}
+
+fn main() {
+    let mechanic = Mechanic { name: String::from("Kwame") };
+    let tailor = Tailor { name: String::from("Efua"), garment: String::from("kaba and slit") };
+    certify(&mechanic);
+    certify(&tailor);
+}
+```
+
+```rust-solution
+trait Licensed {
+    fn trade(&self) -> String;
+}
+
+struct Mechanic { name: String }
+struct Tailor { name: String, garment: String }
+
+impl Licensed for Mechanic {
+    fn trade(&self) -> String {
+        format!("{} repairs engines", self.name)
+    }
+}
+
+impl Licensed for Tailor {
+    fn trade(&self) -> String {
+        format!("{} sews {}", self.name, self.garment)
+    }
+}
+
+fn certify(holder: &impl Licensed) {
+    println!("Licensed: {}", holder.trade());
+}
+
+fn main() {
+    let mechanic = Mechanic { name: String::from("Kwame") };
+    let tailor = Tailor { name: String::from("Efua"), garment: String::from("kaba and slit") };
+    certify(&mechanic);
+    certify(&tailor);
+}
+```
+
 ### Letter 15: On Trait Objects and the Masked Ball
 
 At a masked ball, the host does not know the identities of the guests. She knows only that each guest can dance, because the invitation required it. She can ask any guest to dance and be confident they will know how, but she cannot ask about their personal details -- their name, their occupation, their shoe size -- because the mask conceals everything except the promised capability.
@@ -1068,6 +1623,53 @@ fn print_area_dynamic(shape: &dyn Shape) {
 ```
 
 Use generics when you know the type at compile time and want maximum performance. Use trait objects when you need to handle values of different types uniformly at runtime. The masked ball is for occasions when the diversity of guests is the point.
+
+```rust-exercise
+//! task: A Nairobi commuter rides a matatu and then a boda boda. Both kinds of ride can quote a fare, but a `Vec` holds only one type, so this will not compile. Change the list so it can hold both rides behind the `Fare` mask, then print the total.
+//! expect: Total fare: KSh 220
+//! hint: The masked ball's guest list is `Vec<Box<dyn Fare>>`. Each guest enters through `Box::new(...)`.
+trait Fare {
+    fn fare(&self) -> u32;
+}
+
+struct Matatu { stages: u32 }
+struct BodaBoda { km: u32 }
+
+impl Fare for Matatu {
+    fn fare(&self) -> u32 { self.stages * 30 }
+}
+impl Fare for BodaBoda {
+    fn fare(&self) -> u32 { 50 + self.km * 20 }
+}
+
+fn main() {
+    let rides = vec![Matatu { stages: 3 }, BodaBoda { km: 4 }];
+    let total: u32 = rides.iter().map(|r| r.fare()).sum();
+    println!("Total fare: KSh {}", total);
+}
+```
+
+```rust-solution
+trait Fare {
+    fn fare(&self) -> u32;
+}
+
+struct Matatu { stages: u32 }
+struct BodaBoda { km: u32 }
+
+impl Fare for Matatu {
+    fn fare(&self) -> u32 { self.stages * 30 }
+}
+impl Fare for BodaBoda {
+    fn fare(&self) -> u32 { 50 + self.km * 20 }
+}
+
+fn main() {
+    let rides: Vec<Box<dyn Fare>> = vec![Box::new(Matatu { stages: 3 }), Box::new(BodaBoda { km: 4 })];
+    let total: u32 = rides.iter().map(|r| r.fare()).sum();
+    println!("Total fare: KSh {}", total);
+}
+```
 
 ### Letter 16: On Iterators and the Assembly Line
 
@@ -1158,6 +1760,60 @@ By implementing a single method (`next`), you inherit the entire vocabulary of t
 
 The assembly line metaphor extends to real-world data processing. Reading lines from a file, parsing each line, filtering valid records, transforming them, and writing results -- this is an iterator pipeline. Rust's iterators make such pipelines both expressive and efficient, with the compiler optimizing the chain into tight machine code.
 
+```rust-exercise
+//! task: A Kente loom produces strips numbered from `next_strip` up to and including `last`. Write `next` so the loom hands out one strip number at a time and `None` when it is done. The assembly line in `main` then works unchanged.
+//! expect: Strips: [1, 2, 3, 4, 5, 6, 7, 8]
+//! expect: Gold strips (every third), doubled: 18
+//! hint: Like the Countdown in the letter: if there is a strip left, remember it, advance `next_strip`, and return `Some(current)`.
+struct Loom {
+    next_strip: u32,
+    last: u32,
+}
+
+impl Iterator for Loom {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        todo!()
+    }
+}
+
+fn main() {
+    let strips: Vec<u32> = Loom { next_strip: 1, last: 8 }.collect();
+    println!("Strips: {:?}", strips);
+    let gold: u32 = Loom { next_strip: 1, last: 8 }.filter(|s| s % 3 == 0).map(|s| s * 2).sum();
+    println!("Gold strips (every third), doubled: {}", gold);
+}
+```
+
+```rust-solution
+struct Loom {
+    next_strip: u32,
+    last: u32,
+}
+
+impl Iterator for Loom {
+    type Item = u32;
+
+    fn next(&mut self) -> Option<u32> {
+        if self.next_strip <= self.last {
+            let current = self.next_strip;
+            self.next_strip += 1;
+            Some(current)
+        } else {
+            None
+        }
+    }
+}
+
+fn main() {
+    let strips: Vec<u32> = Loom { next_strip: 1, last: 8 }.collect();
+    println!("Strips: {:?}", strips);
+    let gold: u32 = Loom { next_strip: 1, last: 8 }.filter(|s| s % 3 == 0).map(|s| s * 2).sum();
+    println!("Gold strips (every third), doubled: {}", gold);
+}
+```
+
 ### Letter 17: On Closures and the Sealed Envelope
 
 In diplomatic correspondence, it is sometimes necessary to send instructions that reference secret information known only to the sender. The diplomat seals an envelope containing both the instructions and the necessary context. The recipient can execute the instructions without knowing where the context came from -- the envelope carries everything needed.
@@ -1220,6 +1876,39 @@ std::thread::spawn(move || {
 ```
 
 Closures are the workhorses of iterator pipelines: `filter`, `map`, `for_each`, `fold` -- all accept closures. They are also the foundation of Rust's approach to callbacks, event handlers, and functional programming patterns. The sealed envelope is one of the most versatile tools in the diplomatic pouch.
+
+```rust-exercise
+//! task: A matatu conductor drops each fare into the till. The closure `pay` updates `till`, so it is not the kind of closure `collect_fares` asks for. Fix the signature (and whatever else the compiler asks) so the program prints the day's takings.
+//! expect: Till: KSh 340
+//! hint: A closure that changes what it captured is `FnMut`, not `Fn`. To call an `FnMut`, its holder needs it as `mut`.
+fn collect_fares(fares: &[u32], pay: impl Fn(u32)) {
+    for &f in fares {
+        pay(f);
+    }
+}
+
+fn main() {
+    let mut till = 0;
+    let pay = |fare: u32| till += fare;
+    collect_fares(&[80, 80, 100, 80], pay);
+    println!("Till: KSh {}", till);
+}
+```
+
+```rust-solution
+fn collect_fares(fares: &[u32], mut pay: impl FnMut(u32)) {
+    for &f in fares {
+        pay(f);
+    }
+}
+
+fn main() {
+    let mut till = 0;
+    let pay = |fare: u32| till += fare;
+    collect_fares(&[80, 80, 100, 80], pay);
+    println!("Till: KSh {}", till);
+}
+```
 
 ### Letter 18: On Derive and the Inheritance of Honors
 
@@ -1305,6 +1994,39 @@ Derive is not magic -- it is *mechanical deduction*. The compiler looks at the s
 
 You can also mix derived and manual implementations. Derive `Debug` for convenience, but implement `Display` by hand for user-facing output. Derive `PartialEq` for field-by-field comparison, but implement `PartialOrd` manually if your ordering logic differs from the field order.
 
+```rust-exercise
+//! task: An Aba leather trader copies a bale record, checks the copy matches, and prints it for the buyer. The struct has earned none of these honours yet. Add one `#[derive(...)]` line so it compiles.
+//! expect: Bale { leather: "goat", hides: 40 }
+//! expect: copy matches: true
+//! hint: Three uses, three traits: `{:?}` needs one, `.clone()` another, `==` a third. `Copy` will not qualify: a `String` owns heap memory.
+struct Bale {
+    leather: String,
+    hides: u32,
+}
+
+fn main() {
+    let bale = Bale { leather: String::from("goat"), hides: 40 };
+    let copy = bale.clone();
+    println!("{:?}", copy);
+    println!("copy matches: {}", bale == copy);
+}
+```
+
+```rust-solution
+#[derive(Debug, Clone, PartialEq)]
+struct Bale {
+    leather: String,
+    hides: u32,
+}
+
+fn main() {
+    let bale = Bale { leather: String::from("goat"), hides: 40 };
+    let copy = bale.clone();
+    println!("{:?}", copy);
+    println!("copy matches: {}", bale == copy);
+}
+```
+
 ---
 
 ## Part V: Error Handling as Honesty
@@ -1368,6 +2090,41 @@ fn parse_port(config: &str) -> Result<u16, String> {
 ```
 
 Each step in the chain either succeeds and passes the value forward, or fails and short-circuits with the error. It is the medical referral chain: "The blood test succeeded, so we proceed to the analysis; the analysis failed, so we report the failure and stop." At no point is an error swallowed or ignored.
+
+```rust-exercise
+//! task: Wanjiru's shop reads amounts from M-Pesa messages. `parse_amount` gives an honest diagnosis, a `Result`, but `main` treats it as a plain number and will not compile. Handle both outcomes so good amounts are received and bad ones are rejected with their reason.
+//! expect: Received KSh 1500
+//! expect: Rejected: "15OO" is not an amount
+//! expect: Received KSh 300
+//! hint: A `Result` must be opened before use. `match parse_amount(text) { Ok(amount) => ..., Err(reason) => ... }`
+fn parse_amount(text: &str) -> Result<u32, String> {
+    text.parse::<u32>()
+        .map_err(|_| format!("{:?} is not an amount", text))
+}
+
+fn main() {
+    for text in ["1500", "15OO", "300"] {
+        let amount: u32 = parse_amount(text);
+        println!("Received KSh {}", amount);
+    }
+}
+```
+
+```rust-solution
+fn parse_amount(text: &str) -> Result<u32, String> {
+    text.parse::<u32>()
+        .map_err(|_| format!("{:?} is not an amount", text))
+}
+
+fn main() {
+    for text in ["1500", "15OO", "300"] {
+        match parse_amount(text) {
+            Ok(amount) => println!("Received KSh {}", amount),
+            Err(reason) => println!("Rejected: {}", reason),
+        }
+    }
+}
+```
 
 ### Letter 20: On the Question Mark and the Chain of Command
 
@@ -1443,6 +2200,70 @@ fn load_count() -> Result<i32, AppError> {
 ```
 
 Both `?` operators trigger different `From` conversions, unifying the error types into the function's return type. This is the chain of command translating each subordinate's report into the standardized format used at headquarters.
+
+```rust-exercise
+//! task: A Kumasi trader adds up the day's entries in her ledger. A bad entry should be reported up the chain as a `LedgerError`, not hidden. Use `?` on the parse, and give `LedgerError` the `From` conversion that `?` needs.
+//! expect: Monday: 4200
+//! expect: Tuesday: bad entry (invalid digit found in string)
+//! hint: `?` turns a `ParseIntError` into the function's error type by calling `LedgerError::from`. Write `impl From<ParseIntError> for LedgerError`.
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum LedgerError {
+    BadEntry(ParseIntError),
+}
+
+fn day_total(entries: &[&str]) -> Result<u32, LedgerError> {
+    let mut total = 0;
+    for e in entries {
+        let cedis: u32 = e.trim().parse();
+        total += cedis;
+    }
+    Ok(total)
+}
+
+fn main() {
+    for (day, entries) in [("Monday", vec!["1200", "3000"]), ("Tuesday", vec!["500", "7x0"])] {
+        match day_total(&entries) {
+            Ok(t) => println!("{}: {}", day, t),
+            Err(LedgerError::BadEntry(e)) => println!("{}: bad entry ({})", day, e),
+        }
+    }
+}
+```
+
+```rust-solution
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum LedgerError {
+    BadEntry(ParseIntError),
+}
+
+impl From<ParseIntError> for LedgerError {
+    fn from(e: ParseIntError) -> Self {
+        LedgerError::BadEntry(e)
+    }
+}
+
+fn day_total(entries: &[&str]) -> Result<u32, LedgerError> {
+    let mut total = 0;
+    for e in entries {
+        let cedis: u32 = e.trim().parse()?;
+        total += cedis;
+    }
+    Ok(total)
+}
+
+fn main() {
+    for (day, entries) in [("Monday", vec!["1200", "3000"]), ("Tuesday", vec!["500", "7x0"])] {
+        match day_total(&entries) {
+            Ok(t) => println!("{}: {}", day, t),
+            Err(LedgerError::BadEntry(e)) => println!("{}: bad entry ({})", day, e),
+        }
+    }
+}
+```
 
 ### Letter 21: On Custom Errors and the Diplomatic Communique
 
@@ -1563,6 +2384,71 @@ fn load_application() -> Result<()> {
 
 The `.context()` method wraps each error with additional information, building the causal chain that a debugger needs. The diplomatic communique is assembled piece by piece, each level adding its own perspective.
 
+```rust-exercise
+//! task: A mobile money app must explain a failed transfer to the customer in plain words. Write the `Display` communique for `SendError` so each variant prints the message shown.
+//! expect: Insufficient funds: need KSh 2000, balance KSh 750
+//! expect: Unknown number: 0712 000 000
+//! hint: Match on `self` and use `write!(f, ...)` in each arm, pulling the fields out of the variant as in the letter's `DatabaseError`.
+use std::fmt;
+
+#[derive(Debug)]
+enum SendError {
+    InsufficientFunds { needed: u32, balance: u32 },
+    UnknownNumber { number: String },
+}
+
+impl fmt::Display for SendError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        todo!()
+    }
+}
+
+impl std::error::Error for SendError {}
+
+fn main() {
+    let errors = [
+        SendError::InsufficientFunds { needed: 2000, balance: 750 },
+        SendError::UnknownNumber { number: String::from("0712 000 000") },
+    ];
+    for e in &errors {
+        println!("{}", e);
+    }
+}
+```
+
+```rust-solution
+use std::fmt;
+
+#[derive(Debug)]
+enum SendError {
+    InsufficientFunds { needed: u32, balance: u32 },
+    UnknownNumber { number: String },
+}
+
+impl fmt::Display for SendError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            SendError::InsufficientFunds { needed, balance } => {
+                write!(f, "Insufficient funds: need KSh {}, balance KSh {}", needed, balance)
+            }
+            SendError::UnknownNumber { number } => write!(f, "Unknown number: {}", number),
+        }
+    }
+}
+
+impl std::error::Error for SendError {}
+
+fn main() {
+    let errors = [
+        SendError::InsufficientFunds { needed: 2000, balance: 750 },
+        SendError::UnknownNumber { number: String::from("0712 000 000") },
+    ];
+    for e in &errors {
+        println!("{}", e);
+    }
+}
+```
+
 ### Letter 22: On Panic and the Emergency Broadcast
 
 There are failures that can be anticipated, planned for, and recovered from -- a missing file, a network timeout, invalid user input. These are the domain of `Result`. But there are also failures so catastrophic, so fundamental, that recovery is not meaningful. Accessing an array out of bounds. Violating a logical invariant that the program depends upon for correctness. Running out of memory. These are not errors to be handled; they are *emergencies*.
@@ -1618,6 +2504,47 @@ panic = "abort"
 The choice between unwinding and aborting is the choice between an orderly evacuation and pulling the fire alarm with everyone still inside. Both end the emergency; one is gentler.
 
 In summary: `Result` is the doctor's diagnosis -- honest, specific, actionable. `panic!` is the emergency broadcast -- rare, loud, and not to be ignored. Together, they form a complete system of error handling in which no failure is silent, no error is ambiguous, and the distinction between "problem" and "catastrophe" is encoded in the type system itself.
+
+```rust-exercise
+//! task: A 14-seat matatu takes seat requests from passengers. A request for a seat that does not exist is an expected mistake, not an emergency, yet `seat_for` panics on it. Make `seat_for` return a `Result` so the bad request is answered and the rest are still served.
+//! expect: Seat 3: Achieng
+//! expect: Seat 20: no such seat, this matatu has 14
+//! expect: Seat 14: Otieno
+//! hint: `seats[n]` panics when `n` is out of bounds; `seats.get(n)` returns an `Option` instead. Turn its `None` into an `Err` with `ok_or`.
+fn seat_for(seats: &[&'static str], number: usize) -> &'static str {
+    seats[number - 1]
+}
+
+fn main() {
+    let mut seats = ["empty"; 14];
+    seats[2] = "Achieng";
+    seats[13] = "Otieno";
+    for n in [3, 20, 14] {
+        println!("Seat {}: {}", n, seat_for(&seats, n));
+    }
+}
+```
+
+```rust-solution
+fn seat_for(seats: &[&'static str], number: usize) -> Result<&'static str, String> {
+    seats
+        .get(number - 1)
+        .copied()
+        .ok_or(format!("no such seat, this matatu has {}", seats.len()))
+}
+
+fn main() {
+    let mut seats = ["empty"; 14];
+    seats[2] = "Achieng";
+    seats[13] = "Otieno";
+    for n in [3, 20, 14] {
+        match seat_for(&seats, n) {
+            Ok(name) => println!("Seat {}: {}", n, name),
+            Err(why) => println!("Seat {}: {}", n, why),
+        }
+    }
+}
+```
 ## Part VI: Concurrency Without Fear
 
 ### Letter 23: On Threads and the Workshop with Many Artisans
@@ -1680,6 +2607,51 @@ fn main() {
 
 The compiler has stopped you from creating a data race. The closure passed to `thread::spawn` must have a `'static` lifetime — it must own all the data it uses, or borrow data that lives for the entire program. This is because the spawned thread might outlive the function that created it. If `counter` were dropped while the thread was still incrementing it, the thread would be writing to freed memory. Rust's ownership rules make this impossible. You must either *move* data into the thread (transferring ownership) or use explicit synchronization primitives, which we shall explore in the letters that follow. The workshop has rules, Dear Reader, and the rules are there because without them, people lose fingers.
 
+```rust-exercise
+//! task: Three artisans at Suame each count the parts on their own order, at the same time, on their own thread. The compiler refuses because each thread only borrows its order. Make each thread own its order, then print the counts in order.
+//! expect: Artisan 1 counted 12 parts
+//! expect: Artisan 2 counted 7 parts
+//! expect: Artisan 3 counted 20 parts
+//! hint: The spawned thread may outlive the loop that made `order`. A `move` closure takes ownership of what it captures.
+use std::thread;
+
+fn main() {
+    let orders = vec![vec![4, 8], vec![2, 2, 3], vec![10, 5, 5]];
+    let mut handles = Vec::new();
+    for order in orders {
+        let handle = thread::spawn(|| {
+            let total: u32 = order.iter().sum();
+            total
+        });
+        handles.push(handle);
+    }
+    for (i, handle) in handles.into_iter().enumerate() {
+        let parts = handle.join().unwrap();
+        println!("Artisan {} counted {} parts", i + 1, parts);
+    }
+}
+```
+
+```rust-solution
+use std::thread;
+
+fn main() {
+    let orders = vec![vec![4, 8], vec![2, 2, 3], vec![10, 5, 5]];
+    let mut handles = Vec::new();
+    for order in orders {
+        let handle = thread::spawn(move || {
+            let total: u32 = order.iter().sum();
+            total
+        });
+        handles.push(handle);
+    }
+    for (i, handle) in handles.into_iter().enumerate() {
+        let parts = handle.join().unwrap();
+        println!("Artisan {} counted {} parts", i + 1, parts);
+    }
+}
+```
+
 ### Letter 24: On Send and Sync — The Passport Control
 
 Dear Reader,
@@ -1741,6 +2713,45 @@ fn main() {
 ```
 
 There is a subtlety worth savoring. `Send` and `Sync` are *marker traits* — they have no methods, no associated types, no runtime behavior whatsoever. They exist purely as compile-time assertions. The compiler checks them, uses them to accept or reject your program, and then erases them entirely. They add zero cost to the final binary. This is the beauty of Rust's approach: the border checkpoint exists only at compile time. At runtime, the passports have been verified and the gates are open. You pay nothing for the crossing. Other languages pay at every step — Java's `synchronized`, Python's GIL, Go's race detector running in the background. Rust pays at compile time, once, and then runs at full speed. The passport was checked at the embassy, Dear Reader, not at the gate.
+
+```rust-exercise
+//! task: Three traders in Lagos price their goods from one shared list of exchange rates, each on its own thread. The list is shared with `Rc`, which has no passport to cross between threads. Make it cross safely and print each trader's price.
+//! expect: Trader 1: 1500 naira
+//! expect: Trader 2: 3000 naira
+//! expect: Trader 3: 4500 naira
+//! hint: Read the error: `Rc` is not `Send`. Its thread-safe twin, with an atomic count, lives in `std::sync`.
+use std::rc::Rc;
+use std::thread;
+
+fn main() {
+    let rates = Rc::new(vec![1500u32, 3000, 4500]);
+    let mut handles = Vec::new();
+    for i in 0..3 {
+        let rates = Rc::clone(&rates);
+        handles.push(thread::spawn(move || rates[i]));
+    }
+    for (i, h) in handles.into_iter().enumerate() {
+        println!("Trader {}: {} naira", i + 1, h.join().unwrap());
+    }
+}
+```
+
+```rust-solution
+use std::sync::Arc;
+use std::thread;
+
+fn main() {
+    let rates = Arc::new(vec![1500u32, 3000, 4500]);
+    let mut handles = Vec::new();
+    for i in 0..3 {
+        let rates = Arc::clone(&rates);
+        handles.push(thread::spawn(move || rates[i]));
+    }
+    for (i, h) in handles.into_iter().enumerate() {
+        println!("Trader {}: {} naira", i + 1, h.join().unwrap());
+    }
+}
+```
 
 ### Letter 25: On Mutex and the Single-Key Washroom
 
@@ -1817,6 +2828,49 @@ fn main() {
 ```
 
 I must also warn you about deadlocks, for they are the great peril of mutex-based concurrency. A deadlock occurs when two threads each hold a lock that the other needs. Thread A holds Mutex 1 and waits for Mutex 2. Thread B holds Mutex 2 and waits for Mutex 1. Neither can proceed. The office has two washrooms, and two people have each taken one key and are waiting for the other. Rust's compiler does *not* prevent deadlocks — this is one of the few concurrency bugs it cannot catch, because deadlock freedom is, in general, undecidable. The standard mitigations apply: always acquire locks in a consistent order, hold locks for the shortest possible duration, and prefer message passing (our next letter) when the coordination pattern is complex. The mutex is a powerful tool, but like any power tool in the workshop, it demands respect and attention.
+
+```rust-exercise
+//! task: Four sellers at a Kumasi market stall drop their sales into one shared till, each from their own thread. `Arc` lets them all hold the till, but not change it, so this will not compile. Guard the till so one seller at a time can add to it, then print the total.
+//! expect: Till: 1000 cedis
+//! hint: Wrap the number in a `Mutex` inside the `Arc`. `till.lock().unwrap()` hands you the key; `*guard += sale` adds through it, and the key returns to the hook when the guard is dropped.
+use std::sync::Arc;
+use std::thread;
+
+fn main() {
+    let till = Arc::new(0u32);
+    let mut handles = Vec::new();
+    for sale in [120, 380, 250, 250] {
+        let till = Arc::clone(&till);
+        handles.push(thread::spawn(move || {
+            *till += sale;
+        }));
+    }
+    for h in handles {
+        h.join().unwrap();
+    }
+    println!("Till: {} cedis", till);
+}
+```
+
+```rust-solution
+use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let till = Arc::new(Mutex::new(0u32));
+    let mut handles = Vec::new();
+    for sale in [120, 380, 250, 250] {
+        let till = Arc::clone(&till);
+        handles.push(thread::spawn(move || {
+            *till.lock().unwrap() += sale;
+        }));
+    }
+    for h in handles {
+        h.join().unwrap();
+    }
+    println!("Till: {} cedis", till.lock().unwrap());
+}
+```
 
 ### Letter 26: On Channels and the Pneumatic Tube
 
@@ -1912,6 +2966,62 @@ fn main() {
 
 When should you use channels versus mutexes? The Go community has a proverb: "Do not communicate by sharing memory; share memory by communicating." This is good counsel. Channels are the right choice when threads have distinct roles and communicate in a pipeline or request-response pattern — like the clerk and the cashier. Mutexes are the right choice when multiple threads need occasional access to a single shared resource — like the single-key washroom. In practice, you will use both, and Rust makes both safe. But when in doubt, reach for channels first. They are easier to reason about, harder to deadlock, and they make your program's communication patterns explicit in the type system. The pneumatic tube is visible; the shared washroom key is easy to lose.
 
+```rust-exercise
+//! task: Three matatu conductors on the Nairobi CBD route each send their stage and fare to one cashier through the same tube. The program will not compile. Give every conductor a tube opening of their own, and make sure the tube is sealed so the cashier knows when the last capsule has arrived.
+//! expect: Kencom: 150
+//! expect: Ngara: 120
+//! expect: Westlands: 180
+//! expect: Total fares: 450 shillings
+//! hint: A `Sender` moved into the first closure is gone for the second. Clone it once per conductor, and remember that `for` over the receiver only ends when every sender, the original too, has been dropped.
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let stages = [("Kencom", 150), ("Ngara", 120), ("Westlands", 180)];
+
+    for (stage, fare) in stages {
+        thread::spawn(move || {
+            tx.send((stage, fare)).unwrap();
+        });
+    }
+
+    let mut capsules: Vec<(&str, u32)> = rx.iter().collect();
+    capsules.sort(); // capsules arrive in any order; the ledger is kept in order
+    for (stage, fare) in &capsules {
+        println!("{stage}: {fare}");
+    }
+    let total: u32 = capsules.iter().map(|(_, fare)| fare).sum();
+    println!("Total fares: {total} shillings");
+}
+```
+
+```rust-solution
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let stages = [("Kencom", 150), ("Ngara", 120), ("Westlands", 180)];
+
+    for (stage, fare) in stages {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            tx.send((stage, fare)).unwrap();
+        });
+    }
+    drop(tx);
+
+    let mut capsules: Vec<(&str, u32)> = rx.iter().collect();
+    capsules.sort(); // capsules arrive in any order; the ledger is kept in order
+    for (stage, fare) in &capsules {
+        println!("{stage}: {fare}");
+    }
+    let total: u32 = capsules.iter().map(|(_, fare)| fare).sum();
+    println!("Total fares: {total} shillings");
+}
+```
+
 ### Letter 27: On Async and the Restaurant Kitchen
 
 Dear Reader,
@@ -1966,6 +3076,95 @@ async fn main() {
 It is crucial to distinguish *concurrency* from *parallelism*. Concurrency is about *structure* — organizing your program so that multiple tasks can make progress. Parallelism is about *execution* — actually running multiple computations at the same physical instant on multiple CPU cores. The chef is concurrent but not parallel. Eight chefs each at their own station would be parallel. Async/await gives you concurrency. `thread::spawn` gives you parallelism. Often you combine them: a Tokio runtime, for instance, runs a thread pool where each thread drives an async executor, giving you both. The choice depends on your workload. CPU-bound computation (crunching numbers, rendering images) benefits from parallelism — use threads or Rayon. I/O-bound work (web servers, database clients) benefits from concurrency — use async/await. A web server handling ten thousand simultaneous connections needs ten thousand concurrent tasks, not ten thousand threads.
 
 There is a price to async Rust that I will not hide from you: it is more complex than synchronous code. Futures must be `Pin`ned in memory because they are self-referential state machines. The error messages can be bewildering. Async traits required workarounds for years (though `async fn` in traits is now stabilized). Lifetimes interact with futures in ways that surprise even experienced Rustaceans. But the performance characteristics are extraordinary. A Tokio-based web server can handle hundreds of thousands of concurrent connections on a single machine with modest memory usage. The complexity buys you something real: the efficiency of a master chef who never stands idle, multiplied across every core in your processor. The kitchen is hot, Dear Reader, but the meals are exquisite.
+
+```rust-exercise
+//! task: Mama Nkechi's kitchen has a pot of egusi that is only ready on the third look. `serve` should wait for the soup, then plate it. The program will not compile. Make `serve` wait for the pot. The small kitchen manager `block_on` is given; you need not change it.
+//! expect: Egusi still simmering...
+//! expect: Egusi still simmering...
+//! expect: Serving egusi soup with pounded yam
+//! hint: `soup` is a future, a dish that is not yet a dish. What keyword turns a future into its finished value inside an `async fn`?
+use std::future::Future;
+use std::pin::{pin, Pin};
+use std::task::{Context, Poll, Waker};
+
+// A pot of egusi: each poll is one look into the pot.
+struct Simmer { looks: u32 }
+
+impl Future for Simmer {
+    type Output = &'static str;
+    fn poll(mut self: Pin<&mut Self>, _cx: &mut Context) -> Poll<Self::Output> {
+        self.looks += 1;
+        if self.looks < 3 {
+            println!("Egusi still simmering...");
+            Poll::Pending
+        } else {
+            Poll::Ready("egusi soup")
+        }
+    }
+}
+
+async fn serve() -> String {
+    let soup = Simmer { looks: 0 };
+    format!("Serving {} with pounded yam", soup)
+}
+
+// The kitchen manager: keeps polling the order until it is ready.
+fn block_on<F: Future>(fut: F) -> F::Output {
+    let mut fut = pin!(fut);
+    let mut cx = Context::from_waker(Waker::noop());
+    loop {
+        if let Poll::Ready(dish) = fut.as_mut().poll(&mut cx) {
+            return dish;
+        }
+    }
+}
+
+fn main() {
+    println!("{}", block_on(serve()));
+}
+```
+
+```rust-solution
+use std::future::Future;
+use std::pin::{pin, Pin};
+use std::task::{Context, Poll, Waker};
+
+// A pot of egusi: each poll is one look into the pot.
+struct Simmer { looks: u32 }
+
+impl Future for Simmer {
+    type Output = &'static str;
+    fn poll(mut self: Pin<&mut Self>, _cx: &mut Context) -> Poll<Self::Output> {
+        self.looks += 1;
+        if self.looks < 3 {
+            println!("Egusi still simmering...");
+            Poll::Pending
+        } else {
+            Poll::Ready("egusi soup")
+        }
+    }
+}
+
+async fn serve() -> String {
+    let soup = Simmer { looks: 0 }.await;
+    format!("Serving {} with pounded yam", soup)
+}
+
+// The kitchen manager: keeps polling the order until it is ready.
+fn block_on<F: Future>(fut: F) -> F::Output {
+    let mut fut = pin!(fut);
+    let mut cx = Context::from_waker(Waker::noop());
+    loop {
+        if let Poll::Ready(dish) = fut.as_mut().poll(&mut cx) {
+            return dish;
+        }
+    }
+}
+
+fn main() {
+    println!("{}", block_on(serve()));
+}
+```
 
 ---
 
@@ -2025,6 +3224,47 @@ fn main() {
 The cardinal rule of unsafe code is this: the `unsafe` block is a *contract*. By writing `unsafe`, you are telling the compiler, "I have verified the invariants that you cannot check. I promise this is sound." The compiler trusts you. If you are wrong, the program has undefined behavior — not a panic, not an error message, but a silent corruption that may manifest as anything: wrong answers, crashes, security vulnerabilities, or apparent correctness that fails catastrophically in production. The compiler, which has been your steadfast guardian for every letter of this treatise, steps aside and says, "You are the expert here. I trust your judgment." Do not betray that trust lightly.
 
 In practice, the vast majority of Rust programs require little or no unsafe code. The standard library and well-audited crates encapsulate the necessary unsafe operations behind safe APIs. `Vec<T>` internally uses raw pointers and unsafe memory allocation, but its public API is entirely safe. You benefit from the unsafe code that the standard library authors wrote and verified, without ever seeing it. When you *do* need unsafe — for FFI, for performance-critical data structures, for hardware access — the discipline is to write the smallest possible unsafe block, wrap it in a safe API, document the invariants, and test exhaustively. The airlock is small, Dear Reader, and you spend as little time in it as possible before returning to the pressurized cabin.
+
+```rust-exercise
+//! task: A Bonwire Kente loom reads its thread colours with the fast but unchecked `get_unchecked`. The program will not compile. Build the airlock: check the index yourself first, then step into the smallest possible `unsafe` block, so `colour_at` is safe for anyone to call.
+//! expect: Thread 2: gold
+//! expect: Thread 9: none
+//! hint: `get_unchecked` is an `unsafe fn`: calling it needs an `unsafe { }` block. The compiler then trusts you, so the bounds check `i < threads.len()` must come before you go in.
+fn colour_at<'a>(threads: &[&'a str], i: usize) -> Option<&'a str> {
+    Some(*threads.get_unchecked(i))
+}
+
+fn main() {
+    let threads = ["black", "green", "gold", "red"];
+    for i in [2, 9] {
+        match colour_at(&threads, i) {
+            Some(c) => println!("Thread {i}: {c}"),
+            None => println!("Thread {i}: none"),
+        }
+    }
+}
+```
+
+```rust-solution
+fn colour_at<'a>(threads: &[&'a str], i: usize) -> Option<&'a str> {
+    if i < threads.len() {
+        // SAFETY: we have just checked that i is inside the slice.
+        Some(unsafe { *threads.get_unchecked(i) })
+    } else {
+        None
+    }
+}
+
+fn main() {
+    let threads = ["black", "green", "gold", "red"];
+    for i in [2, 9] {
+        match colour_at(&threads, i) {
+            Some(c) => println!("Thread {i}: {c}"),
+            None => println!("Thread {i}: none"),
+        }
+    }
+}
+```
 
 ### Letter 29: On Raw Pointers and the Uncharted Territory
 
@@ -2134,6 +3374,52 @@ fn main() {
 
 The discipline with raw pointers is the discipline of the explorer: know your terrain, mark your path, and always have a way back to the road. Every raw pointer dereference must be justified by a reasoning chain that proves the pointer is non-null, properly aligned, pointing to initialized memory of the correct type, and not aliased in violation of Rust's rules. If you cannot articulate that chain, you should not dereference the pointer. The dragons on the map are not decorative, Dear Reader. They are a warning.
 
+```rust-exercise
+//! task: A prepaid electricity meter in Kumasi is reached only through raw pointers. Finish `top_up`, which adds units through a `*mut u32`, and `read_meter`, which returns the reading behind a `*const u32` or `None` when the pointer is null.
+//! expect: Meter: Some(65)
+//! expect: Unknown meter: None
+//! hint: Holding a raw pointer is safe; stepping through it with `*p` needs `unsafe`. Before you step, ask `p.is_null()`: that is your map of the territory.
+fn top_up(p: *mut u32, units: u32) {
+    todo!()
+}
+
+fn read_meter(p: *const u32) -> Option<u32> {
+    todo!()
+}
+
+fn main() {
+    let mut units = 40;
+    let p: *mut u32 = &mut units;
+    top_up(p, 25);
+    println!("Meter: {:?}", read_meter(p));
+    println!("Unknown meter: {:?}", read_meter(std::ptr::null()));
+}
+```
+
+```rust-solution
+fn top_up(p: *mut u32, units: u32) {
+    // SAFETY: the caller hands us a pointer to a live, unaliased u32.
+    unsafe { *p += units; }
+}
+
+fn read_meter(p: *const u32) -> Option<u32> {
+    if p.is_null() {
+        None
+    } else {
+        // SAFETY: not null, and it points at a live u32.
+        Some(unsafe { *p })
+    }
+}
+
+fn main() {
+    let mut units = 40;
+    let p: *mut u32 = &mut units;
+    top_up(p, 25);
+    println!("Meter: {:?}", read_meter(p));
+    println!("Unknown meter: {:?}", read_meter(std::ptr::null()));
+}
+```
+
 ### Letter 30: On FFI and the Treaty Between Nations
 
 Dear Reader,
@@ -2220,6 +3506,41 @@ fn main() {
 
 Tools like `bindgen` can automatically generate Rust FFI bindings from C header files, saving you the tedium of translating struct layouts and function signatures by hand. But no tool can automatically determine which invariants the C code expects. That knowledge lives in documentation, in the C source code, and in the hard-won experience of the developers who wrote it. The treaty between Rust and C is technically precise but semantically rich, and it is the semantic richness — the *meaning* of the pointers, the *intention* of the protocols — that the safe wrapper must capture. A translator must understand both languages, Dear Reader, not merely the words but the idioms.
 
+```rust-exercise
+//! task: Rust will borrow C's `abs` to measure the gap between two kilometre posts on the Lagos–Ibadan Expressway. Write the treaty, an `extern "C"` block declaring `abs`, and make `gap_km` a safe wrapper around it.
+//! expect: From km 112 to km 37: 75 km
+//! expect: From km 37 to km 112: 75 km
+//! hint: C's signature is `int abs(int)`, which Rust writes as `fn abs(x: i32) -> i32` inside `extern "C" { }`. Every call across the border needs `unsafe`; keep it inside `gap_km`.
+// The treaty goes here.
+
+fn gap_km(a: i32, b: i32) -> i32 {
+    todo!("ask C's abs for the distance between a and b")
+}
+
+fn main() {
+    for (a, b) in [(112, 37), (37, 112)] {
+        println!("From km {a} to km {b}: {} km", gap_km(a, b));
+    }
+}
+```
+
+```rust-solution
+extern "C" {
+    fn abs(x: i32) -> i32;
+}
+
+fn gap_km(a: i32, b: i32) -> i32 {
+    // SAFETY: abs takes and returns a plain int; nothing can dangle.
+    unsafe { abs(a - b) }
+}
+
+fn main() {
+    for (a, b) in [(112, 37), (37, 112)] {
+        println!("From km {a} to km {b}: {} km", gap_km(a, b));
+    }
+}
+```
+
 ---
 
 ## Part VIII: Patterns and Mastery
@@ -2284,6 +3605,49 @@ fn main() {
 ```
 
 The cost of the diplomatic pouch is that you must explicitly unwrap it to access the contents. The `.0` field access or a `Deref` implementation provides this access. Some find this inconvenient. I find it clarifying. Every time you unwrap the newtype, you are acknowledging the semantic boundary you are crossing — you are opening the pouch, and you should be aware that you are doing so. The newtype pattern is one of the simplest patterns in Rust, and one of the most powerful. It turns the type system from a passive record-keeper into an active enforcer of your domain's rules. The Mars Climate Orbiter was lost because one team used metric units and another used imperial, and a bare `f64` could not tell them apart. A newtype could have saved a $327 million spacecraft, Dear Reader. That is not a hypothetical — it is history.
+
+```rust-exercise
+//! task: We want to print the shoe stalls of Aba market as one line. Rust refuses `impl Display for Vec<String>`, because neither the trait nor the type is ours. Put the list in a diplomatic pouch, a newtype `Stalls`, and implement `Display` for that instead.
+//! expect: Aba market: [Ariaria shoes, Bags and belts, Leather sandals]
+//! hint: `struct Stalls(Vec<String>);` is a type of your own. Inside its `fmt`, the list is `self.0`.
+use std::fmt;
+
+impl fmt::Display for Vec<String> {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "[{}]", self.join(", "))
+    }
+}
+
+fn main() {
+    let stalls = vec![
+        String::from("Ariaria shoes"),
+        String::from("Bags and belts"),
+        String::from("Leather sandals"),
+    ];
+    println!("Aba market: {stalls}");
+}
+```
+
+```rust-solution
+use std::fmt;
+
+struct Stalls(Vec<String>);
+
+impl fmt::Display for Stalls {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "[{}]", self.0.join(", "))
+    }
+}
+
+fn main() {
+    let stalls = Stalls(vec![
+        String::from("Ariaria shoes"),
+        String::from("Bags and belts"),
+        String::from("Leather sandals"),
+    ]);
+    println!("Aba market: {stalls}");
+}
+```
 
 ### Letter 32: On the Builder Pattern and the Architect's Specification
 
@@ -2453,6 +3817,68 @@ fn main() {
 
 The Builder pattern teaches a broader lesson about Rust: *construction is not a trivial act*. In languages with null and exceptions, you can construct a half-initialized object and hope for the best. In Rust, the type system can enforce that every value, from the moment it exists, is in a valid state. The builder is the antechamber where validity is assembled piece by piece, and the `.build()` call is the threshold beyond which only valid values may pass. An architect does not merely design beautiful buildings, Dear Reader — she designs buildings that *cannot fall down*. The builder pattern embodies the same ambition.
 
+```rust-exercise
+//! task: A Bonwire weaver takes Kente orders as a specification: the buyer is required, the rest have defaults (12 strips, the Oyokoman pattern). The builder lacks its `strips` and `pattern` methods. Add them so each takes the builder, sets one field, and hands the builder back.
+//! expect: Akosua: 24 strips of Fathia Fata Nkrumah
+//! expect: Kwabena: 12 strips of Oyokoman
+//! hint: A chaining method takes `mut self`, changes one field, and returns `Self`. `new` shows you the fields.
+struct KenteOrder { buyer: String, strips: u32, pattern: String }
+
+struct OrderBuilder { buyer: String, strips: u32, pattern: String }
+
+impl OrderBuilder {
+    fn new(buyer: &str) -> Self {
+        OrderBuilder { buyer: buyer.into(), strips: 12, pattern: "Oyokoman".into() }
+    }
+
+    fn build(self) -> KenteOrder {
+        KenteOrder { buyer: self.buyer, strips: self.strips, pattern: self.pattern }
+    }
+}
+
+fn main() {
+    let a = OrderBuilder::new("Akosua").strips(24).pattern("Fathia Fata Nkrumah").build();
+    let b = OrderBuilder::new("Kwabena").build();
+    for o in [a, b] {
+        println!("{}: {} strips of {}", o.buyer, o.strips, o.pattern);
+    }
+}
+```
+
+```rust-solution
+struct KenteOrder { buyer: String, strips: u32, pattern: String }
+
+struct OrderBuilder { buyer: String, strips: u32, pattern: String }
+
+impl OrderBuilder {
+    fn new(buyer: &str) -> Self {
+        OrderBuilder { buyer: buyer.into(), strips: 12, pattern: "Oyokoman".into() }
+    }
+
+    fn strips(mut self, n: u32) -> Self {
+        self.strips = n;
+        self
+    }
+
+    fn pattern(mut self, name: &str) -> Self {
+        self.pattern = name.into();
+        self
+    }
+
+    fn build(self) -> KenteOrder {
+        KenteOrder { buyer: self.buyer, strips: self.strips, pattern: self.pattern }
+    }
+}
+
+fn main() {
+    let a = OrderBuilder::new("Akosua").strips(24).pattern("Fathia Fata Nkrumah").build();
+    let b = OrderBuilder::new("Kwabena").build();
+    for o in [a, b] {
+        println!("{}: {} strips of {}", o.buyer, o.strips, o.pattern);
+    }
+}
+```
+
 ### Letter 33: On the State Machine and the Traffic Light
 
 Dear Reader,
@@ -2606,6 +4032,77 @@ fn main() {
 
 `PhantomData<T>` deserves a brief explanation. It is a zero-sized type — it occupies no memory and exists purely to satisfy the compiler's need for the type parameter `Stage` to be *used*. Without it, the compiler would reject `struct Document<Stage>` because `Stage` appears in the declaration but not in any field. `PhantomData` says: "I don't store this type, but I am associated with it." It is a ghost that haunts the struct just enough to make the type system aware of it. The traffic light at the intersection does not carry a physical sign saying "I am in the Green state" — its state is embodied in which lights are illuminated. Similarly, `PhantomData` embodies the state without occupying space. The state is in the type, Dear Reader, not in the data.
 
+```rust-exercise
+//! task: The traffic light at Kimathi Street, Nairobi, knows how to go from Red to Green and from Green to Yellow, but not from Yellow to Red, so the program will not compile. Teach Yellow its one legal move, consuming the old state as the other transitions do.
+//! expect: Kimathi Street: RED -> GREEN
+//! expect: Kimathi Street: GREEN -> YELLOW
+//! expect: Kimathi Street: YELLOW -> RED
+//! expect: Kimathi Street is Red again
+//! hint: Write an `impl Light<Yellow>` block with `fn to_red(self) -> Light<Red>`, shaped like the two you are given.
+struct Red;
+struct Yellow;
+struct Green;
+
+struct Light<State> { junction: String, _state: State }
+
+impl Light<Red> {
+    fn to_green(self) -> Light<Green> {
+        println!("{}: RED -> GREEN", self.junction);
+        Light { junction: self.junction, _state: Green }
+    }
+    fn report(&self) { println!("{} is Red again", self.junction); }
+}
+
+impl Light<Green> {
+    fn to_yellow(self) -> Light<Yellow> {
+        println!("{}: GREEN -> YELLOW", self.junction);
+        Light { junction: self.junction, _state: Yellow }
+    }
+}
+
+fn main() {
+    let light = Light { junction: String::from("Kimathi Street"), _state: Red };
+    let light = light.to_green().to_yellow().to_red();
+    light.report();
+}
+```
+
+```rust-solution
+struct Red;
+struct Yellow;
+struct Green;
+
+struct Light<State> { junction: String, _state: State }
+
+impl Light<Red> {
+    fn to_green(self) -> Light<Green> {
+        println!("{}: RED -> GREEN", self.junction);
+        Light { junction: self.junction, _state: Green }
+    }
+    fn report(&self) { println!("{} is Red again", self.junction); }
+}
+
+impl Light<Green> {
+    fn to_yellow(self) -> Light<Yellow> {
+        println!("{}: GREEN -> YELLOW", self.junction);
+        Light { junction: self.junction, _state: Yellow }
+    }
+}
+
+impl Light<Yellow> {
+    fn to_red(self) -> Light<Red> {
+        println!("{}: YELLOW -> RED", self.junction);
+        Light { junction: self.junction, _state: Red }
+    }
+}
+
+fn main() {
+    let light = Light { junction: String::from("Kimathi Street"), _state: Red };
+    let light = light.to_green().to_yellow().to_red();
+    light.report();
+}
+```
+
 ### Letter 34: On Macros and the Printing Press
 
 Dear Reader,
@@ -2714,6 +4211,39 @@ fn main() {
 
 When should you write a macro? The rule of thumb is: when the pattern you want to abstract over is *syntactic* rather than *semantic*. If the variation is in values, use a function. If the variation is in types, use generics. If the variation is in the *shape of the code itself* — different numbers of fields, different combinations of attributes, repetitive trait implementations — use a macro. But exercise restraint. Macros are harder to read, harder to debug (the error messages refer to the expanded code, not the macro definition), and harder to analyze with IDE tooling. Write a macro when the alternative is writing the same code seventeen times by hand, not when the alternative is writing a slightly verbose function. The printing press was revolutionary, Dear Reader, but it did not make the pen obsolete. Most thoughts are still best written by hand, and the press is reserved for those that must be reproduced at scale.
 
+```rust-exercise
+//! task: A trader at Mile 12 market in Lagos wants a `receipt!` macro: given any number of `item => price` pairs, it prints each line and then the total. Write the pattern and its expansion.
+//! expect: tomatoes: 1500
+//! expect: onions: 800
+//! expect: palm oil: 2500
+//! expect: Total: 4800
+//! hint: Match `$( $item:expr => $price:expr ),*`. In the expansion, the same `$( ... )*` repeats the print and the adding once per pair.
+macro_rules! receipt {
+    () => {};
+}
+
+fn main() {
+    receipt!("tomatoes" => 1500, "onions" => 800, "palm oil" => 2500);
+}
+```
+
+```rust-solution
+macro_rules! receipt {
+    ( $( $item:expr => $price:expr ),* $(,)? ) => {{
+        let mut total = 0;
+        $(
+            println!("{}: {}", $item, $price);
+            total += $price;
+        )*
+        println!("Total: {}", total);
+    }};
+}
+
+fn main() {
+    receipt!("tomatoes" => 1500, "onions" => 800, "palm oil" => 2500);
+}
+```
+
 ---
 
 ## Part IX: Meditations on Rust
@@ -2766,6 +4296,54 @@ Compare this with languages that pay for their abstractions. Java's generics are
 
 The practical consequence for you, the Rust programmer, is liberating. You need not avoid abstractions for performance. Use iterators freely. Use traits and generics. Use newtypes and wrappers. Use closures. The compiler will dissolve them into the optimal machine code. The only abstractions that carry runtime cost are those that *must*: trait objects (`dyn Trait`) use dynamic dispatch because the concrete type is not known at compile time, and that vtable lookup is the irreducible minimum cost of runtime polymorphism. But even there, Rust makes the cost explicit — you write `dyn Trait` and you know you are paying for it. In Rust, you are never paying for an abstraction without knowing it. The bill is always itemized.
 
+```rust-exercise
+//! task: A cocoa buyer in Kumasi pays only for bags over 60 kg, and weighs each without its 1 kg sack. The loop already does this. Write `graded_chain` as one iterator chain, with no `for`, `while` or `mut`, that gives the same answer; the compiler will make both equally fast.
+//! expect: Loop: 194 kg
+//! expect: Chain: 194 kg
+//! hint: `filter` the bags over 60, `map` each to its weight less the sack, then `sum`. With `iter()` you are handed `&u32`, so the closures see references.
+fn graded_loop(bags: &[u32]) -> u32 {
+    let mut total = 0;
+    for &kg in bags {
+        if kg > 60 {
+            total += kg - 1;
+        }
+    }
+    total
+}
+
+fn graded_chain(bags: &[u32]) -> u32 {
+    todo!()
+}
+
+fn main() {
+    let bags = [64, 58, 62, 71, 45, 58];
+    println!("Loop: {} kg", graded_loop(&bags));
+    println!("Chain: {} kg", graded_chain(&bags));
+}
+```
+
+```rust-solution
+fn graded_loop(bags: &[u32]) -> u32 {
+    let mut total = 0;
+    for &kg in bags {
+        if kg > 60 {
+            total += kg - 1;
+        }
+    }
+    total
+}
+
+fn graded_chain(bags: &[u32]) -> u32 {
+    bags.iter().filter(|&&kg| kg > 60).map(|&kg| kg - 1).sum()
+}
+
+fn main() {
+    let bags = [64, 58, 62, 71, 45, 58];
+    println!("Loop: {} kg", graded_loop(&bags));
+    println!("Chain: {} kg", graded_chain(&bags));
+}
+```
+
 ### Letter 36: On Rust, Euler, and the Discipline of Proof
 
 Dear Reader,
@@ -2779,6 +4357,55 @@ This is a fundamentally different relationship between programmer and machine th
 There is a deeper connection between Euler's mathematics and Rust's type system, and it is worth lingering on. The Curry-Howard correspondence — one of the profound discoveries of twentieth-century logic — establishes that *types are propositions and programs are proofs*. A function with signature `fn foo(x: A) -> B` is a proof that "given A, I can construct B." A type like `Result<T, E>` is the proposition "either T or E, but not both." When you write a Rust program and it compiles, the compiler has verified that your proof is valid — that every proposition implied by your type signatures is actually demonstrated by the code. You are not merely programming. You are, in a formal and precise sense, *proving theorems*. Euler would have found this delightful.
 
 Let me close this letter with a meditation on what all of this means for you as a practitioner. The compiler's strictness, which in your early days may feel like an obstruction, is in truth a collaborator. Every error message is the compiler telling you about a bug that, in another language, would have passed silently into production. Every lifetime annotation is a statement about the temporal relationships in your program that, in C, would exist only as a comment (if at all) and be violated within the month. Every ownership transfer is a clear record of responsibility that, in a garbage-collected language, is obscured behind a veil of shared, ambiguous ownership where anyone might hold a reference and no one knows when the object truly dies. Rust demands that you think clearly about these things, and in demanding it, teaches you to think clearly about *all things*. The discipline of proof, as Euler knew, is not a burden. It is a liberation. Once you have proved a thing, you need never doubt it again.
+
+```rust-exercise
+//! task: A Nairobi shop must release goods only for an M-Pesa payment whose code has been checked. `verify` already returns a `Verified` proof, but `release_goods` still accepts any `Payment`, so an unchecked one slips through. Make `release_goods` demand the proof, then let the compiler show you the call that must go.
+//! expect: Released goods to Wanjiku for 500 shillings
+//! hint: Change the parameter to `&Verified` and reach the payment with `.0`. A value of type `Verified` can only be made by `verify`: holding one is the proof.
+struct Payment { from: String, amount: u32 }
+
+struct Verified(Payment); // only `verify` makes one
+
+fn verify(p: Payment, code: &str) -> Option<Verified> {
+    if code.starts_with("QK") && code.len() == 10 { Some(Verified(p)) } else { None }
+}
+
+fn release_goods(p: &Payment) {
+    println!("Released goods to {} for {} shillings", p.from, p.amount);
+}
+
+fn main() {
+    let wanjiku = Payment { from: "Wanjiku".into(), amount: 500 };
+    let otieno = Payment { from: "Otieno".into(), amount: 900 };
+
+    if let Some(v) = verify(wanjiku, "QK7X2M9T4B") {
+        release_goods(&v);
+    }
+    release_goods(&otieno); // never verified
+}
+```
+
+```rust-solution
+struct Payment { from: String, amount: u32 }
+
+struct Verified(Payment); // only `verify` makes one
+
+fn verify(p: Payment, code: &str) -> Option<Verified> {
+    if code.starts_with("QK") && code.len() == 10 { Some(Verified(p)) } else { None }
+}
+
+fn release_goods(v: &Verified) {
+    println!("Released goods to {} for {} shillings", v.0.from, v.0.amount);
+}
+
+fn main() {
+    let wanjiku = Payment { from: "Wanjiku".into(), amount: 500 };
+
+    if let Some(v) = verify(wanjiku, "QK7X2M9T4B") {
+        release_goods(&v);
+    }
+}
+```
 
 ---
 

@@ -196,3 +196,112 @@ export function runnable(content) {
     code.parentElement.appendChild(a);
   });
 }
+
+/* ── your turn: exercises that run in the letter ──
+   In the markdown:
+     ```rust-exercise
+     //! task: what to do (may repeat; lines join)
+     //! expect: one line of the output it should print (repeat for more lines)
+     //! hint: a nudge, shown on request
+     fn main() { ... the starting code ... }
+     ```
+     ```rust-solution          (optional, right after: one way to solve it)
+     ```
+   Run sends the code to the Rust Playground (the same compiler as "run ↗"). Solved when it compiles,
+   runs, and prints exactly the expected lines (or, with no expect, simply compiles and runs).
+   Your code and what you solved stay on this device (localStorage lv-ex:<book>). */
+const PLAY = 'https://play.rust-lang.org/execute';
+const EXKEY = (book) => `lv-ex:${book}`;
+const exLoad = (book) => { try { return JSON.parse(localStorage.getItem(EXKEY(book)) || '{}'); } catch { return {}; } };
+const exSave = (book, s) => { try { localStorage.setItem(EXKEY(book), JSON.stringify(s)); } catch {} };
+const norm = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trim();
+
+export function exercises(content, book) {
+  const store = exLoad(book);
+  const counts = {};
+  content.querySelectorAll('pre > code.language-rust-exercise').forEach((code) => {
+    const pre = code.parentElement, art = pre.closest('.chapter');
+    const ch = art?.id || 'x'; counts[ch] = (counts[ch] || 0) + 1;
+    const id = `${ch}:${counts[ch]}`;
+    const task = [], expect = [], hint = [], body = [];
+    code.textContent.replace(/\n$/, '').split('\n').forEach((l) => {
+      const m = l.match(/^\/\/!\s*(task|expect|hint):\s?(.*)$/);
+      if (m) ({ task, expect, hint })[m[1]].push(m[2]); else body.push(l);
+    });
+    while (body.length && !body[0].trim()) body.shift();
+    const starter = body.join('\n');
+    const solPre = pre.nextElementSibling?.matches('pre') && pre.nextElementSibling.querySelector('code.language-rust-solution') ? pre.nextElementSibling : null;
+    const solution = solPre ? solPre.textContent.replace(/\n$/, '') : '';
+    solPre?.remove();
+    const want = expect.length ? expect.join('\n') : null;
+
+    const el = document.createElement('section');
+    el.className = 'ex'; el.dataset.ex = id;
+    el.setAttribute('aria-label', 'Exercise');
+    el.innerHTML = `<p class="ex-kicker"><span class="ex-dot" aria-hidden="true"></span>Your turn</p>
+      <p class="ex-task">${esc(task.join(' ')).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>
+      ${want ? `<details class="ex-want"><summary>It should print</summary><pre>${esc(want)}</pre></details>` : ''}
+      <textarea class="ex-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code"></textarea>
+      <div class="ex-actions">
+        <button class="ex-run" type="button">Run <kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'}↵</kbd></button>
+        ${hint.length ? '<button class="ex-btn ex-hint" type="button">A hint</button>' : ''}
+        ${solution ? '<button class="ex-btn ex-sol" type="button">One solution</button>' : ''}
+        <button class="ex-btn ex-reset" type="button">Start over</button>
+      </div>
+      <p class="ex-hint-text" hidden>${esc(hint.join(' ')).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>
+      <div class="ex-out" aria-live="polite" hidden></div>
+      <p class="ex-small">Runs on the Rust Playground. Your code stays on this device.</p>`;
+    pre.replaceWith(el);
+
+    const ta = el.querySelector('.ex-code'), out = el.querySelector('.ex-out'), run = el.querySelector('.ex-run');
+    const fit = () => { ta.rows = Math.max(4, ta.value.split('\n').length + 1); };
+    const keep = (patch) => { store[id] = { ...(store[id] || {}), ...patch }; exSave(book, store); };
+    ta.value = store[id]?.code ?? starter; fit();
+    if (store[id]?.solved) el.classList.add('solved');
+    let t; ta.addEventListener('input', () => { fit(); clearTimeout(t); t = setTimeout(() => keep({ code: ta.value }), 400); });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(); return; }
+      if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.execCommand('insertText', false, '    '); }
+    });
+    const show = (cls, html) => { out.hidden = false; out.className = `ex-out ${cls}`; out.innerHTML = html; };
+
+    async function go() {
+      keep({ code: ta.value });
+      run.disabled = true; el.classList.add('running');
+      show('wait', '<p>Compiling…</p>');
+      try {
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+        const r = await fetch(PLAY, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ channel: 'stable', mode: 'debug', edition: '2021', crateType: 'bin', tests: false, backtrace: false, code: ta.value }) });
+        clearTimeout(timer);
+        if (!r.ok) throw new Error(r.status);
+        const res = await r.json();
+        const errs = (res.stderr || '').split('\n').filter((l) => !/^\s*(Compiling|Finished|Running) /.test(l)).join('\n').trim();
+        const stdout = res.stdout || '';
+        if (!res.success && !stdout) {
+          show('err', `<p><b>The compiler has a note for you.</b> Read it slowly: it usually says exactly what is wrong, and where.</p><pre>${esc(errs || res.exitDetail || 'It did not run.')}</pre>`);
+        } else if (!res.success) {
+          show('err', `<p><b>It compiled, then stopped.</b></p><pre>${esc(stdout)}\n${esc(errs)}</pre>`);
+        } else if (want !== null && norm(stdout) !== norm(want)) {
+          show('off', `<p><b>It runs. Not quite the output yet.</b></p><div class="ex-cmp"><div><small>It printed</small><pre>${esc(stdout) || '(nothing)'}</pre></div><div><small>It should print</small><pre>${esc(want)}</pre></div></div>`);
+        } else {
+          const first = !store[id]?.solved;
+          keep({ solved: Date.now() }); el.classList.add('solved');
+          show('ok', `<p><b>Solved.</b> ${first ? 'The compiler agrees with you, and it does not flatter.' : 'Still true.'}</p>${stdout ? `<pre>${esc(stdout)}</pre>` : ''}`);
+        }
+      } catch (e) {
+        show('err', `<p>${navigator.onLine === false || e.name === 'TypeError' ? 'The compiler lives on the Rust Playground, and this needs a connection. Your code is kept here; run it when you are back online.' : 'The Playground did not answer in time. Try again in a moment.'}</p>`);
+      } finally { run.disabled = false; el.classList.remove('running'); }
+    }
+    run.addEventListener('click', go);
+    el.querySelector('.ex-hint')?.addEventListener('click', (e) => { const h = el.querySelector('.ex-hint-text'); h.hidden = !h.hidden; e.target.textContent = h.hidden ? 'A hint' : 'Hide the hint'; });
+    el.querySelector('.ex-sol')?.addEventListener('click', () => {
+      if (ta.value !== solution && ta.value !== starter && !confirm('Replace your code with one solution? (Trying first is where the learning is.)')) return;
+      ta.value = solution; fit(); keep({ code: ta.value }); ta.focus();
+    });
+    el.querySelector('.ex-reset').addEventListener('click', () => {
+      if (ta.value !== starter && !confirm('Start over from the original code?')) return;
+      ta.value = starter; fit(); keep({ code: starter }); out.hidden = true;
+    });
+  });
+}
