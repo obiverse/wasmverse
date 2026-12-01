@@ -52,6 +52,33 @@ Notice, Dear Reader, that none of this had to be *invented*. It had to be *disco
 
 And so we begin at the source of all metaprogramming, which is this quiet marvel: that a maker can stand one level above his own work, carving not the thing but the maker-of-the-thing, and in that single ascent multiply his hand a thousandfold. The carver in the Akan courtyard and the compiler in the silicon both know the secret — that to make one good stamp is to have made every print it will ever press, faithful and identical, into a future the maker will never have to touch again.
 
+```rust-exercise
+//! task: The Akan carver presses the same symbol three times onto the cloth, but nobody has carved the stamp yet, so the program will not compile. Carve it once: a `macro_rules!` named `stamp` that takes one expression and prints `<symbol> pressed in badie dye`.
+//! expect: Gye Nyame pressed in badie dye
+//! expect: Sankofa pressed in badie dye
+//! expect: Dwennimmen pressed in badie dye
+//! hint: A stamp has a shape it expects (`($sym:expr)`) and a shape it presses out (`=> { println!(...) }`). The `!` on each call is the sign on the door: this is a stamp, not a function.
+fn main() {
+    stamp!("Gye Nyame");
+    stamp!("Sankofa");
+    stamp!("Dwennimmen");
+}
+```
+
+```rust-solution
+macro_rules! stamp {
+    ($sym:expr) => {
+        println!("{} pressed in badie dye", $sym)
+    };
+}
+
+fn main() {
+    stamp!("Gye Nyame");
+    stamp!("Sankofa");
+    stamp!("Dwennimmen");
+}
+```
+
 ### Letter 2: On the Tower of Languages and the Griot's Formula
 
 Dear Reader,
@@ -76,6 +103,46 @@ The isomorphism with the griot is precise, and I will draw it out fully, for it 
 And Plato, again, names what is happening in the griot's mind, and names it astonishingly. He taught the doctrine of **anamnesis** — that learning is not the acquiring of something new from outside but the *recollection* of something the soul already knew, a truth eternal and waiting. When the griot composes, he does not feel that he is *inventing* a song; he feels that he is *recovering* one, drawing down a form that existed before this child, before this griot, before this village — a form he merely *recollects* and fits to the occasion. The macro author, when he reaches for the right abstraction, feels the same uncanny thing: not "I have invented this pattern" but "I have *found* it, it was waiting to be found, the code wanted to be shaped this way." The Form was there; the metaprogrammer recollects it. This is why good macros, like good praise-songs, feel discovered rather than constructed — because in the deepest sense they are.
 
 Stand back now and see the tower whole, Dear Reader: data beneath programs, programs beneath the programs that write programs, and the whole edifice translated storey by storey down to the silent switching of the machine — and know that the griot singing a newborn's name and the compiler expanding a macro are climbers on the very same stair, each reaching one level above their work to touch a form that was always there, waiting to be recollected and pressed once more into the world.
+
+```rust-exercise
+//! task: The griot's `formula!` lives one storey above the songs: it does not make a song, it makes a song-maker, a whole `fn` for each frame it is given. The frame has an opening for the child's name, but the transcriber never fills it. Complete it so each generated function sets `name` into its `$frame`.
+//! expect: Hear the name of Kofi, newly born
+//! expect: Kofi, son of Mensah, son of Asante
+//! hint: Inside the transcriber, `$frame` is the format string and `name` is the filling. `format!` takes both.
+macro_rules! formula {
+    ($fname:ident, $frame:literal) => {
+        fn $fname(name: &str) -> String {
+            todo!("fill the opening in the frame")
+        }
+    };
+}
+
+formula!(birth_song, "Hear the name of {}, newly born");
+formula!(lineage_song, "{}, son of Mensah, son of Asante");
+
+fn main() {
+    println!("{}", birth_song("Kofi"));
+    println!("{}", lineage_song("Kofi"));
+}
+```
+
+```rust-solution
+macro_rules! formula {
+    ($fname:ident, $frame:literal) => {
+        fn $fname(name: &str) -> String {
+            format!($frame, name)
+        }
+    };
+}
+
+formula!(birth_song, "Hear the name of {}, newly born");
+formula!(lineage_song, "{}, son of Mensah, son of Asante");
+
+fn main() {
+    println!("{}", birth_song("Kofi"));
+    println!("{}", lineage_song("Kofi"));
+}
+```
 
 ### Letter 3: On What the Compiler Sees and the Reading of a Scroll
 
@@ -116,6 +183,33 @@ So when you write a Rust macro and pass it `1 + 1`, it arrives as one grouped ex
 
 And so we arrive at the quiet, profound truth of this letter: that the compiler is not a machine that mangles text but a *reader of a scroll*, lifting your characters into tokens and your tokens into grammar and your grammar into meaning, and that to write a macro is to be granted a seat beside that reader, in the structured middle of the reading — trusted to add to the scroll not blind marks but understood and grammatical words, so that what you press into the program is, like the work of the Sankoré scholar, faithful to its meaning and incapable of casual nonsense.
 
+```rust-exercise
+//! task: This `square!` behaves like the Timbuktu clerk and the C preprocessor: it copies the loose tokens `1`, `+`, `1` one by one, so `square!(1 + 1)` comes out as `1 + 1 * 1 + 1`, which is 3. Make the macro a scholar: have it receive `1 + 1` as one whole expression, so the answer is 4.
+//! expect: SQUARE(1 + 1) = 4
+//! hint: `$($x:tt)*` grabs each bead separately. Which fragment specifier from the letter reads the whole quantity as a single grouped unit?
+macro_rules! square {
+    ($($x:tt)*) => {
+        $($x)* * $($x)*
+    };
+}
+
+fn main() {
+    println!("SQUARE(1 + 1) = {}", square!(1 + 1));
+}
+```
+
+```rust-solution
+macro_rules! square {
+    ($x:expr) => {
+        $x * $x
+    };
+}
+
+fn main() {
+    println!("SQUARE(1 + 1) = {}", square!(1 + 1));
+}
+```
+
 ### Letter 4: On Tokens and the Beads of the Abacus
 
 Dear Reader,
@@ -146,6 +240,45 @@ The isomorphism with the abacus is complete and exact, and I draw it out in full
 And Plato, who divides all knowing into ranks, gives this intermediate its exact place upon his **divided line**. At the bottom of the line stand mere *images* — shadows and reflections, the faintest grasp of a thing: this is the raw source *text*, a ribbon of characters that is only the shadow of a program. At the top stands *noesis*, the pure apprehension of the Forms themselves — and that is the fully understood program, the grammar and meaning and type, the thing the compiler finally *knows*. Between them the line rises by degrees, and the *token tree stands upon a higher rung than the raw text*: it has left the mere image of characters behind and grasped genuine structure — atoms and groupings — yet it has not reached the summit of full understanding, the syntax tree where the Forms of the language live. The token tree is the climber halfway up the divided line, having risen above the shadow of text, not yet arrived at the light of meaning. The macro author works at this honest middle altitude, higher than the clerk who blots ink, not yet as high as the compiler that comprehends.
 
 And so we close where every great calculation has begun, Dear Reader: with discrete atoms and their groupings — cowrie and bead, token and tree — meaningful not by what is written upon them but by how they are gathered, waiting in their faithful arrangement for the mind that will rise the last rung of the line and read in mere beads the magnitude of the world.
+
+```rust-exercise
+//! task: The `beads!` macro is a reckoning-frame: it should lay out each token tree of `f (a + b) * c` on its own line, then count them. But its slot accepts only bare names, so the bundle `(a + b)` and the operator `*` are refused and the program will not compile. Change the specifier so every bead and every bracketed bundle counts as exactly one.
+//! expect: f
+//! expect: (a + b)
+//! expect: *
+//! expect: c
+//! expect: 4 beads
+//! hint: `ident` is one kind of bead only. The letter names the capture that takes one token, or one whole `(..)` group, with no judgement about meaning.
+macro_rules! beads {
+    ($($t:ident)*) => {
+        {
+            $( println!("{}", stringify!($t)); )*
+            [$(stringify!($t)),*].len()
+        }
+    };
+}
+
+fn main() {
+    let n = beads!(f (a + b) * c);
+    println!("{} beads", n);
+}
+```
+
+```rust-solution
+macro_rules! beads {
+    ($($t:tt)*) => {
+        {
+            $( println!("{}", stringify!($t)); )*
+            [$(stringify!($t)),*].len()
+        }
+    };
+}
+
+fn main() {
+    let n = beads!(f (a + b) * c);
+    println!("{} beads", n);
+}
+```
 
 ## Part II: The Mold — Declarative Macros (macro_rules!)
 
@@ -180,6 +313,37 @@ The isomorphism with the brass-caster runs deeper than mere reuse, and I ask you
 There is a wonder peculiar to molds: you may see the casting before you use it. Knuth, in building TeX, insisted that a program ought to be *readable* — that the human should always be able to see what the machine sees. Rust grants you this through a tool called `cargo expand`. Run it, and the compiler will show you every macro invocation replaced by its casting, the molds all poured out and cooled. Where you wrote `square!(5)`, you will see `5 * 5` laid bare. This is not a small gift. A mold that you cannot inspect is a mold you must trust blindly; one you can crack open is one you can *understand*. The metaprogrammer who never runs `cargo expand` is like a caster who has never seen his own castings emerge from the clay.
 
 And so, Dear Reader, reflect on what we have found. The brass-casters of Ife discovered, in the working of metal, a principle that the designers of Rust would rediscover in the working of syntax: that form may be separated from substance, carved once and reproduced without limit. The mold is not a trick of the compiler; it is a law of how reproducible making works, appearing here in clay and brass, there in tokens and code. To write `macro_rules!` is to take your place in a lineage of makers seven centuries deep — and to know that the same structure governs the casting of a king's bronze head and the casting of a line of code is to glimpse how few and how deep the true Forms really are.
+
+```rust-exercise
+//! task: A brass-caster of Ife has carved a mold named `cube`, but the matcher is written like a function's parameter list, so pouring `cube!(3)` fails: no rule expects the token `3`. Recarve the matcher and transcriber the way `macro_rules!` requires, so both pours succeed.
+//! expect: 27 8
+//! hint: The hollow is named with a metavariable and its kind, `$x:expr`, and the same `$x` is stamped into the transcriber wherever the material should flow.
+macro_rules! cube {
+    (x: i32) => {
+        x * x * x
+    };
+}
+
+fn main() {
+    let n = cube!(3);
+    let m = cube!(1 + 1);
+    println!("{} {}", n, m);
+}
+```
+
+```rust-solution
+macro_rules! cube {
+    ($x:expr) => {
+        $x * $x * $x
+    };
+}
+
+fn main() {
+    let n = cube!(3);
+    let m = cube!(1 + 1);
+    println!("{} {}", n, m);
+}
+```
 
 ### Letter 6: On Matchers and the Fragment Specifiers
 
@@ -227,6 +391,37 @@ Consider now the tailor of the Kano market, who does not measure each customer's
 The deeper implication is that the matcher is a *grammar* — a small formal language describing exactly what invocations are legal. When you choose `expr` over `tt`, or `ty` over `path`, you are not making a stylistic choice; you are deciding what sentences your macro will accept and how the parser must read them. This is why two specifiers that look similar can behave so differently: `path` will swallow `std::collections::HashMap` as one unit, while `ident` would choke on the colons. The craft of writing matchers is the craft of grammar design in miniature — and grammar, the silent structure beneath every robe and every sentence, was studied in the libraries of Timbuktu long before it was studied in the manuals of Rust.
 
 And so the wonder, Dear Reader: that the labels on a tailor's pattern and the specifiers on a macro's matcher are the *same idea* — a slot that knows what shape belongs in it, a contract enforced before the work is done. The compiler's insistence that an `expr` slot receive an expression is no more arbitrary than the tailor's insistence that the sleeve-piece be sleeve-shaped. In both, the labeled slot is what allows reliable assembly from interchangeable parts — and reliable assembly from interchangeable parts is, perhaps, the whole secret of civilization. The fragment specifier is that secret, written small, in the grammar of a single mold.
+
+```rust-exercise
+//! task: The Kano tailor's `measure!` pattern has three slots: a name, a type, and a value. Every slot is labelled `expr`, so the compiler refuses the cloth when a name and a type arrive. Relabel the first two slots with the fragment specifiers that fit what they hold.
+//! expect: Kano agbada: 3 yards, 2 cuts
+//! hint: Look down the bestiary in the letter. A name like `yards` is one kind of fragment; a type like `Vec<&str>` is another.
+macro_rules! measure {
+    ($name:expr, $t:expr, $v:expr) => {
+        let $name: $t = $v;
+    };
+}
+
+fn main() {
+    measure!(yards, u32, 3);
+    measure!(cuts, Vec<&str>, vec!["sleeve", "collar"]);
+    println!("Kano agbada: {} yards, {} cuts", yards, cuts.len());
+}
+```
+
+```rust-solution
+macro_rules! measure {
+    ($name:ident, $t:ty, $v:expr) => {
+        let $name: $t = $v;
+    };
+}
+
+fn main() {
+    measure!(yards, u32, 3);
+    measure!(cuts, Vec<&str>, vec!["sleeve", "collar"]);
+    println!("Kano agbada: {} yards, {} cuts", yards, cuts.len());
+}
+```
 
 ### Letter 7: On Repetition and the Weaver's Repeat
 
@@ -288,6 +483,54 @@ Repetitions may even be *nested*, one weave inside another, as when an Aso-oke m
 
 The wonder, Dear Reader, is that the weavers of Bonwire solved a problem in the *theory of computation* with their hands and their threads, centuries before the word "computation" took its modern sense. They discovered that a pattern of indefinite length need not be specified element by element, but may be commanded by a *rule plus a repetition*: this motif, this separator, repeated. That is exactly what `$( ... ),*` is — a rule plus a repetition, the most compressed possible instruction for generating an arbitrary list. The cloth on the loom and the code from the mold are governed by one structure: finite instruction, unbounded result. To see Kente as a program, and a program as cloth, is to see that the deepest patterns of making were woven into our hands long before we wrote them into our machines.
 
+```rust-exercise
+//! task: The Bonwire weaver's `strip!` lays one motif, but the caller hands it three, with the courteous trailing comma, and the compiler refuses. Teach the matcher to repeat: zero or more motifs separated by commas, an optional trailing comma, and one `push` per motif in the transcriber.
+//! expect: Adweneasa | Sika Futuro | Oyokoman
+//! expect: 3 motifs
+//! hint: The repetition in the matcher, `$( $m:expr ),*`, must be mirrored by one in the transcriber, `$( ... )*`. The grace note for the trailing comma is `$(,)?`.
+macro_rules! strip {
+    ($m:expr) => {
+        {
+            let mut cloth: Vec<&str> = Vec::new();
+            cloth.push($m);
+            cloth
+        }
+    };
+}
+
+fn main() {
+    let kente = strip![
+        "Adweneasa",
+        "Sika Futuro",
+        "Oyokoman",
+    ];
+    println!("{}", kente.join(" | "));
+    println!("{} motifs", kente.len());
+}
+```
+
+```rust-solution
+macro_rules! strip {
+    ( $( $m:expr ),* $(,)? ) => {
+        {
+            let mut cloth: Vec<&str> = Vec::new();
+            $( cloth.push($m); )*
+            cloth
+        }
+    };
+}
+
+fn main() {
+    let kente = strip![
+        "Adweneasa",
+        "Sika Futuro",
+        "Oyokoman",
+    ];
+    println!("{}", kente.join(" | "));
+    println!("{} motifs", kente.len());
+}
+```
+
 ### Letter 8: On Hygiene and the Sealed Envelope
 
 Dear Reader,
@@ -335,6 +578,37 @@ Consider the diviner — the Ifá priest of the Yoruba, or the Sangoma of the Ng
 
 The wonder, Dear Reader, is that hygiene is a moral principle made mechanical. It says: *a thing you make should not, by accident, reach into another's house and break what it finds there.* The C programmer's flinch, the superstitious `__tmp_xyzzy`, was the scar of a world without that principle; Rust healed the wound not by exhortation but by *building the discipline into the compiler*, so that the right thing happens whether or not you remember to ask for it. To name freely within your own sealed working, certain that your names will not trespass — this is a kind of justice, encoded in syntax. The diviner knew it; the compiler now enforces it; and the same boundary that keeps the rite from the marketplace keeps the macro's `tmp` from yours.
 
+```rust-exercise
+//! task: `tally!` adds up the day's M-Pesa payments into a variable named `total`, and `main` then tries to print `total`. The compiler says it cannot find `total`: the name was born inside the macro's sealed envelope and cannot leak out. Let the caller supply the name instead, so `main` can read it.
+//! expect: Day's takings: 1325 KSh
+//! hint: A name written at the call site belongs to the caller's world. Add an `$name:ident` slot to the matcher, use `let mut $name` in the transcriber, and pass `takings` in from `main`.
+macro_rules! tally {
+    ($($x:expr),*) => {
+        let mut total = 0;
+        $( total += $x; )*
+    };
+}
+
+fn main() {
+    tally!(250, 1_000, 75);
+    println!("Day's takings: {} KSh", total);
+}
+```
+
+```rust-solution
+macro_rules! tally {
+    ($name:ident; $($x:expr),*) => {
+        let mut $name = 0;
+        $( $name += $x; )*
+    };
+}
+
+fn main() {
+    tally!(takings; 250, 1_000, 75);
+    println!("Day's takings: {} KSh", takings);
+}
+```
+
 ### Letter 9: On Recursion and the Nested Calabash Baskets
 
 Dear Reader,
@@ -373,6 +647,37 @@ This is the macro-writer's version of telling the basket-weaver how high a stack
 
 Here, Dear Reader, I must let a larger truth show its face, though we shall not seize it fully until a later letter. We began with `macro_rules!` as a humble mold — a thing that merely *reproduces shapes*. Yet by adding two cases and self-invocation, we have made it *count*, and what counts can, with enough patience, add, compare, choose, and loop. A device that does nothing but match patterns and substitute tokens has, through recursion alone, become capable of genuine *computation*. This is a foreshadowing of one of the deepest facts in all of computer science — that astonishingly simple mechanisms, given recursion, can compute anything computable at all. The nested baskets of the market woman are not a humble craft beside the mathematician's machine; they *are* the machine, in cane and raffia. And to feel, in the pouring of a recursive mold, the same power that drives the grandest computer — that is a wonder I am glad to leave you holding, like the smallest basket, until we are ready to open it.
 
+```rust-exercise
+//! task: `baskets!` counts a stack of nested Zulu baskets written as brackets: `[[[]]]` is three. It lifts off the outer basket and recurses on what is inside, but it has no rule for the moment when nothing is left, so the recursion has nowhere to stop and the program will not compile. Add the base case.
+//! expect: 1
+//! expect: 3
+//! hint: Every recursive macro has two rules. The one that is missing matches an empty input, `()`, and must produce a number for an empty stack.
+macro_rules! baskets {
+    ( [ $( $inner:tt )* ] ) => {
+        1 + baskets!( $( $inner )* )
+    };
+}
+
+fn main() {
+    println!("{}", baskets!([]));
+    println!("{}", baskets!([[[]]]));
+}
+```
+
+```rust-solution
+macro_rules! baskets {
+    () => { 0 };
+    ( [ $( $inner:tt )* ] ) => {
+        1 + baskets!( $( $inner )* )
+    };
+}
+
+fn main() {
+    println!("{}", baskets!([]));
+    println!("{}", baskets!([[[]]]));
+}
+```
+
 ### Letter 10: On the Limits of the Mold
 
 Dear Reader,
@@ -390,6 +695,43 @@ Here is the isomorphism, and it names the whole frontier we are approaching. Pic
 The deeper truth, Dear Reader, is that this limit is not an accident of Rust's design but a consequence of *what kind of thing* a declarative macro is. It is a pattern-matcher with a template — a Form that reproduces particulars of its own shape. A Form can be participated in; it cannot *deliberate*. To deliberate about code — to read a type's fields, to forge a name, to run arbitrary logic over the very tokens of the program — you need not a mold but a *mind*: a program that runs at compile time, takes the tokens as data, and may do with them anything a program can do. That is the procedural macro, the blacksmith's forge, and it is where we travel next.
 
 So let us close this part of our journey not with a sense of limit but with a sense of threshold. We have learned the mold completely — its casting and its matchers, its repetitions and its hygiene, its recursion and now its bounds. We have seen that even the humblest mechanism, given recursion, brushes against the infinite, and that even the most faithful reproducer cannot, by its nature, reason. The carver who knows exactly what his stamps can and cannot do is ready, at last, to walk to the blacksmith's fire — to learn how a program may take the living tokens of another program into its hands and forge from them whatever the mind conceives. The stamps have served us well. But the forge is lit, and it is calling. Let us go and learn to wield the hammer.
+
+```rust-exercise
+//! task: The stamper of Suame Magazine tries to make a `KenteBuilder` by gluing `Builder` onto the captured name `Kente`, and the compiler refuses: a `macro_rules!` mold places identifiers, it cannot forge new ones from pieces. Do not reach for a crate. Let the caller hand in the second name as well.
+//! expect: Kente has a KenteBuilder
+//! hint: Give the matcher a second `ident` slot, use it where the glued name was, and pass both names at the call site.
+macro_rules! with_builder {
+    ($name:ident) => {
+        struct $name;
+        struct $name Builder;
+    };
+}
+
+with_builder!(Kente);
+
+fn main() {
+    let _cloth = Kente;
+    let _builder = KenteBuilder;
+    println!("Kente has a KenteBuilder");
+}
+```
+
+```rust-solution
+macro_rules! with_builder {
+    ($name:ident, $builder:ident) => {
+        struct $name;
+        struct $builder;
+    };
+}
+
+with_builder!(Kente, KenteBuilder);
+
+fn main() {
+    let _cloth = Kente;
+    let _builder = KenteBuilder;
+    println!("Kente has a KenteBuilder");
+}
+```
 
 ## Part III: The Forge — Procedural Macros
 
@@ -429,6 +771,40 @@ It cannot share a crate with the code that uses it, just as a foundry cannot occ
 Plato, in the Republic, tells of prisoners in a cave who see only shadows on a wall and take them for reality, until one is dragged up into the sun and turns at last to see the things themselves, and finally the sun that lights them. There is an ascent in our craft that matches this exactly. The ordinary programmer writes a program: he arranges shadows on the wall, statements that the machine will dance to. The macro writer ascends one turn — he writes a program *that arranges programs*. He no longer reasons about values; he reasons about the *forms of code itself*, the very structures from which all particular programs are cast. He has turned from the wall toward the fire. A procedural macro is the moment the program gains the power to reason about programs.
 
 And so reflect, Dear Reader, on what has happened. We began with a compiler that read your code and obeyed it. We end with code, written by you, that the compiler *invites inside itself* to help decide what your program shall even be. The tool now forges tools; the workshop now builds workshops; the program now writes programs. The mechanics of Suame would understand this in their bones — for they have always known that the deepest sovereignty is not owning the part, but owning the means of making the part. We are about to learn to forge.
+
+```rust-exercise
+//! task: A procedural macro is a function from `TokenStream` to `TokenStream`, with any computation allowed in between. `forge` has that shape but hands the steel back untouched. Make it compute: count the token trees it receives and return the declaration `const TOOLS: usize = N;` where `N` is that count. (On the Playground we call `forge` ourselves and print its tokens.)
+//! expect: const TOOLS : usize = 3 ;
+//! hint: `input.into_iter().count()` is ordinary Rust running over tokens. Turn the count into a token with `proc_macro2::Literal::usize_unsuffixed`, then build the output with `quote! { ... #n ... }`.
+use proc_macro2::TokenStream;
+use quote::quote;
+
+// The shape of every #[proc_macro]: tokens in, tokens out.
+fn forge(input: TokenStream) -> TokenStream {
+    input
+}
+
+fn main() {
+    let steel: TokenStream = quote! { tongs hammer anvil };
+    println!("{}", forge(steel));
+}
+```
+
+```rust-solution
+use proc_macro2::{Literal, TokenStream};
+use quote::quote;
+
+// The shape of every #[proc_macro]: tokens in, tokens out.
+fn forge(input: TokenStream) -> TokenStream {
+    let n = Literal::usize_unsuffixed(input.into_iter().count());
+    quote! { const TOOLS: usize = #n; }
+}
+
+fn main() {
+    let steel: TokenStream = quote! { tongs hammer anvil };
+    println!("{}", forge(steel));
+}
+```
 
 ### Letter 12: On the Three Doors — Function-like, Derive, and Attribute
 
@@ -501,6 +877,67 @@ There is a quiet completeness here worth pausing over, the kind of completeness 
 
 And so, Dear Reader, hold this image as we go deeper: one forge, three gates, each gate disciplined to its own kind of traffic, and together they admit *every* form that compile-time fabrication can take. The traveller arriving at old Kano had to know which gate was his. So must you. In the letters to come we shall pass through these gates carrying the surgeon's instruments — `syn` and `quote` — and you will see the raw tokens of the caravan become the typed, reasoned, reshaped code of the city within.
 
+```rust-exercise
+//! task: One forge, three gates. `seen_by_program` should return what the rest of the program sees after a macro at each door has run: the function-like macro stands alone, the derive stands beside the item, the attribute stands instead of it. Two arms are wrong. Fix them.
+//! expect: function-like: 1 item(s)
+//! expect: derive: 2 item(s)
+//! expect: attribute: 1 item(s)
+//! hint: The derive accompanies, so the original item must still be there. The attribute transmutes, so only what it returns remains.
+use proc_macro2::TokenStream;
+use quote::quote;
+
+enum Door { FunctionLike, Derive, Attribute }
+
+// `item` is the annotated item (empty for a function-like call);
+// `generated` is what the macro returned.
+fn seen_by_program(door: Door, item: TokenStream, generated: TokenStream) -> TokenStream {
+    match door {
+        Door::FunctionLike => generated,
+        Door::Derive => generated,
+        Door::Attribute => quote! { #item #generated },
+    }
+}
+
+fn main() {
+    let caravan = quote! { struct Caravan { camels: u32 } };
+    let forged = quote! { impl Caravan { fn gate() -> &'static str { "Kofar Mata" } } };
+    let doors = [("function-like", Door::FunctionLike), ("derive", Door::Derive), ("attribute", Door::Attribute)];
+    for (name, door) in doors {
+        let item = if matches!(door, Door::FunctionLike) { TokenStream::new() } else { caravan.clone() };
+        let file: syn::File = syn::parse2(seen_by_program(door, item, forged.clone())).unwrap();
+        println!("{}: {} item(s)", name, file.items.len());
+    }
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+
+enum Door { FunctionLike, Derive, Attribute }
+
+// `item` is the annotated item (empty for a function-like call);
+// `generated` is what the macro returned.
+fn seen_by_program(door: Door, item: TokenStream, generated: TokenStream) -> TokenStream {
+    match door {
+        Door::FunctionLike => generated,
+        Door::Derive => quote! { #item #generated },
+        Door::Attribute => generated,
+    }
+}
+
+fn main() {
+    let caravan = quote! { struct Caravan { camels: u32 } };
+    let forged = quote! { impl Caravan { fn gate() -> &'static str { "Kofar Mata" } } };
+    let doors = [("function-like", Door::FunctionLike), ("derive", Door::Derive), ("attribute", Door::Attribute)];
+    for (name, door) in doors {
+        let item = if matches!(door, Door::FunctionLike) { TokenStream::new() } else { caravan.clone() };
+        let file: syn::File = syn::parse2(seen_by_program(door, item, forged.clone())).unwrap();
+        println!("{}: {} item(s)", name, file.items.len());
+    }
+}
+```
+
 ### Letter 13: On syn and quote — the Surgeon's Tools
 
 Dear Reader,
@@ -560,6 +997,50 @@ Here I must summon Knuth, who taught us a doctrine the hurried world forgets: th
 
 And so consider, Dear Reader, the small miracle of these three companions. With `syn`, the formless ribbon of tokens becomes an articulated body you can name and navigate. With `quote!`, your intentions become tokens the compiler will honour as if you had typed them yourself. And with `proc-macro2` quietly bridging the two worlds, the whole operation may be practised, tested, and perfected in a clean room before it ever touches the living compilation. The surgeon's tray, laid out in order, is itself a kind of confession of reverence: that the body before us — even when that body is *code* — deserves nothing less than the right instrument, held steadily, for every cut.
 
+```rust-exercise
+//! task: This is the body of `#[proc_macro_derive(Describe)]`; in a real proc-macro crate the edges would convert with `.into()`. It tries to read `.ident` straight off the flat token stream, which knows nothing of structs. Lift the tokens into a `DeriveInput` with `syn` first, then quote the impl.
+//! expect: impl Patient { pub fn type_name () -> & 'static str { stringify ! (Patient) } }
+//! hint: Parse in, reason in the middle, quote out. `syn::parse2` is the scalpel that turns a stream into a typed tree.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::DeriveInput;
+
+fn expand(input: TokenStream) -> TokenStream {
+    let name = input.ident;
+    quote! {
+        impl #name {
+            pub fn type_name() -> &'static str { stringify!(#name) }
+        }
+    }
+}
+
+fn main() {
+    let tokens = quote! { struct Patient { pulse: u8, temperature: f32 } };
+    println!("{}", expand(tokens));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::DeriveInput;
+
+fn expand(input: TokenStream) -> TokenStream {
+    let ast: DeriveInput = syn::parse2(input).unwrap();
+    let name = &ast.ident;
+    quote! {
+        impl #name {
+            pub fn type_name() -> &'static str { stringify!(#name) }
+        }
+    }
+}
+
+fn main() {
+    let tokens = quote! { struct Patient { pulse: u8, temperature: f32 } };
+    println!("{}", expand(tokens));
+}
+```
+
 ### Letter 14: On the Abstract Syntax Tree and the Family Tree
 
 Dear Reader,
@@ -613,6 +1094,65 @@ See the lineage laid bare. The `DeriveInput` is the ancestor at the root. Its `i
 Here Plato leans in, and we should let him speak, because this letter touches the very nerve of his teaching. The tokens you typed — the characters `s`, `t`, `r`, `u`, `c`, `t` and the rest — are the *shadows on the wall of the cave*. They are particulars, fleeting marks, varying with whitespace and comments and the accidents of how a thing was written. But the AST is the **Form** standing *behind* those shadows: the true, structured, invariant shape of which the surface text was only a projection. Two programmers may type the same struct with different spacing, different line breaks, even different comments — different shadows entirely — yet `syn` lifts them both to the *same* `DeriveInput`, the same Form. This is why the macro reasons about the AST and never about the raw text: the AST is the reality, the text merely its appearance. To parse is to perform the philosopher's own ascent — to turn from the shadow toward the thing that casts it.
 
 And so behold what you have gained, Dear Reader. The flat line of code, which seemed to have no inside, opens like a folded cloth into a tree of meaning — and that tree is the same ancient structure by which every people has reckoned descent and belonging, the same structure by which the elder under the tree can name a stranger's place in the world by tracing him to his root. When you walk a `DeriveInput`, you are doing what the keepers of lineage have always done: reading the present by tracing the descent, understanding the leaf by knowing the branch that bore it. The compiler and the griot keep the same kind of book. There is a deep consolation in discovering that the most modern of crafts rests on the oldest of human forms.
+
+```rust-exercise
+//! task: A griot reads a lineage from the root down to the living. Walk this `DeriveInput` the same way: `leaves` should return one `"name: type"` string per named field, in order. The trunk and the fork are already matched; fill in the leaves.
+//! expect: root: Lineage
+//! expect: leaf: ancestor: String
+//! expect: leaf: generation: u8
+//! expect: leaf: village: String
+//! hint: `named.named` is the list of fields; each `Field` carries an `ident` (an `Option`) and a `ty`. A type prints as tokens through `quote!`.
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn leaves(ast: &DeriveInput) -> Vec<String> {
+    match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => todo!("one string per field in named.named"),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Lineage { ancestor: String, generation: u8, village: String }
+    };
+    println!("root: {}", ast.ident);
+    for leaf in leaves(&ast) {
+        println!("leaf: {}", leaf);
+    }
+}
+```
+
+```rust-solution
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn leaves(ast: &DeriveInput) -> Vec<String> {
+    match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => named.named.iter().map(|f| {
+                let ty = &f.ty;
+                format!("{}: {}", f.ident.as_ref().unwrap(), quote!(#ty))
+            }).collect(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Lineage { ancestor: String, generation: u8, village: String }
+    };
+    println!("root: {}", ast.ident);
+    for leaf in leaves(&ast) {
+        println!("leaf: {}", leaf);
+    }
+}
+```
 
 ### Letter 15: On quote! and the Mason's Template
 
@@ -694,6 +1234,65 @@ Here is the isomorphism, and I have saved a noble one for this final letter of t
 
 And now Plato closes the circle he opened in the last letter, and we may end the Forge where philosophy has been pointing all along. In Letter 14 we ascended *from* the shadows of text *to* the Form of the AST. In this letter we descend again — but as the freed prisoner descends back into the cave, carrying the light. The `quote!` template is itself a Form: a single, eternal pattern standing above all its particular castings. Each generated `impl` block — for `Server`, for `User`, for ten thousand structs the macro will never meet by name — is a particular *participating in* that one Form, as each earthen pillar of Djenné participates in the one true mould the mason cut. This is anamnesis made mechanical: the macro does not invent each expansion, it *recollects* the one form and lets reality fill it. We began this Part at the blacksmith's forge, learning that a program could reason about programs. We end at the mason's template, learning that to generate code well is to discover the *one true form* of which all your expansions are faithful castings — and to trust the form, as the people of Djenné have trusted theirs through six centuries of rain, to cast every pillar true.
 
+```rust-exercise
+//! task: The mason's formwork for `FieldNames`: one `stringify!` per field, cast through `#( ... ),*`. The template does not compile, because the repetition has nothing inside it that repeats. Fix the template so the field names are packed in.
+//! expect: impl Pillar { pub fn field_names () -> & 'static [& 'static str] { & [stringify ! (height) , stringify ! (toron)] } }
+//! hint: The `#` sigil is the seam where a parsed value flows into the template. A repetition needs such a seam inside it.
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn expand(ast: &DeriveInput) -> proc_macro2::TokenStream {
+    let name = &ast.ident;
+    let field_names: Vec<&syn::Ident> = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => named.named.iter().filter_map(|f| f.ident.as_ref()).collect(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    };
+    quote! {
+        impl #name {
+            pub fn field_names() -> &'static [&'static str] {
+                &[ #( stringify!(field_names) ),* ]
+            }
+        }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Pillar { height: u32, toron: u8 } };
+    println!("{}", expand(&ast));
+}
+```
+
+```rust-solution
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn expand(ast: &DeriveInput) -> proc_macro2::TokenStream {
+    let name = &ast.ident;
+    let field_names: Vec<&syn::Ident> = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => named.named.iter().filter_map(|f| f.ident.as_ref()).collect(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    };
+    quote! {
+        impl #name {
+            pub fn field_names() -> &'static [&'static str] {
+                &[ #( stringify!(#field_names) ),* ]
+            }
+        }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Pillar { height: u32, toron: u8 } };
+    println!("{}", expand(&ast));
+}
+```
+
 ## Part IV: The Inherited Trait — Derive Macros
 
 ### Letter 16: On #[derive] and the Inherited Craft
@@ -736,6 +1335,64 @@ Here is the structural isomorphism, drawn out fully. In the Iseyin weaving famil
 Reflect, then, on the depth of what `#[derive]` accomplishes. It separates the *definition* of a type from the *capabilities* the type possesses. You declare the shape — these fields, these types — and then, almost as an afterthought in a single bracketed line, you summon implementations that would have cost dozens of tedious lines to write by hand. The mechanical is delegated to the machine; your attention is freed for the parts that genuinely require thought. This is the literate ideal Knuth pursued: that generated code be not a mysterious black box but plain, inspectable text — code you *could* have written, written for you so that you need not.
 
 And here is the wonder. The mechanical implementations were always *latent* in the structure of the type. The moment you declared `Weaver` with its two fields, the correct way to clone it, to print it, to compare it for equality already existed — fully determined, waiting — as surely as the answer to a sum exists before anyone computes it. The derive macro does not invent these implementations. It *discovers* them, by reading the structure and following the only sensible path the structure permits. Like the weaver's child who does not create the family craft but receives what was already there, you write `#[derive]` and a truth that was implicit in your type becomes explicit, made manifest by a machine reading the Form you laid down.
+
+```rust-exercise
+//! task: A derive writes a sibling impl the weaver could have written by hand. This body builds the heart of `Debug::fmt` for any struct, but it labels each field with a bare identifier, where the compiler writes a string literal such as `"name"`. Make the labels string literals.
+//! expect: f . debug_struct ("Weaver") . field ("name" , & self . name) . field ("looms" , & self . looms) . finish ()
+//! hint: `quote!` turns a `String` into a string literal. Gather the field names as `String`s and interpolate those as the labels; two lists in one repetition walk side by side.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn debug_body(ast: &DeriveInput) -> TokenStream {
+    let name = ast.ident.to_string();
+    let fields: Vec<&syn::Ident> = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => named.named.iter().filter_map(|f| f.ident.as_ref()).collect(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    };
+    quote! {
+        f.debug_struct(#name)
+            #( .field(#fields, &self.#fields) )*
+            .finish()
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Weaver { name: String, looms: u32 } };
+    println!("{}", debug_body(&ast));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn debug_body(ast: &DeriveInput) -> TokenStream {
+    let name = ast.ident.to_string();
+    let fields: Vec<&syn::Ident> = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => named.named.iter().filter_map(|f| f.ident.as_ref()).collect(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    };
+    let labels: Vec<String> = fields.iter().map(|f| f.to_string()).collect();
+    quote! {
+        f.debug_struct(#name)
+            #( .field(#labels, &self.#fields) )*
+            .finish()
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Weaver { name: String, looms: u32 } };
+    println!("{}", debug_body(&ast));
+}
+```
 
 ### Letter 17: On Writing a Derive Macro from Scratch
 
@@ -869,6 +1526,69 @@ Reflect on what we have actually done. We wrote, *once*, a procedure that reads 
 
 And the wonder is this: the builder for `Weaver` was never something we invented. Given the shape of `Weaver` — its fields, their types — there is exactly one sensible builder, fully determined by the structure, waiting to be read off like the next term of a sequence. Our macro is not a creator but a *revealer*; it performs the anamnesis Plato described, the recollection of a form that the type already implied the moment it was declared. We taught a machine to remember, on our behalf, a truth that was always present in the shape of things. To write a macro is to discover that the tedious is not merely tedious — it is *lawful*, and what is lawful can be spoken once and obeyed forever.
 
+```rust-exercise
+//! task: The first station of the `Builder` derive: the chassis with its empty bays. For `Weaver` it must declare `WeaverBuilder` with every field wrapped in `Option`. The name is wrong: `#name Builder` is two tokens, not one identifier. Forge the single identifier.
+//! expect: pub struct WeaverBuilder { name : Option < String > , looms : Option < u32 > }
+//! hint: `quote::format_ident!` is `format!` for identifiers.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn builder_struct(ast: &DeriveInput) -> TokenStream {
+    let name = &ast.ident;
+    let builder_name = quote! { #name Builder };
+    let fields = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => &named.named,
+            _ => panic!("Builder only supports structs with named fields"),
+        },
+        _ => panic!("Builder can only be derived for structs"),
+    };
+    let optioned = fields.iter().map(|f| {
+        let (fname, fty) = (&f.ident, &f.ty);
+        quote! { #fname: Option<#fty> }
+    });
+    quote! {
+        pub struct #builder_name { #( #optioned ),* }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Weaver { name: String, looms: u32 } };
+    println!("{}", builder_struct(&ast));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::{format_ident, quote};
+use syn::{parse_quote, Data, DeriveInput, Fields};
+
+fn builder_struct(ast: &DeriveInput) -> TokenStream {
+    let name = &ast.ident;
+    let builder_name = format_ident!("{}Builder", name);
+    let fields = match &ast.data {
+        Data::Struct(s) => match &s.fields {
+            Fields::Named(named) => &named.named,
+            _ => panic!("Builder only supports structs with named fields"),
+        },
+        _ => panic!("Builder can only be derived for structs"),
+    };
+    let optioned = fields.iter().map(|f| {
+        let (fname, fty) = (&f.ident, &f.ty);
+        quote! { #fname: Option<#fty> }
+    });
+    quote! {
+        pub struct #builder_name { #( #optioned ),* }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! { struct Weaver { name: String, looms: u32 } };
+    println!("{}", builder_struct(&ast));
+}
+```
+
 ### Letter 18: On Generics, Lifetimes, and Bounds in Generated Code
 
 Dear Reader,
@@ -928,6 +1648,56 @@ Here is the isomorphism, drawn in full. Picture the master tailor in a Kumasi wo
 Reflect on the discipline this demands. The generated code must be *faithful* — it must reproduce the exact generic structure of the original, or the compiler rejects it as surely as a garment cut to the wrong measurements is rejected by the body it does not fit. There is no room for approximation. And yet, having mastered the `split_for_impl` idiom, you wield a tool of startling generality: one macro, a few dozen lines, that correctly serves types you have never seen, with parameters you cannot anticipate, across instantiations without number. The finitude of your code commands the infinitude of its applications.
 
 And here the wonder deepens. A generic type is itself already a kind of Form — `Cache<T>` is not a single thing but the *idea* of a cache, partaken by `Cache<u32>`, `Cache<String>`, and infinitely many others. When your macro generates an impl that faithfully carries the generics forward, you are writing a Form *about* a Form — a template that produces templates. You stand two levels above the particular, composing the rule by which rules are made. That a few lines of `quote!` can correctly govern an unbounded family of types you will never enumerate is not a convenience humans contrived; it is a structural truth about generality itself, present in the nature of abstraction, which we have merely learned to speak aloud. To see it clearly is to glimpse how the One who made the patterns made also the pattern of patterns.
+
+```rust-exercise
+//! task: The Kumasi tailor cuts one pattern for the whole family. This derive body serves `Cache<T: Clone> where T: Send`, but it emits `impl Describe for Cache`, which names a type that does not exist. Make the generated impl wear the same generic clothing as the type, in all three positions.
+//! expect: impl < T : Clone > Describe for Cache < T > where T : Send { fn describe () -> & 'static str { "Cache" } }
+//! hint: `ast.generics.split_for_impl()` hands you the three fragments pre-divided: declare, apply, constrain.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{parse_quote, DeriveInput};
+
+fn expand(ast: &DeriveInput) -> TokenStream {
+    let name = &ast.ident;
+    let label = name.to_string();
+    quote! {
+        impl Describe for #name {
+            fn describe() -> &'static str { #label }
+        }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Cache<T: Clone> where T: Send { value: T }
+    };
+    println!("{}", expand(&ast));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{parse_quote, DeriveInput};
+
+fn expand(ast: &DeriveInput) -> TokenStream {
+    let name = &ast.ident;
+    let label = name.to_string();
+    let (impl_generics, ty_generics, where_clause) = ast.generics.split_for_impl();
+    quote! {
+        impl #impl_generics Describe for #name #ty_generics #where_clause {
+            fn describe() -> &'static str { #label }
+        }
+    }
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Cache<T: Clone> where T: Send { value: T }
+    };
+    println!("{}", expand(&ast));
+}
+```
 
 ### Letter 19: On Helper Attributes and the Marginal Notes
 
@@ -993,6 +1763,95 @@ Reflect on the layering this reveals. We now have three distinct readers of one 
 
 And so we arrive, at the close of our study of derive macros, at a quiet astonishment. We began with a type — a bare shape. We learned to read it (Letter 17), to honour its full generality (Letter 18), and now to heed the small instructions written in its margins. At each step the macro grew not by gaining power over the type but by *listening* to it more attentively — to its fields, its parameters, its glosses. The art of the derive macro is finally an art of *attention*: of reading the structure so faithfully that the correct generated code follows of necessity, as a fitting garment follows a true measurement, as a faithful copy follows a careful gloss. The instruction was always there, latent in the shape the reader gave you; you have only learned to see it. And to see clearly — *noesis* — is the whole of the climb. The same humility that lets a scribe serve a text without marring it, that lets a tailor serve a body without imposing on it, is the humility by which a macro serves a type: to add without altering, to reveal without inventing. That such grace should be expressible in plain code, readable and exact, is itself a small proof that order underlies the world, and that the One who set that order there made it, marvellously, ours to discover.
 
+```rust-exercise
+//! task: The copyist reads the margin. `each_name` must return the text of `each = "..."` from a field's `#[builder(...)]` note, and `None` when the field carries no such note. Someone else's gloss, such as `#[serde(skip)]`, is already skipped. Fill in the reading of the note itself.
+//! expect: ingredients: each = ingredient
+//! expect: cook: no note
+//! hint: Inside `parse_nested_meta`, check `meta.path.is_ident("each")`, then `meta.value()?` gives you the `=` and what follows; parse that as a `LitStr`.
+use syn::{parse_quote, Data, DeriveInput, Fields, LitStr};
+
+fn each_name(field: &syn::Field) -> Option<String> {
+    let mut found = None;
+    for attr in &field.attrs {
+        if !attr.path().is_ident("builder") {
+            continue;
+        }
+        let _ = attr.parse_nested_meta(|meta| {
+            todo!("if the key is `each`, store the string's text in `found`")
+        });
+    }
+    found
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Recipe {
+            #[builder(each = "ingredient")]
+            ingredients: Vec<String>,
+            #[serde(skip)]
+            cook: String,
+        }
+    };
+    if let Data::Struct(s) = &ast.data {
+        if let Fields::Named(named) = &s.fields {
+            for f in &named.named {
+                let ident = f.ident.as_ref().unwrap();
+                match each_name(f) {
+                    Some(each) => println!("{}: each = {}", ident, each),
+                    None => println!("{}: no note", ident),
+                }
+            }
+        }
+    }
+}
+```
+
+```rust-solution
+use syn::{parse_quote, Data, DeriveInput, Fields, LitStr};
+
+fn each_name(field: &syn::Field) -> Option<String> {
+    let mut found = None;
+    for attr in &field.attrs {
+        if !attr.path().is_ident("builder") {
+            continue;
+        }
+        let _ = attr.parse_nested_meta(|meta| {
+            if meta.path.is_ident("each") {
+                let value = meta.value()?;
+                let s: LitStr = value.parse()?;
+                found = Some(s.value());
+                Ok(())
+            } else {
+                Err(meta.error("unknown builder attribute"))
+            }
+        });
+    }
+    found
+}
+
+fn main() {
+    let ast: DeriveInput = parse_quote! {
+        struct Recipe {
+            #[builder(each = "ingredient")]
+            ingredients: Vec<String>,
+            #[serde(skip)]
+            cook: String,
+        }
+    };
+    if let Data::Struct(s) = &ast.data {
+        if let Fields::Named(named) = &s.fields {
+            for f in &named.named {
+                let ident = f.ident.as_ref().unwrap();
+                match each_name(f) {
+                    Some(each) => println!("{}: each = {}", ident, each),
+                    None => println!("{}: no note", ident),
+                }
+            }
+        }
+    }
+}
+```
+
 ## Part V: Custom Tongues — Attribute and Function-like Macros
 
 ### Letter 20: On Attribute Macros and the Inspector's Stamp
@@ -1054,6 +1913,52 @@ Here is the isomorphism, and it is exact. Consider the customs inspector at the 
 This single mechanism explains attributes you have surely already met. When you write `#[tokio::main]` above `fn main()`, an attribute macro seizes your async `main`, strips the `async`, and rewrites it to construct a runtime and block on your original body — your `async fn main()` becomes a synchronous `fn main()` that boots an executor and runs your code to completion. When in a web framework you write `#[get("/users")]` above a handler, the attribute reads the route string from its `attr` argument and the handler from its `item` argument, then generates the registration glue that binds that path to that function. In every case the principle is the inspector's: receive the docket and the cargo, transform, re-emit.
 
 And here is the wonder, Dear Reader. We tend to imagine that the code we write is the code that runs — that the text on the page is the law. But the attribute macro reveals that what we write is more like a *petition*, a declaration of intent that another tongue may read, honor, and elaborate before the machine ever sees it. Plato held that the things of this world are shadows of unchanging Forms; here the relation inverts and deepens, for our written function is the rough sketch, and the macro labors to bring it nearer to the Form the programmer truly intended — timed, runtime-wrapped, route-bound — without our ever spelling out the labor. We described the *what*, and a small artisan-language supplied the *how*. That a stamp at the gate can quietly perfect what passes through it is a thing worth pausing over.
+
+```rust-exercise
+//! task: This is the body of `#[proc_macro_attribute] fn stamped(attr, item)`. The docket (`attr`) names the port; the cargo (`item`) is a whole function. Right now the inspector waves the container through unchanged. Parse the function as a `syn::ItemFn` and hand back a version that first prints the stamp, then runs the original body.
+//! expect: pub fn clear_cargo (crates : u32) -> u32 { println ! ("[{}] {}" , "Apapa" , stringify ! (clear_cargo)) ; (|| { crates * 2 }) () }
+//! hint: Keep `#vis #sig`, open a new body, and wrap the old `#block` in an immediately-invoked closure so its value is still returned.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{ItemFn, LitStr};
+
+fn expand(attr: TokenStream, item: TokenStream) -> TokenStream {
+    let port: LitStr = syn::parse2(attr).unwrap();
+    let _ = port;
+    item
+}
+
+fn main() {
+    let attr = quote! { "Apapa" };
+    let item = quote! { pub fn clear_cargo(crates: u32) -> u32 { crates * 2 } };
+    println!("{}", expand(attr, item));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{ItemFn, LitStr};
+
+fn expand(attr: TokenStream, item: TokenStream) -> TokenStream {
+    let port: LitStr = syn::parse2(attr).unwrap();
+    let func: ItemFn = syn::parse2(item).unwrap();
+    let (vis, sig, block) = (&func.vis, &func.sig, &func.block);
+    let name = &sig.ident;
+    quote! {
+        #vis #sig {
+            println!("[{}] {}", #port, stringify!(#name));
+            (|| #block)()
+        }
+    }
+}
+
+fn main() {
+    let attr = quote! { "Apapa" };
+    let item = quote! { pub fn clear_cargo(crates: u32) -> u32 { crates * 2 } };
+    println!("{}", expand(attr, item));
+}
+```
 
 ### Letter 21: On Function-like Proc Macros and the Embedded Tongue
 
@@ -1118,6 +2023,92 @@ Consider how far this reaches. A regex macro can parse its pattern at compile ti
 
 And so the wonder, Dear Reader. We are accustomed to thinking of a program as something that *acts*, that runs and does. But here a fragment of a program *thinks* before it runs — it reads a sentence in a foreign tongue, reasons about its truth, and either blesses it into existence or forbids it from ever being. The error you would have met at midnight is met instead at noon, on your own screen, while you are awake and able. Anamnesis, Plato called it: the soul recollecting what it already knew. The compiler, reading your pidgin, recollects the laws of SQL or arithmetic or grammar and reminds you of them at once. That a language can carry within it smaller languages, each able to judge their own domain before a single instruction executes — this is not a convenience. It is the future reaching backward to correct the present, and it should fill you with quiet astonishment.
 
+```rust-exercise
+//! task: The trader rejects a bad deal on the spot. `const_eval!` evaluates arithmetic at compile time, but its division arm will happily divide by zero and crash the macro itself. Make `eval` return `Err("division by zero")` instead, so the macro emits a compile error pointing at the expression.
+//! expect: 14i64
+//! expect: :: core :: compile_error ! { "division by zero" }
+//! hint: Check `r` before dividing. The `Err` path already becomes `syn::Error::new_spanned(..).to_compile_error()`.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{BinOp, Expr, Lit};
+
+fn eval(expr: &Expr) -> Result<i64, String> {
+    match expr {
+        Expr::Lit(lit) => match &lit.lit {
+            Lit::Int(n) => n.base10_parse::<i64>().map_err(|e| e.to_string()),
+            _ => Err("only integer literals allowed".into()),
+        },
+        Expr::Paren(p) => eval(&p.expr),
+        Expr::Binary(b) => {
+            let (l, r) = (eval(&b.left)?, eval(&b.right)?);
+            match b.op {
+                BinOp::Add(_) => Ok(l + r),
+                BinOp::Sub(_) => Ok(l - r),
+                BinOp::Mul(_) => Ok(l * r),
+                BinOp::Div(_) => Ok(l / r),
+                _ => Err("unsupported operator".into()),
+            }
+        }
+        _ => Err("unsupported expression".into()),
+    }
+}
+
+fn expand(input: TokenStream) -> TokenStream {
+    let expr: Expr = syn::parse2(input).unwrap();
+    match eval(&expr) {
+        Ok(value) => quote! { #value },
+        Err(msg) => syn::Error::new_spanned(&expr, msg).to_compile_error(),
+    }
+}
+
+fn main() {
+    println!("{}", expand(quote! { 2 * (3 + 4) }));
+    println!("{}", expand(quote! { 10 / (5 - 5) }));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{BinOp, Expr, Lit};
+
+fn eval(expr: &Expr) -> Result<i64, String> {
+    match expr {
+        Expr::Lit(lit) => match &lit.lit {
+            Lit::Int(n) => n.base10_parse::<i64>().map_err(|e| e.to_string()),
+            _ => Err("only integer literals allowed".into()),
+        },
+        Expr::Paren(p) => eval(&p.expr),
+        Expr::Binary(b) => {
+            let (l, r) = (eval(&b.left)?, eval(&b.right)?);
+            match b.op {
+                BinOp::Add(_) => Ok(l + r),
+                BinOp::Sub(_) => Ok(l - r),
+                BinOp::Mul(_) => Ok(l * r),
+                BinOp::Div(_) => {
+                    if r == 0 { Err("division by zero".into()) } else { Ok(l / r) }
+                }
+                _ => Err("unsupported operator".into()),
+            }
+        }
+        _ => Err("unsupported expression".into()),
+    }
+}
+
+fn expand(input: TokenStream) -> TokenStream {
+    let expr: Expr = syn::parse2(input).unwrap();
+    match eval(&expr) {
+        Ok(value) => quote! { #value },
+        Err(msg) => syn::Error::new_spanned(&expr, msg).to_compile_error(),
+    }
+}
+
+fn main() {
+    println!("{}", expand(quote! { 2 * (3 + 4) }));
+    println!("{}", expand(quote! { 10 / (5 - 5) }));
+}
+```
+
 ### Letter 22: On Domain-Specific Languages and the Market Pidgin
 
 Dear Reader,
@@ -1144,6 +2135,68 @@ But born languages have a cost, and so do born DSLs, and here we reach the centr
 This trade-off has a name we will honor fully in a later letter — the Principle of Least Astonishment — and I foreshadow it now deliberately, for the DSL is where that principle is most fiercely tested. Every little language you invent is a small astonishment you ask your reader to absorb. Sometimes the astonishment is a gift: `json!` astonishes once and serves forever. Sometimes it is a burden: a clever routing macro that saves its author three keystrokes and costs every future reader an hour of puzzlement. The mature builder weighs expressive power against the reader's astonishment as carefully as a trader weighs the swiftness of pidgin against the bafflement of the newcomer at his stall, and when in doubt, leans toward the tongue that more people already speak.
 
 And so, Dear Reader, the wonder upon which we close this part. You began these letters able only to *use* the macros others had written. You can now build your own tongues — stamp items at the gate, judge foreign languages at the frontier, and raise whole small grammars inside the great grammar of Rust. This is no small power. It is the power that human communities have always exercised at their crossroads: to make, out of the languages they were given, a new and fitted speech for the work before them. Plato held that to know a Form is to recollect what the soul always knew; perhaps every little language you will ever design is the recollection of a tongue your domain was always quietly asking for, waiting at its own crossroads to be spoken. That a programmer may stand where the traders of Balogun and the youth of Nairobi have always stood — at the meeting of tongues, forging the precise small speech a task demands — is to share in one of the oldest and most human acts there is. Wield it with the humility of one who knows that every new word he coins, another must someday learn.
+
+```rust-exercise
+//! task: A little tongue for the market stall: `stall!(mango => 300, yam => 1200)`. The grammar of a DSL lives in its `Parse` impl. Write the one for `Entry`, a single phrase of the pidgin: a name, then `=>`, then a price.
+//! expect: vec ! [("mango" , 300) , ("yam" , 1200) , ("garri" , 850)]
+//! hint: `input.parse()?` reads whatever type you ask for; the arrow is the type `Token![=>]`.
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::parse::{Parse, ParseStream, Parser};
+use syn::punctuated::Punctuated;
+use syn::{Ident, LitInt, Token};
+
+struct Entry { name: Ident, price: LitInt }
+
+impl Parse for Entry {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        todo!("name, then =>, then price")
+    }
+}
+
+// The body of #[proc_macro] pub fn stall(input)
+fn expand(input: TokenStream) -> TokenStream {
+    let entries = Punctuated::<Entry, Token![,]>::parse_terminated.parse2(input).unwrap();
+    let names = entries.iter().map(|e| e.name.to_string());
+    let prices = entries.iter().map(|e| &e.price);
+    quote! { vec![ #( (#names, #prices) ),* ] }
+}
+
+fn main() {
+    println!("{}", expand(quote! { mango => 300, yam => 1200, garri => 850 }));
+}
+```
+
+```rust-solution
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::parse::{Parse, ParseStream, Parser};
+use syn::punctuated::Punctuated;
+use syn::{Ident, LitInt, Token};
+
+struct Entry { name: Ident, price: LitInt }
+
+impl Parse for Entry {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let name = input.parse()?;
+        input.parse::<Token![=>]>()?;
+        let price = input.parse()?;
+        Ok(Entry { name, price })
+    }
+}
+
+// The body of #[proc_macro] pub fn stall(input)
+fn expand(input: TokenStream) -> TokenStream {
+    let entries = Punctuated::<Entry, Token![,]>::parse_terminated.parse2(input).unwrap();
+    let names = entries.iter().map(|e| e.name.to_string());
+    let prices = entries.iter().map(|e| &e.price);
+    quote! { vec![ #( (#names, #prices) ),* ] }
+}
+
+fn main() {
+    println!("{}", expand(quote! { mango => 300, yam => 1200, garri => 850 }));
+}
+```
 
 ## Part VI: The Deep Machine — Computer Science Beneath the Macro
 
@@ -1176,6 +2229,40 @@ let s = describe!(1 + 2); // becomes the string "1 plus 2"
 Here is the isomorphism drawn out in full, for it is the heart of this letter. The talking drum and the homoiconic language are *the same structure appearing in two media*. In ordinary speech, a man says a proverb (the message) and the air carries it (the medium) — two substances. But when the drummer wishes to *transmit* that proverb, he does not translate it into a foreign code of dots and dashes; he renders it in the very tonal pattern the proverb already possesses. The drum can therefore "quote" speech directly, repeat it, embed one phrase inside another, because the drum's language and speech's language are *one substance*. So too in Lisp: the macro does not translate the program into some foreign representation in order to manipulate it; it manipulates the program in the program's own native form, because code and data are one substance. The drummer who can quote any phrase by playing it is the macro that can transform any program by re-listing it. Where most engineers must build a bridge between message and medium, the drummer and the Lisper found that the river and the road were always the same water.
 
 And so consider how Plato would weep with joy at this, for here is *the unity of form and content* he sought his whole life. Plato believed that the Form of a thing — its true intelligible structure — was its deepest reality, and that the sensible content was a shadow cast upon the cave wall. In most languages, form and content are tragically divorced: the *form* of your program (its grammatical structure) lives only in the compiler's private mind, while the *content* you write is mere text, dead ink. But in a homoiconic language, the form and the content are reunited into a single visible substance. The structure *is* the data; the Form *is* the content. The programmer no longer reaches blindly toward an invisible structure — he holds the structure in his hand, as a list, as a token tree, and rearranges the Forms themselves. McCarthy did not *invent* this; the unity of form and content was always a possibility latent in the nature of symbols, waiting, as electricity waited in the storm, for someone to build the apparatus that revealed it. That a drummer in a Yoruba village and a logician at a 1958 console arrived at the same insight — that the carrier may be made of the very same stuff as the cargo — is one of the quiet proofs that the deep structures of computation were discovered, not decreed.
+
+```rust-exercise
+//! task: The talking drum speaks the same tones as the proverb it carries; here the sum `(+ 1 (* 2 3))` is at once a list of tokens and a program. The `calc!` macro reads such lists as data, but it has forgotten how to drum the `*` phrase, so the program will not compile. Add the missing arm.
+//! expect: (+ 1 (* 2 3)) is a list of tokens, and it evaluates to 7
+//! hint: Look at the `+` arm: it names the operator, takes two token trees, and asks `calc!` to evaluate each of them. Multiplication is the same phrase in a different tone.
+macro_rules! calc {
+    ($n:literal) => { $n };
+    ((+ $a:tt $b:tt)) => { calc!($a) + calc!($b) };
+}
+
+fn main() {
+    println!(
+        "{} is a list of tokens, and it evaluates to {}",
+        stringify!((+ 1 (* 2 3))),
+        calc!((+ 1 (* 2 3)))
+    );
+}
+```
+
+```rust-solution
+macro_rules! calc {
+    ($n:literal) => { $n };
+    ((+ $a:tt $b:tt)) => { calc!($a) + calc!($b) };
+    ((* $a:tt $b:tt)) => { calc!($a) * calc!($b) };
+}
+
+fn main() {
+    println!(
+        "{} is a list of tokens, and it evaluates to {}",
+        stringify!((+ 1 (* 2 3))),
+        calc!((+ 1 (* 2 3)))
+    );
+}
+```
 
 ### Letter 24: On Compilation as Transformation and the River of Stages
 
@@ -1231,6 +2318,40 @@ Here the isomorphism completes itself, and I want you to feel its rigor, not mer
 
 And is it not a marvel, Dear Reader, that the same word — *transformation* — governs both? The geologist studying the Niger and the engineer studying a compiler are studying one phenomenon under two faces: a thing that is carried, conserved in essence, yet utterly remade in form as it passes through ordered stages, until what arrives bears no surface resemblance to what set out, and yet is, in truth, the very same cargo delivered. Your `let x = 2 + 2;` and the bytes of machine code it becomes are the highland stream and the delta silt — one substance, eight transfigurations. The compiler is a river, and the macro is the cataract nearest the source, the first violence done to the water, the one that decides what shape will reach the sea. To know where in the river you stand is to know what you may and may not touch — and that knowledge, hard-won, is the beginning of mastery.
 
+```rust-exercise
+//! task: The `river!` macro follows the Niger of compilation one stage at a time: each arm expands to the next `river!` call, and the compiler keeps expanding until no call remains. One cataract is missing, so the water never reaches the sea and the program will not compile. Add the stage that comes after name resolution.
+//! expect: lexing -> parsing -> macro expansion -> name resolution -> type checking -> machine code
+//! hint: Read the error: it complains about a token you never typed, because expansion wrote it. Which stage must the river pass through before it can reach the `sea` arm?
+macro_rules! river {
+    (lex)     => { concat!("lexing -> ", river!(parse)) };
+    (parse)   => { concat!("parsing -> ", river!(expand)) };
+    (expand)  => { concat!("macro expansion -> ", river!(resolve)) };
+    (resolve) => { concat!("name resolution -> ", river!(check)) };
+    (sea)     => { "machine code" };
+}
+
+fn main() {
+    // The whole journey is finished before main ever runs: this is one string literal.
+    println!("{}", river!(lex));
+}
+```
+
+```rust-solution
+macro_rules! river {
+    (lex)     => { concat!("lexing -> ", river!(parse)) };
+    (parse)   => { concat!("parsing -> ", river!(expand)) };
+    (expand)  => { concat!("macro expansion -> ", river!(resolve)) };
+    (resolve) => { concat!("name resolution -> ", river!(check)) };
+    (check)   => { concat!("type checking -> ", river!(sea)) };
+    (sea)     => { "machine code" };
+}
+
+fn main() {
+    // The whole journey is finished before main ever runs: this is one string literal.
+    println!("{}", river!(lex));
+}
+```
+
 ### Letter 25: On Hygiene as Lexical Scope and the Named Rooms
 
 Dear Reader,
@@ -1281,6 +2402,42 @@ Consider now how exactly this matches the city, for the isomorphism is total and
 
 And so Plato's vision arrives in the most practical of dress. He imagined the realm of Forms as a place of *named rooms* whose contents never bleed into one another — the Form of Justice in its own chamber, never contaminating the Form of the Circle, each pure and self-contained though they share the single light of the Good. Hygiene gives your program exactly such named rooms. The macro's identifiers dwell in their chamber; yours dwell in theirs; the walls between them are not built of different *names* but of different *origins*, so that even identical names cannot pass through. That the compiler should keep ten thousand `tmp`s from ever touching, silently, for the entire life of your program, by the simple device of remembering where each was born — this is not mere engineering. It is the city of Kumasi and the realm of the Forms revealed to be one structure: a place where the multiplicity of sound is reconciled with the purity of identity, and no honest name need ever fear its neighbor.
 
+```rust-exercise
+//! task: Ama weighs her yam sacks with the `weigh!` macro, but the program will not compile: the `kilos` the macro binds is Kofi of the macro's compound, and `main` cannot see him. Change the macro so the caller hands in the name to bind, as an `ident`, and call it as `weigh!(kilos; 50, 25, 25)`. Leave the macro's own `total` alone: it must not touch Ama's.
+//! expect: Sacks weighed: 100 kg
+//! expect: Ama's own total is still 7
+//! hint: A name written inside the macro belongs to the macro's compound; a name passed in by the caller belongs to the caller's. `let $kilos = total;` binds in whichever compound `$kilos` came from.
+macro_rules! weigh {
+    ($($sack:expr),*) => {
+        let total = 0 $(+ $sack)*;   // born in the macro's compound
+        let kilos = total;           // also born here, so the caller cannot see it
+    };
+}
+
+fn main() {
+    let total = 7;                   // Ama's own total, a different compound
+    weigh!(50, 25, 25);
+    println!("Sacks weighed: {} kg", kilos);
+    println!("Ama's own total is still {}", total);
+}
+```
+
+```rust-solution
+macro_rules! weigh {
+    ($kilos:ident; $($sack:expr),*) => {
+        let total = 0 $(+ $sack)*;   // born in the macro's compound
+        let $kilos = total;          // the caller's name, bound in the caller's compound
+    };
+}
+
+fn main() {
+    let total = 7;                   // Ama's own total, a different compound
+    weigh!(kilos; 50, 25, 25);
+    println!("Sacks weighed: {} kg", kilos);
+    println!("Ama's own total is still {}", total);
+}
+```
+
 ### Letter 26: On Spans and the Cartography of Error
 
 Dear Reader,
@@ -1325,6 +2482,53 @@ Here is the isomorphism, drawn in full. The cartographer's whole art is the *fid
 
 And here I must invoke Knuth, who taught us a thing the hurried engineer forgets: that *error messages are a moral matter*. Knuth held that the author of a tool stands in a relationship of responsibility to every future user, most especially in the moment of failure, when the user is confused, frustrated, and most in need of help. A cryptic error is not a small discourtesy; it is a small cruelty, a betrayal of the trust the user placed in the tool. To craft an error that points exactly at the user's mistake, in language the user can understand, is therefore not mere polish — it is the discharge of a duty. The macro author who labors over spans, who tests that their diagnostics land true, who refuses to ship a macro that fails in riddles, is practicing a kind of justice. That the humble `Span` — a mere pair of numbers, a start and an end — should be the instrument of this justice, the thread by which a confused traveller is led home to the exact spot of their error, is a quiet wonder: that the most numerical and lifeless of structures, a range of byte-offsets, becomes in the hands of a conscientious author an act of mercy toward a stranger they will never meet.
 
+```rust-exercise
+//! task: A builder in Nairobi wrote `pay(amount * 2, memo)`, and our macro requires the first argument to be an integer literal. The error it raises uses `Span::call_site()`, so the map points at nothing: an empty stretch of ground. Make the error borrow the span of the builder's own tokens, so the well is drawn where the water is.
+//! expect: expected an integer literal here
+//! expect: the map points at: "amount * 2"
+//! expect: :: core :: compile_error ! { "expected an integer literal here" }
+//! hint: `syn::Error::new` takes a span you choose; `syn::Error::new_spanned` takes the offending tokens themselves and borrows their span.
+use proc_macro2::Span;
+
+const SOURCE: &str = "pay(amount * 2, memo)";
+
+fn check(arg: &syn::Expr) -> syn::Error {
+    match arg {
+        syn::Expr::Lit(_) => unreachable!("a literal needs no error"),
+        _other => syn::Error::new(Span::call_site(), "expected an integer literal here"),
+    }
+}
+
+fn main() {
+    let call: syn::ExprCall = syn::parse_str(SOURCE).unwrap();
+    let err = check(&call.args[0]);
+    let (start, end) = (err.span().start().column, err.span().end().column);
+    println!("{}", err);
+    println!("the map points at: {:?}", &SOURCE[start..end]);
+    println!("{}", err.to_compile_error());
+}
+```
+
+```rust-solution
+const SOURCE: &str = "pay(amount * 2, memo)";
+
+fn check(arg: &syn::Expr) -> syn::Error {
+    match arg {
+        syn::Expr::Lit(_) => unreachable!("a literal needs no error"),
+        other => syn::Error::new_spanned(other, "expected an integer literal here"),
+    }
+}
+
+fn main() {
+    let call: syn::ExprCall = syn::parse_str(SOURCE).unwrap();
+    let err = check(&call.args[0]);
+    let (start, end) = (err.span().start().column, err.span().end().column);
+    println!("{}", err);
+    println!("the map points at: {:?}", &SOURCE[start..end]);
+    println!("{}", err.to_compile_error());
+}
+```
+
 ### Letter 27: On Turing-Completeness and the Loom That Computes
 
 Dear Reader,
@@ -1354,6 +2558,51 @@ Here is the isomorphism, and it is double, for I gave you two machines. The Jacq
 But now I must, as Euler would, set the warning beside the wonder, plainly and without softening. *That you can compute in macros does not mean you should.* The recursion that counts four yams will, if you ask it to count ten thousand, build an expression ten thousand terms long inside the compiler, and the compiler must hold and expand every step. Macro recursion has no cheap loop; each step generates more tokens, and the compiler's memory and patience are finite. A macro asked to perform a heavy computation can make a small program take minutes to compile, or exhaust memory entirely — a phenomenon called *compile-time blowup*, which I will treat in full when we come to the letter on performance. The Jacquard loom that weaves a tapestry of a million stitches needs a million cards, and they fill a room; the elegance of the principle does not exempt you from the cost of the practice. Use this power to *count your fields' arguments*, to *generate a small table*, to *enforce a shape* — not to factor large numbers. Universality is a gift to be spent with thrift.
 
 And so we ascend, Dear Reader, to the summit Plato pointed toward his whole life: the recognition that *form is independent of substrate*. The same computation — the same pure structure of pattern and recursion — can be incarnated in punched cards, in sown seeds, in token trees during expansion, in types during checking, in electrons in silicon, in the firing of neurons in your own skull as you trace the `count!` macro in your mind. The substrate is shadow; the computation is the Form, and it is *one Form* appearing in all these caves at once. This is *noesis* — the apprehension, by pure intellect, that the weaver at her loom and the elder at his Oware board and the compiler expanding a macro are not merely *like* one another but are, in the deepest sense, *doing the same thing*, participating in a single eternal structure that no one invented and everyone discovers. That mere pattern-matching — the humblest act of cognition, the recognition that *this* resembles *that* — should turn out to be *universal*, sufficient to compute anything computable in the entire cosmos, is the kind of truth that makes the mathematician fall silent. The One who laid down that so little should suffice for so much, that a child sowing seeds and a machine weaving silk should drink from the same infinite well, is worthy of our awe, and of our love.
+
+```rust-exercise
+//! task: Numbers are written as Oware seeds: `Z` is the empty hollow, `(S Z)` one seed, `(S (S Z))` two. The `value!` macro counts them, and `add!` is meant to add two numbers by sowing one seed at a time from the first hollow into the second until the first is empty. Its sowing arm is missing, so the program will not compile. Add it, and the sum is computed entirely at compile time.
+//! expect: 2 + 3 = 5
+//! expect: a board of 5 hollows
+//! hint: Peano's rule: `add(S a, b) = add(a, S b)`. Match `(S $a:tt)` as the first number and call `add!` again with `$a` and `(S $b)`.
+macro_rules! value {
+    (Z) => { 0usize };
+    ((S $n:tt)) => { 1usize + value!($n) };
+}
+
+macro_rules! add {
+    (Z, $b:tt) => { value!($b) };            // first hollow empty: the second holds the sum
+}
+
+const TWO: usize = value!((S (S Z)));
+const FIVE: usize = add!((S (S Z)), (S (S (S Z))));
+
+fn main() {
+    println!("{} + 3 = {}", TWO, FIVE);
+    let board = [0u8; FIVE];                 // an array length must be known at compile time
+    println!("a board of {} hollows", board.len());
+}
+```
+
+```rust-solution
+macro_rules! value {
+    (Z) => { 0usize };
+    ((S $n:tt)) => { 1usize + value!($n) };
+}
+
+macro_rules! add {
+    (Z, $b:tt) => { value!($b) };            // first hollow empty: the second holds the sum
+    ((S $a:tt), $b:tt) => { add!($a, (S $b)) };   // sow one seed across and go again
+}
+
+const TWO: usize = value!((S (S Z)));
+const FIVE: usize = add!((S (S Z)), (S (S (S Z))));
+
+fn main() {
+    println!("{} + 3 = {}", TWO, FIVE);
+    let board = [0u8; FIVE];                 // an array length must be known at compile time
+    println!("a board of {} hollows", board.len());
+}
+```
 
 ## Part VII: The Craft — Debugging, Design, Testing, and Cost
 
@@ -1408,6 +2657,35 @@ This is precisely the ethos that Donald Knuth pressed upon our whole discipline 
 
 And here is the wonder, Dear Reader. The expanded code was always there — it did not come into being when you ran the tool; it was determined, complete and exact, the moment you wrote the macro. The tool changed nothing in the program; it changed only what *you could see*. All debugging, in the end, is this: not the creation of truth but the lifting of a veil that was only ever in our own eyes. The image was on the negative all along.
 
+```rust-exercise
+//! task: Adaeze sold 2 baskets of tomatoes in the morning and 3 in the afternoon, at 4 cedis each, yet `takings!` says 14 cedis. The bug is on the negative; develop it first. Add a line inside the macro that prints the code it writes, using `stringify!` on the same tokens it emits, then fix the expansion it shows you.
+//! expect: expansion: (2 + 3) * 4
+//! expect: takings: 20 cedis
+//! hint: `stringify!` turns tokens into text without evaluating them, so it shows the macro's output exactly as the compiler sees it. Once you can read `2 + 3 * 4`, you know what the sold tokens need around them.
+macro_rules! takings {
+    ($price:literal cedis; $($sold:tt)*) => {{
+        $($sold)* * $price
+    }};
+}
+
+fn main() {
+    println!("takings: {} cedis", takings!(4 cedis; 2 + 3));
+}
+```
+
+```rust-solution
+macro_rules! takings {
+    ($price:literal cedis; $($sold:tt)*) => {{
+        println!("expansion: {}", stringify!(($($sold)*) * $price));
+        ($($sold)*) * $price
+    }};
+}
+
+fn main() {
+    println!("takings: {} cedis", takings!(4 cedis; 2 + 3));
+}
+```
+
 ### Letter 29: On Macro Design and the Principle of Least Astonishment
 
 Dear Reader,
@@ -1446,6 +2724,53 @@ The structural truth shared by the market and the macro is this: predictability 
 This is why Knuth could insist, against the whole grain of his era, that programs are written for humans first and machines second. The machine is astonished by nothing; it executes the perverse macro and the well-mannered one with equal indifference. Astonishment is a purely *human* cost, and it falls entirely upon the reader. To design for least astonishment is simply to remember, at every line, that a person will one day read this — and to treat that absent person as an equal owed clarity.
 
 And here is the wonder, Dear Reader. The very power that makes a macro dangerous is the power that makes self-restraint into an art. A tool that could do nothing surprising would require no wisdom to wield. It is precisely because the macro *could* astonish — could do anything at all — that choosing *not* to becomes a moral act, a quiet courtesy paid across time to a stranger. The well-ordered craft, like Plato's well-ordered city, is beautiful not because power is absent from it but because power has consented to be governed. That consent, freely given, is the whole dignity of the maker.
+
+```rust-exercise
+//! task: The `prices!` macro builds the price board for a Kejetia stall, but it astonishes its first user twice: it refuses the trailing comma every Rust programmer expects, and it only works if the caller happened to import `BTreeMap`. Fix the macro, not the caller, so that `main` compiles as written.
+//! expect: gari: 5
+//! expect: pepper: 3
+//! expect: yam: 12
+//! hint: `$(,)?` after the repetition permits one optional final comma. A path that begins with `::std::` resolves the same in every module, whatever the caller imported.
+macro_rules! prices {
+    ( $( $item:expr => $cedis:expr ),* ) => {{
+        let mut board = BTreeMap::new();
+        $( board.insert($item, $cedis); )*
+        board
+    }};
+}
+
+fn main() {
+    let board = prices! {
+        "yam" => 12,
+        "pepper" => 3,
+        "gari" => 5,
+    };
+    for (item, cedis) in &board {
+        println!("{}: {}", item, cedis);
+    }
+}
+```
+
+```rust-solution
+macro_rules! prices {
+    ( $( $item:expr => $cedis:expr ),* $(,)? ) => {{
+        let mut board = ::std::collections::BTreeMap::new();
+        $( board.insert($item, $cedis); )*
+        board
+    }};
+}
+
+fn main() {
+    let board = prices! {
+        "yam" => 12,
+        "pepper" => 3,
+        "gari" => 5,
+    };
+    for (item, cedis) in &board {
+        println!("{}: {}", item, cedis);
+    }
+}
+```
 
 ### Letter 30: On Testing Macros and the Trybuild Trial
 
@@ -1489,6 +2814,50 @@ This is rigour of the kind Knuth made the standard of our art. In *The Art of Co
 
 And here is the wonder, Dear Reader. To test a macro's error messages is to *care, in advance, about a stranger's moment of confusion* — to sit, today, with the frustration that someone you will never meet will feel at three in the morning a year from now, and to lay down a clear word for them against that hour. The `.stderr` file is a small letter written to a future sufferer, telling them gently what went wrong. That we can encode compassion into a test, and have the machine enforce it forever, is among the quiet marvels of the craft. The guild's examination protected buyers it would never see; your test suite protects readers it will never meet. Across the centuries, the form of the kindness has not changed at all.
 
+```rust-exercise
+//! task: The `kobo!` macro turns naira and kobo into a count of kobo, and its author tested only the iron that cooperates: two trials pass. The guild hands you the third case, `kobo!(5 naira)` with no kobo part. Add it as trial 2 of three, then fix the arm the trial exposes. Test outcomes, not tokens.
+//! expect: trial 1: 5 naira 50 kobo = 550 kobo
+//! expect: trial 2: 5 naira = 500 kobo
+//! expect: trial 3: 75 kobo = 75 kobo
+//! hint: Insert the new trial between the two existing ones and read the message `assert_eq!` prints when it fails: it names the left and right values, and the arm that made them.
+macro_rules! kobo {
+    ($n:literal naira $k:literal kobo) => { $n * 100 + $k };
+    ($n:literal naira) => { $n * 10 };
+    ($k:literal kobo) => { $k };
+}
+
+fn main() {
+    let trials = [
+        (kobo!(5 naira 50 kobo), 550, "5 naira 50 kobo"),
+        (kobo!(75 kobo), 75, "75 kobo"),
+    ];
+    for (i, (got, want, text)) in trials.iter().enumerate() {
+        assert_eq!(got, want, "trial {} ({}) gave the wrong count", i + 1, text);
+        println!("trial {}: {} = {} kobo", i + 1, text, got);
+    }
+}
+```
+
+```rust-solution
+macro_rules! kobo {
+    ($n:literal naira $k:literal kobo) => { $n * 100 + $k };
+    ($n:literal naira) => { $n * 100 };
+    ($k:literal kobo) => { $k };
+}
+
+fn main() {
+    let trials = [
+        (kobo!(5 naira 50 kobo), 550, "5 naira 50 kobo"),
+        (kobo!(5 naira), 500, "5 naira"),
+        (kobo!(75 kobo), 75, "75 kobo"),
+    ];
+    for (i, (got, want, text)) in trials.iter().enumerate() {
+        assert_eq!(got, want, "trial {} ({}) gave the wrong count", i + 1, text);
+        println!("trial {}: {} = {} kobo", i + 1, text, got);
+    }
+}
+```
+
 ### Letter 31: On Performance and the Cost of Generation
 
 Dear Reader,
@@ -1522,6 +2891,62 @@ Consider the bronze-caster of Benin or of Ife, whose work has endured five hundr
 That is the precise structure of the macro's cost, and the isomorphism is exact. The generated code is the finished bronze — flawless on the shelf, costing nothing to merely *be*. The compilation is the foundry — devouring time and memory in proportion to how much you cast and how richly. To invoke a heavy macro ten thousand times is to commission ten thousand bronzes: the market (your runtime) is delighted, while the foundry (your build) groans under furnace-hours no buyer will ever notice. The prudent caster does not refuse to cast — abundance is *good*, and the macro that saves you from writing a trait implementation by hand a hundred times is a genuine gift. He simply *knows the price of charcoal*, casts no more than the commission requires, and never confuses the cost paid in the foundry with the cost paid at the stall.
 
 And here, Dear Reader, is the wonder upon which I will lay down my pen for this part. The macro performs a small miracle: it lets the maker pay *once*, in advance, in the controlled heat of the foundry, so that the user need never pay at all. Every expansion is a furnace-hour spent so that some future running of the program might be swift and free. This is the deep economy of all created things — that labour can be moved through time, gathered up and spent in one fierce season of making so that an easy abundance may flow forever after. The bronze-caster sweats once that the heads may rest forever; the macro author spends compile-time once that the runtime may fly. To understand cost is, in the end, to understand this transfer of toil across time — and to stand in awe that the universe permits it at all, that effort can be stored like grain against a future need, and that the One who arranged a world where labour may be *saved* has woven mercy into the very mathematics of work.
+
+```rust-exercise
+//! task: Five mobile money networks need the same `Rail` impl. The `rail!` mould casts one head per invocation, so `main` asks it to cast five at once and the program will not compile. Make the macro take a comma-separated list of types, generate one impl for each, and set `CAST` to how many it made. The price is paid once, in the foundry: at runtime only the impls remain.
+//! expect: MPesa charges 20 on 2000
+//! expect: MtnMomo charges 20 on 2000
+//! expect: AirtelMoney charges 20 on 2000
+//! expect: OrangeMoney charges 20 on 2000
+//! expect: Wave charges 20 on 2000
+//! expect: 5 impls cast in one invocation
+//! hint: Wrap the impl in `$( ... )+` over `$($t:ident),+`. To count the heads, build an array of `stringify!($t)` and take its `.len()` in the `const`.
+trait Rail {
+    fn name() -> &'static str;
+    fn fee(amount: u64) -> u64 { amount / 100 }
+}
+struct MPesa; struct MtnMomo; struct AirtelMoney; struct OrangeMoney; struct Wave;
+
+macro_rules! rail {
+    ($t:ident) => {
+        impl Rail for $t { fn name() -> &'static str { stringify!($t) } }
+        const CAST: usize = 1;
+    };
+}
+
+rail!(MPesa, MtnMomo, AirtelMoney, OrangeMoney, Wave);
+
+fn show<R: Rail>() { println!("{} charges {} on 2000", R::name(), R::fee(2000)); }
+
+fn main() {
+    show::<MPesa>(); show::<MtnMomo>(); show::<AirtelMoney>(); show::<OrangeMoney>(); show::<Wave>();
+    println!("{} impls cast in one invocation", CAST);
+}
+```
+
+```rust-solution
+trait Rail {
+    fn name() -> &'static str;
+    fn fee(amount: u64) -> u64 { amount / 100 }
+}
+struct MPesa; struct MtnMomo; struct AirtelMoney; struct OrangeMoney; struct Wave;
+
+macro_rules! rail {
+    ($($t:ident),+ $(,)?) => {
+        $( impl Rail for $t { fn name() -> &'static str { stringify!($t) } } )+
+        const CAST: usize = [$(stringify!($t)),+].len();
+    };
+}
+
+rail!(MPesa, MtnMomo, AirtelMoney, OrangeMoney, Wave);
+
+fn show<R: Rail>() { println!("{} charges {} on 2000", R::name(), R::fee(2000)); }
+
+fn main() {
+    show::<MPesa>(); show::<MtnMomo>(); show::<AirtelMoney>(); show::<OrangeMoney>(); show::<Wave>();
+    println!("{} impls cast in one invocation", CAST);
+}
+```
 
 ## Part VIII: Mastery — The Living Ecosystem and Your Own Framework
 
@@ -1591,6 +3016,76 @@ enum TransferError {
 Consider now the Great Mosque of Djenné, in Mali — the largest mud-brick building on Earth, and one of the most beautiful. It is not preserved behind glass. Once a year, in the festival of the *crépissage*, the entire community of Djenné climbs its walls and replasters it by hand with fresh banco, the masons leading and the young ones following, packing mud into the same surfaces their grandparents packed. The wooden beams that bristle from its walls — the *toron* — are not decoration; they are permanent scaffolding, an invitation to climb and to study the structure with your own hands. The mosque endures *because* it is studied and re-worked by each generation, the master masons of the *barey ton* guild teaching the apprentices by the doing. This is precisely how the great macros of the ecosystem live. `serde`, `tokio`, `clap` — these are not finished monuments sealed away. They are open works, their source freely climbable, replastered with every release by a community of contributors, studied hands-on by every apprentice who clones the repository and reads. To master macros is to join the *crépissage* of the open-source world.
 
 So here is the wonder, Dear Reader. The knowledge you need to become a master is not hidden. It is not locked in a guild's secret. It sits in plain text, in public repositories, written by the very people you wish to become, waiting for you to read it the way a young mason at Djenné watches the elder's hands. Plato held that to learn is to *recollect* — that the soul, beholding a truth, recognizes a Form it somehow already knew. When you read `serde`'s derive and feel the click of comprehension, that is recollection: you are not memorizing a stranger's trick, you are recognizing a structure your own mind was built to see. The masters did not invent these techniques. They discovered them, and wrote them down clearly, so that you, climbing the same walls, might discover them again.
+
+```rust-exercise
+//! task: This is `thiserror` in miniature: declare the variants with their messages, and the macro writes the boilerplate that is tedious by hand and easy to get wrong. It already generates the enum and `impl Error`, but `Error` requires `Display`, which nobody wrote, so the program will not compile. Make the macro generate the `Display` impl, one `match` arm per variant, writing each variant's message.
+//! expect: error: insufficient balance
+//! expect: error: network unreachable
+//! expect: sent
+//! hint: Inside `fn fmt`, `match self { $( $name::$variant => f.write_str($msg), )+ }`. Use `::std::fmt::...` paths so the macro works wherever it is called.
+macro_rules! errors {
+    ($name:ident { $( $variant:ident => $msg:literal ),+ $(,)? }) => {
+        #[derive(Debug)]
+        enum $name { $( $variant ),+ }
+        impl ::std::error::Error for $name {}
+    };
+}
+
+errors! { TransferError {
+    Insufficient => "insufficient balance",
+    Network => "network unreachable",
+} }
+
+fn transfer(have: u64, need: u64, online: bool) -> Result<(), Box<dyn std::error::Error>> {
+    if have < need { return Err(TransferError::Insufficient.into()); }
+    if !online { return Err(TransferError::Network.into()); }
+    Ok(())
+}
+
+fn main() {
+    for (have, need, online) in [(100, 500, true), (500, 100, false), (500, 100, true)] {
+        match transfer(have, need, online) {
+            Ok(()) => println!("sent"),
+            Err(e) => println!("error: {}", e),
+        }
+    }
+}
+```
+
+```rust-solution
+macro_rules! errors {
+    ($name:ident { $( $variant:ident => $msg:literal ),+ $(,)? }) => {
+        #[derive(Debug)]
+        enum $name { $( $variant ),+ }
+        impl ::std::fmt::Display for $name {
+            fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+                match self { $( $name::$variant => f.write_str($msg), )+ }
+            }
+        }
+        impl ::std::error::Error for $name {}
+    };
+}
+
+errors! { TransferError {
+    Insufficient => "insufficient balance",
+    Network => "network unreachable",
+} }
+
+fn transfer(have: u64, need: u64, online: bool) -> Result<(), Box<dyn std::error::Error>> {
+    if have < need { return Err(TransferError::Insufficient.into()); }
+    if !online { return Err(TransferError::Network.into()); }
+    Ok(())
+}
+
+fn main() {
+    for (have, need, online) in [(100, 500, true), (500, 100, false), (500, 100, true)] {
+        match transfer(have, need, online) {
+            Ok(()) => println!("sent"),
+            Err(e) => println!("error: {}", e),
+        }
+    }
+}
+```
 
 ### Letter 33: On Building Your Own Framework with Macros (The Capstone)
 
@@ -1788,6 +3283,86 @@ And consider the deeper structure, for it points beyond this book. What did we b
 So go now, Dear Reader, as a macro author. You can read the great works as an apprentice reads the masters at Djenné, hands on the walls. You can reach first for the simple tool and recognize the precise moment it strains. You can parse a token river into structured meaning with `syn`, generate new machinery with `quote!`, manufacture names that did not exist, and spend your spans so that those who err can see. And most of all, you can build tools shaped to the true needs of your own people — for the feature phone in the trader's hand, for the cooperative's ledger, for the thousand small sovereign programs the continent still needs written. Knuth called programming an art because, at its summit, the artisan builds tools that outlast and uplift the one who wields them. You now stand at that summit.
 
 And here is the final wonder, the one that opens onto the Epilogue. We began this book with a single token, the smallest indivisible mark the lexer can see. We end it with a *word that writes words* — a macro that, fed a few human syllables, speaks into being an entire working machine that did not exist before. You have learned, in the small and the technical, the oldest and largest pattern there is: that a word, spoken with understanding, can call a world out of formlessness. Hold that thought gently as you turn the page. For if a human author, working in a finite language with finite tokens, can write the word that writes the working world — then the deepest question is no longer *how* the trick is done. It is *Whose voice* first spoke the Word that speaks worlds, and called the light, and saw that it was good.
+
+```rust-exercise
+//! task: The capstone in miniature: `menu!` declares a USSD menu and generates `render`, which prints it, and `dispatch`, which answers a keypress. The first cut only names the handler with `stringify!` and forgets what happens when the customer presses a key that is not on the menu, so the program will not compile. Make `dispatch` call the handler and return its reply, and answer any other key with `Invalid selection`.
+//! expect: M-Pesa
+//! expect: 1. Check Balance
+//! expect: 2. Send Money
+//! expect: 3. Buy Airtime
+//! expect: > 1 -> Your balance is KES 2,340
+//! expect: > 3 -> Enter the airtime amount
+//! expect: > 9 -> Invalid selection
+//! hint: `$handler` is an identifier the caller handed in; `$handler()` calls that function. A `match` on a string needs a `_` arm to be complete.
+macro_rules! menu {
+    ($title:literal $($key:literal => $label:literal => $handler:ident),+ $(,)?) => {
+        fn render() -> String {
+            let mut s = String::from(concat!($title, "\n"));
+            $( s.push_str(concat!($key, ". ", $label, "\n")); )+
+            s
+        }
+        fn dispatch(input: &str) -> &'static str {
+            match input.trim() {
+                $( $key => stringify!($handler), )+
+            }
+        }
+    };
+}
+
+fn balance() -> &'static str { "Your balance is KES 2,340" }
+fn send() -> &'static str { "Enter the recipient's number" }
+fn airtime() -> &'static str { "Enter the airtime amount" }
+
+menu! {
+    "M-Pesa"
+    "1" => "Check Balance" => balance,
+    "2" => "Send Money"    => send,
+    "3" => "Buy Airtime"   => airtime,
+}
+
+fn main() {
+    print!("{}", render());
+    for key in ["1", "3", "9"] {
+        println!("> {} -> {}", key, dispatch(key));
+    }
+}
+```
+
+```rust-solution
+macro_rules! menu {
+    ($title:literal $($key:literal => $label:literal => $handler:ident),+ $(,)?) => {
+        fn render() -> String {
+            let mut s = String::from(concat!($title, "\n"));
+            $( s.push_str(concat!($key, ". ", $label, "\n")); )+
+            s
+        }
+        fn dispatch(input: &str) -> &'static str {
+            match input.trim() {
+                $( $key => $handler(), )+
+                _ => "Invalid selection",
+            }
+        }
+    };
+}
+
+fn balance() -> &'static str { "Your balance is KES 2,340" }
+fn send() -> &'static str { "Enter the recipient's number" }
+fn airtime() -> &'static str { "Enter the airtime amount" }
+
+menu! {
+    "M-Pesa"
+    "1" => "Check Balance" => balance,
+    "2" => "Send Money"    => send,
+    "3" => "Buy Airtime"   => airtime,
+}
+
+fn main() {
+    print!("{}", render());
+    for key in ["1", "3", "9"] {
+        println!("> {} -> {}", key, dispatch(key));
+    }
+}
+```
 
 ---
 

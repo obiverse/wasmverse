@@ -454,6 +454,9 @@ function renderChapters(chs) {
     'enterprise-unit-econ': 'Unit Economics Simulator',
     'systems-feedback':   'Feedback Loop Simulator',
     'rust-ownership':     'Ownership Visualizer',
+    'silicon-mosfet':     'The Transistor as a Tap',
+    'silicon-wafer':      'The Wafer and the Yield',
+    'silicon-simt':       'Four Cores Against a Thousand',
   };
 
   function demoReplace(_, demoId) {

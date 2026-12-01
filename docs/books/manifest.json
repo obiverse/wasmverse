@@ -893,6 +893,25 @@
       "next": ["rust", "wasm"]
     },
     {
+      "id": "silicon",
+      "title": "Letters on the Thinking Sand",
+      "subtitle": "A Treatise on Chips and GPUs, from the Grain of Quartz to the Data Centre",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/silicon.md",
+      "symbol": "ananse",
+      "accent": "#8fb8de",
+      "letters": 47,
+      "parts": 8,
+      "topic": "Chips & GPUs",
+      "headline": "How Chips and GPUs Are Made, from Sand to AI",
+      "category": "Technology",
+      "description": "Everyone says chips are made from sand; almost no one can say how. From a grain of quartz to a single crystal, from light printed through a stencil to a billion transistors, from the CPU's pipeline to the GPU's thousand lanes and the data centre they fill: the whole chain, nothing waved away, and Africa's place in it.",
+      "next": [
+        "wasm",
+        "thought"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",

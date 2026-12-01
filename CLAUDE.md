@@ -58,9 +58,9 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (59 books, 1,993 letters)
+## Current Library (60 books, 2,040 letters)
 
-### Technology Wing (22 books, 689 letters)
+### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Universal Machine (WebAssembly) | 40 | wasm.md |
@@ -85,6 +85,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 | Letters on the Word That Writes Words (Rust Macros) | 33 | macros.md |
 | Letters on the Sovereign Workshop (Payload CMS) | 40 | payload.md |
 | Letters on the Composition of Minds (Compound AI & Startups) | 40 | compound-ai.md |
+| Letters on the Thinking Sand (Chips & GPUs, from quartz to the data centre) | 47 | silicon.md |
 
 ### Science Wing (10 books, 341 letters)
 | Book | Letters | File |
@@ -211,8 +212,13 @@ Every letter is built to be remembered, with no extra authoring:
 - The next letter, with its length, as the obvious next tap.
 - Spaced review of kept explanations at 1, 3, 7, 21, 60 days ("Clear to me" steps up, "Still fuzzy" starts over). Due reviews wait at the top of the book and on the front door's sky.
 - Rust code blocks get "run ↗" (Rust Playground; snippets without `fn main` are wrapped in one).
-- Exercises ("Your turn"): a ```` ```rust-exercise ```` block whose top lines are `//! task:`, `//! expect:` (one per output line), `//! hint:`, then the starting code; an optional ```` ```rust-solution ```` block right after. The reader makes it an editor that compiles on the Rust Playground and is solved when the output matches exactly. Reader's code and solved state: localStorage `lv-ex:<book>`. Check a book with `node tools/exercises.mjs rust` (every solution must pass, every starter must not). The Rust book has one per letter.
+- Exercises ("Your turn"): a ```` ```rust-exercise ```` block whose top lines are `//! task:`, `//! expect:` (one per output line), `//! hint:`, then the starting code; an optional ```` ```rust-solution ```` block right after. The reader makes it an editor that compiles on the Rust Playground and is solved when the output matches exactly. Reader's code and solved state: localStorage `lv-ex:<book>`. Check a book with `node tools/exercises.mjs rust` (every solution must pass, every starter must not). The Rust and Macros books have one per letter.
 - All on the reader's device (localStorage `lv-learn:<book>`, `lv-learn-days`). Keep the letter-title pattern: it is the question.
+
+## Pictures and labs in the letters
+
+- Blender renders: `tools/art/silicon.py` builds four scenes from geometry (lattice, MOSFET, wafer, metal stack) with a transparent film; `sh tools/art/silicon-ship.sh` trims and ships them to `docs/art/silicon/<name>.webp` (1400 wide) and `<name>-700.webp`. In the markdown: `<figure class="art"><img srcset=…><figcaption>…</figcaption></figure>`.
+- Interactive labs: `<!-- LAB:id -->` in the markdown; `docs/js/labs.js` maps the id to its init. The silicon book's three (`silicon-mosfet`, `silicon-wafer`, `silicon-simt`) live in `docs/js/silicon-labs.js`, 2D canvas, loaded when scrolled to. The wafer lab adds three.js (`tools/sky/wafer3d.js` → `docs/js/wafer3d.js`, `npm run build:wafer`) only on a capable desktop; everyone else gets the same wafer in 2D.
 
 ## The Sky (front door art)
 

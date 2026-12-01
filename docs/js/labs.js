@@ -16,6 +16,10 @@ const LABS = {
   'enterprise-unit-econ': initUnitEconLab,
   'systems-feedback':     initFeedbackLab,
   'rust-ownership':       initOwnershipLab,
+  // the silicon book's labs live in their own module, loaded when first seen
+  'silicon-mosfet':       (panel) => import('./silicon-labs.js').then((m) => m.initMosfetLab(panel)),
+  'silicon-wafer':        (panel) => import('./silicon-labs.js').then((m) => m.initWaferLab(panel)),
+  'silicon-simt':         (panel) => import('./silicon-labs.js').then((m) => m.initSimtLab(panel)),
 };
 
 /**

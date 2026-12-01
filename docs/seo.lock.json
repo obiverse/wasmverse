@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "845bd4aa21c63110",
-    "lastmod": "2026-11-30"
+    "hash": "ff27e39a1670f436",
+    "lastmod": "2026-12-01"
   },
   "/books/wasm.html": {
     "hash": "6641d724df5d6cb4",
@@ -206,6 +206,10 @@
   "/books/macros.html": {
     "hash": "92c69df1dda84693",
     "lastmod": "2026-11-30"
+  },
+  "/books/silicon.html": {
+    "hash": "e741bde38d10a995",
+    "lastmod": "2026-12-01"
   },
   "/books/payload.html": {
     "hash": "97f655a053bd790b",

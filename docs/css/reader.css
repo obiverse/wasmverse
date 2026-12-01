@@ -1914,3 +1914,25 @@ body:not([data-theme="parchment"]):not([data-theme="sepia"]):not([data-theme="da
     transform: none;
   }
 }
+
+/* ── the silicon labs: sliders, the wafer stage, the race ── */
+.lab-sliders { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; }
+.lab-slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.6rem; min-width: 240px; flex: 1; font: 500 0.8rem var(--font-ui); color: var(--text-dim); }
+.lab-slider output { min-width: 3.6em; text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
+.lab-slider input[type=range] { width: 100%; accent-color: var(--gold); }
+.lab-check { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.8rem var(--font-ui); color: var(--text-dim); cursor: pointer; }
+.lab-check input { accent-color: var(--gold); }
+.wafer-stage { position: relative; }
+.wafer-stage .wafer-gl { display: block; width: 100%; border-radius: 8px; cursor: grab; touch-action: none; }
+.wafer-stage .wafer-gl:active { cursor: grabbing; }
+.simt-race { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.simt-race canvas { width: 100%; display: block; border-radius: 6px; background: var(--bg-elevated); }
+.simt-title { margin: 0 0 0.4rem; font: 600 0.8rem var(--font-ui); color: var(--gold); }
+.simt-sub { margin: 0.4rem 0 0; font: 400 0.72rem var(--font-ui); color: var(--text-dim); min-height: 1em; }
+@media (max-width: 600px) { .simt-race { grid-template-columns: 1fr; } .lab-slider { min-width: 0; width: 100%; } }
+
+/* ── pictures in the letters (Blender renders, transparent film) ── */
+.chapter figure.art { margin: 2rem 0; text-align: center; }
+.chapter figure.art img { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; border-radius: 10px; }
+.chapter figure.art figcaption { margin: 0.7rem auto 0; max-width: 620px; font: 400 0.88rem/1.5 var(--font-ui); color: var(--text-dim); }
+[data-theme="parchment"] .chapter figure.art img, [data-theme="sepia"] .chapter figure.art img, [data-theme="dawn"] .chapter figure.art img { background: #0e1220; padding: 0.6rem; }
