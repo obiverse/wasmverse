@@ -117,6 +117,12 @@ pre { position: relative; }
 .ex-cmp small { font-size: 0.78rem; color: var(--text-dim); }
 @media (max-width: 600px) { .ex-cmp { grid-template-columns: 1fr; } .ex { padding: 1rem 0.9rem 0.8rem; } }
 .ex-small { margin: 0.7rem 0 0; font: 400 0.75rem var(--font-ui); color: var(--text-dim); opacity: 0.8; }
+/* a task to do away from the page: the checklist is the compiler */
+.ex-checks { list-style: none; margin: 0 0 0.3rem; padding: 0; display: grid; gap: 0.45rem; }
+.ex-checks label { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; cursor: pointer; font-family: var(--font-body); font-size: 1rem; line-height: 1.5; color: var(--text); }
+.ex-checks input { margin: 0.35rem 0 0; width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
+.ex-checks input:checked + span { color: var(--text-bright); }
+.ex-task-only.solved .ex-checks label { color: var(--text-bright); }
 /* the compiler draws with columns: keep them, scroll sideways; and no ligatures (--> must stay three characters) */
 .ex .ex-out.err pre { white-space: pre; word-break: normal; overflow-x: auto; }
 .ex .ex-out pre, .ex .ex-want pre, .ex .ex-code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

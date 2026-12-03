@@ -13,9 +13,18 @@ const norm = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).joi
 
 const found = [];
 let letter = '';
-const re = /^### (Letter \d+)[^\n]*$|```(rust|go)-exercise\n([\s\S]*?)```\s*(?:```(?:rust|go)-solution\n([\s\S]*?)```)?/gm;
+const re = /^### (Letter \d+)[^\n]*$|```(rust|go|claude)-exercise\n([\s\S]*?)```\s*(?:```(?:rust|go)-solution\n([\s\S]*?)```)?/gm;
 for (let m; (m = re.exec(md));) {
   if (m[1]) { letter = m[1]; continue; }
+  if (m[2] === 'claude') {   // a task with a checklist: no compiler, so check the shape (a task, 2+ checks, nothing else)
+    const lines = m[3].trim().split('\n'), kinds = lines.map((l) => (l.match(/^\/\/!\s*(task|check|hint):\s?\S/) || [])[1]);
+    const problems = [];
+    if (!kinds.includes('task')) problems.push('no task');
+    if (kinds.filter((k) => k === 'check').length < 2) problems.push('fewer than 2 checks');
+    if (kinds.some((k) => !k)) problems.push('a line that is not task/check/hint');
+    found.push({ letter, lang: 'claude', problems });
+    continue;
+  }
   const expect = [], body = [];
   m[3].replace(/\n$/, '').split('\n').forEach((l) => {
     const d = l.match(/^\/\/!\s*(task|expect|hint):\s?(.*)$/);
@@ -51,14 +60,17 @@ const passes = (res, want) => res.ok && (want === null || norm(res.stdout) === n
 let bad = 0;
 for (const ex of found) {
   if (only.length && !only.includes(ex.letter.split(' ')[1])) continue;
-  const problems = [];
-  if (!ex.solution) problems.push(`no ${ex.lang}-solution block`);
+  const problems = ex.problems || [];
+  if (ex.lang === 'claude') { /* shape already checked */ }
+  else if (!ex.solution) problems.push(`no ${ex.lang}-solution block`);
   else {
     const s = await run(ex.lang, ex.solution);
     if (!passes(s, ex.want)) problems.push(`solution fails:\n${s.stdout}\n${s.errs}`);
   }
-  const t = await run(ex.lang, ex.starter);
-  if (passes(t, ex.want)) problems.push('starter already passes');
+  if (ex.lang !== 'claude') {
+    const t = await run(ex.lang, ex.starter);
+    if (passes(t, ex.want)) problems.push('starter already passes');
+  }
   if (problems.length) bad++;
   console.log(`${problems.length ? '✗' : '✓'} ${ex.letter}${problems.length ? '\n  ' + problems.join('\n  ') : ''}`);
 }

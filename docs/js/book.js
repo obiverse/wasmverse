@@ -10,7 +10,7 @@
    ═══════════════════════════════════════════════ */
 import { adinkraSVGs } from './adinkra.js';
 
-export const WINGS = ['Technology', 'Science', 'Finance', 'Building', 'Making', 'Creative', 'Sovereignty', 'Graphic Novel'];
+export const WINGS = ['Archmage', 'Technology', 'Science', 'Finance', 'Building', 'Making', 'Creative', 'Sovereignty', 'Graphic Novel'];
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };

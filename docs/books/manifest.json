@@ -755,7 +755,10 @@
       "topic": "Product Vision",
       "description": "50 million Nigerian traders operate in information darkness. oTrade is the price intelligence platform that lets any trader know the price before they travel. Post a price in 10 seconds. See prices in 3 seconds. Get alerts via WhatsApp.",
       "category": "Building",
-      "next": ["enterprise", "wealth"]
+      "next": [
+        "enterprise",
+        "wealth"
+      ]
     },
     {
       "id": "mean",
@@ -770,7 +773,10 @@
       "topic": "MEAN Stack",
       "description": "Four counters, one tongue. MongoDB the warehouse, Express the diplomat at the gate, Angular the city the customer sees, Node the breath that keeps it all alive — and JavaScript spoken from end to end. From a trader's tap in Treichville to the database's echo, in 200 milliseconds without a single language change.",
       "category": "Technology",
-      "next": ["mern", "making"]
+      "next": [
+        "mern",
+        "making"
+      ]
     },
     {
       "id": "mern",
@@ -785,7 +791,10 @@
       "topic": "MERN Stack",
       "description": "Like MEAN with one substitution that changed everything. React's declarative loom — describe the cloth; the framework resolves the shuttle strokes. Hooks, state, the cache as a tier, server components, and Next.js as the modern shape of full-stack React. The master weaver's sketch that the loom completes.",
       "category": "Technology",
-      "next": ["mean", "making"]
+      "next": [
+        "mean",
+        "making"
+      ]
     },
     {
       "id": "devops",
@@ -800,7 +809,10 @@
       "topic": "DevOps",
       "description": "The wall between maker and steward is older than software. DevOps is its bridge: shared ownership, automation by default, the pipeline as backbone, containers as the universal pallet, infrastructure as code, observability as the body's vital signs, incidents as the guild's lesson. The same blacksmith forges and tempers; the same engineer commits and pages.",
       "category": "Technology",
-      "next": ["kubernetes", "making"]
+      "next": [
+        "kubernetes",
+        "making"
+      ]
     },
     {
       "id": "django",
@@ -815,7 +827,10 @@
       "topic": "Django",
       "description": "The carpenter's battered case that builds a stall standing thirty years. Django, the framework for perfectionists with deadlines: model, view, template, the famous admin, the migrations, the REST framework. Twenty-two years carrying Instagram, the Washington Post, and an enormous fraction of African government tech — and still the right answer for a small team with a serious application.",
       "category": "Technology",
-      "next": ["postgres", "making"]
+      "next": [
+        "postgres",
+        "making"
+      ]
     },
     {
       "id": "kubernetes",
@@ -830,7 +845,10 @@
       "topic": "Kubernetes",
       "description": "The orchestra of fifty drums needs a conductor who never sleeps. Pods, deployments, services, ingress, the control loop that bends reality toward the declared intent. Operators as the embedded expert. Autoscalers as the elastic capacity. The framework that conducts Docker, Terraform, Prometheus, and the modern cloud — written for the team that has truly outgrown one server.",
       "category": "Technology",
-      "next": ["devops", "go"]
+      "next": [
+        "devops",
+        "go"
+      ]
     },
     {
       "id": "flutter",
@@ -845,7 +863,10 @@
       "topic": "Flutter",
       "description": "The Benin brass caster produced the same gesture in every scale, from a thumb-sized medallion to a six-foot wall plaque. Flutter is this single canvas in software: one Dart codebase paints every pixel of Android, iOS, web, and desktop. For the African builder shipping to a continent of unpredictable devices, one team's effort reaches every pocket.",
       "category": "Technology",
-      "next": ["android", "making"]
+      "next": [
+        "android",
+        "making"
+      ]
     },
     {
       "id": "go",
@@ -860,7 +881,10 @@
       "topic": "Go",
       "description": "The elder of plain speech says little, and what little he says everyone remembers. Go chose to remove features other languages add: no classes, no exceptions, no implicit conversion. The result built Docker, Kubernetes, Terraform, Prometheus — the cloud layer of the modern internet. The compiler is strict; the deployment is one binary; the cloud runs on it.",
       "category": "Technology",
-      "next": ["kubernetes", "devops"]
+      "next": [
+        "kubernetes",
+        "devops"
+      ]
     },
     {
       "id": "postgres",
@@ -875,7 +899,10 @@
       "topic": "PostgreSQL",
       "description": "The most enduring asset of a serious application is not its code but its data. Postgres is the open-source database that more African government tax systems, hospitals, and startups trust with their decades-long memory than any other. Codd's relational model, JSONB for the hybrid, MVCC for the concurrency, the extensions that keep it modern. The village's memory, in software.",
       "category": "Technology",
-      "next": ["django", "making"]
+      "next": [
+        "django",
+        "making"
+      ]
     },
     {
       "id": "macros",
@@ -890,7 +917,10 @@
       "topic": "Rust Macros",
       "description": "Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith of Suame who forges his own tools. From the single token to declarative moulds, procedural forges, derive and attribute macros, hygiene and spans, the Turing-completeness of pattern and recursion — ending with a USSD menu DSL the reader builds themselves. The reader finishes master of Rust, of macros, and of the deep computer science beneath them.",
       "category": "Technology",
-      "next": ["rust", "wasm"]
+      "next": [
+        "rust",
+        "wasm"
+      ]
     },
     {
       "id": "silicon",
@@ -912,6 +942,25 @@
       ]
     },
     {
+      "id": "familiar",
+      "title": "Letters on the Familiar",
+      "subtitle": "A Treatise on Working with Claude, from the First Question to the Trusted Partner",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/familiar.md",
+      "symbol": "nsoromma",
+      "accent": "#d9a27a",
+      "letters": 36,
+      "parts": 6,
+      "topic": "Working with Claude",
+      "headline": "How to Work with Claude, from the First Question to a Trusted Partner",
+      "category": "Archmage",
+      "description": "Everyone has talked to Claude; almost nobody works with it. What the model is and how it reads, the brief that gets the right thing first time, giving it eyes and hands, making documents, pages, analyses and first programs with it, checking its work, and the daily habits that compound. The first book of the Archmage series.",
+      "next": [
+        "claude-ai",
+        "rhetoric"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",
@@ -924,7 +973,10 @@
       "topic": "Payload CMS",
       "description": "Run a software shop on Payload the way agencies ran on WordPress and Django — but with far better margins. The config is the genome: one TypeScript file expresses the database, three APIs, the admin panel, and the types. From the first collection through fields, hooks, access control, media, deployment, plugins, and multi-tenancy — then the agency itself: productized starters, retainers, white-labelling, and the multi-million-dollar atelier. The builder finishes able to construct any modern app and run a sovereign agency, from 0 to archmage.",
       "category": "Technology",
-      "next": ["mern", "enterprise"]
+      "next": [
+        "mern",
+        "enterprise"
+      ]
     },
     {
       "id": "opay",
@@ -939,7 +991,10 @@
       "topic": "OPay & Fintech",
       "description": "At Lokoja the Niger meets the Benue and flows as one to the sea. So the modern fintech meets the national river of OPay's naira rails and the sovereign ocean of Bitcoin. From raising a sandbox account and signing your first request, through collection by transfer, card, USSD, wallet, and the agent's POS, through disbursement, ledgers, reconciliation, and compliance — to Saylor's digital capital, a Bitcoin treasury, Lightning cross-border settlement, and an AI intelligence layer. The builder finishes able to construct a pan-African payment system that moves value across borders in seconds, from zero to archmage.",
       "category": "Finance",
-      "next": ["bitcoin", "lightning"]
+      "next": [
+        "bitcoin",
+        "lightning"
+      ]
     },
     {
       "id": "supabase",
@@ -954,7 +1009,10 @@
       "topic": "Supabase & Full-Stack",
       "description": "Supabase is a baobab: one root — PostgreSQL — from which every branch a modern application needs grows as one living thing. The auto-API, authentication, row-level security, realtime, storage, edge functions, and AI vectors, all fed by one tongue. The reader learns the database IS the application, then proves it by building the giants — X (the living square), Google (search by word then by meaning), and Amazon (catalogue, cart, order, marketplace) — as the same root pruned three ways. Then production and scale, and finally the trade: uniting Supabase with Payload CMS into one stack to run a sovereign software shop, from the first table to a thriving studio. From zero to hero.",
       "category": "Technology",
-      "next": ["postgres", "payload"]
+      "next": [
+        "postgres",
+        "payload"
+      ]
     },
     {
       "id": "momo",
@@ -969,7 +1027,10 @@
       "topic": "Mobile Money",
       "description": "No one designed mobile money — it was discovered, when Africans found that airtime was already a currency. From that first whisper on the cheapest feature phone, through the njangi made programmable, the MoMo Open API's collect and disburse, the ledger that cannot lie, KYC, fraud, and the regulator, to the confluence where the national franc meets the sovereign ocean of Bitcoin over USSD. Grounded in Cameroon — MTN MoMo, Orange Money, the two kingdoms, the CFA franc, and the Port of Douala. The builder finishes able to move a nation's money in the air and bridge it across every border, from the first franc to the archmage.",
       "category": "Finance",
-      "next": ["opay", "bitcoin"]
+      "next": [
+        "opay",
+        "bitcoin"
+      ]
     },
     {
       "id": "flutterwave",
@@ -984,7 +1045,10 @@
       "topic": "Flutterwave & Payment Infrastructure",
       "description": "Africa's payments are a Tower of Babel — every nation its own currency, its own method, its own rail. Flutterwave is the interpreter at the market gate: integrate once, and speak M-Pesa, MoMo, card, bank transfer, and USSD to every payer on the continent. From the dashboard and three keys, through the charge and the cardinal discipline of server-side verification, the many doors of payment, tokenized recurring billing, transfers and marketplace splits, multicurrency and remittance, to PCI, fraud, and the confluence where the pan-African rail meets the sovereign ocean. Built by Africans, for Africa. The builder finishes able to run a marketplace that moves a continent's value through one tongue, from the first charge to the archmage.",
       "category": "Finance",
-      "next": ["opay", "momo"]
+      "next": [
+        "opay",
+        "momo"
+      ]
     },
     {
       "id": "checkers",
@@ -999,7 +1063,10 @@
       "topic": "Checkers & Draughts",
       "description": "The largest game humans ever completely solved — proven in 2007 to be a draw with perfect play — taught from zero to archmage, like a mathematician, in the spirit of Euler. From the thirty-two dark squares and the tyranny of the forced capture, through material, the opposition, the tactical shot, positional wisdom, the three-move ballot of openings, the middlegame squeeze and the truth-bearing endgame, to the game tree, minimax, alpha-beta, endgame databases, and the human drama of Marion Tinsley and the machine Chinook. Grounded in the draughts culture of the mango tree and the motor park, and in Baba Sy of Senegal, the first African to reach the summit of the game. The reader crosses the whole board and is crowned.",
       "category": "Science",
-      "next": ["algorithms", "math"]
+      "next": [
+        "algorithms",
+        "math"
+      ]
     },
     {
       "id": "compound-ai",
@@ -1014,7 +1081,10 @@
       "topic": "Compound AI & Startups",
       "description": "The age of AI belongs not to the largest mind but to the best-composed one. From the single weight to the sovereign pipeline: what a model actually is, why the giant fails the four chains that bind every serious buyer, Knuth's seven laws of composition, and the open-source workshop — Ollama, small specialised organs, vector wells, deterministic verifiers, the auditable trace — that runs on metal you own. Then the company itself: the wedge, the moat that is not the model, value pricing, the sovereign stack, and ninety days to a certified pilot. Grounded in the palaver tree, the griot's genealogy, the mother tongue, and the data-protection walls of Nigeria, Kenya, and South Africa. The builder finishes able to compose, own, certify, and sell intelligence — a sovereign of the AI age, not its consumer.",
       "category": "Technology",
-      "next": ["claude-ai", "thought"]
+      "next": [
+        "claude-ai",
+        "thought"
+      ]
     },
     {
       "id": "master-builder",
@@ -1030,7 +1100,10 @@
       "topic": "Building a Software Firm (Founder's MBA)",
       "description": "The MBA for the software founder, taught from first principles in the voice of Euler, grounded in the barey ton — the masons' guild that has maintained the Great Mosque of Djenné for seven centuries — and rooted in the bedrock of Mises' Human Action. Building software is no longer the bottleneck; building an institution that repeatedly solves expensive problems is. One hundred illustrated letters carry the builder from engineer to owner: the nature of value and the four springs, the flow of money where firms die, the four houses (services, products, platforms, infrastructure) and the ladder between them, the software factory and its compounding margin, product thinking and the vertical OS (HospitalOS, GovOS), certainty as the true product, marketing as teaching and sales as diagnosis, finance and outcome-pricing, the guild of people, the moat that is not the code, the flywheel, the vital metrics, and the scaling to a nation-building giant — ending in succession, the passing on of the guild. A final part lays bare the praxeological bedrock: human action removing felt uneasiness, subjective value, the entrepreneur who bears uncertainty, economic calculation, roundabout production (the factory), and the market as a process of discovery. For the founder building a firm the rest of their life can depend on. From the first client to the institution that outlives its founder.",
       "category": "Building",
-      "next": ["enterprise", "wealth"]
+      "next": [
+        "enterprise",
+        "wealth"
+      ]
     }
   ]
 }

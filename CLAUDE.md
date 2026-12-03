@@ -58,7 +58,14 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (60 books, 2,040 letters)
+## Current Library (61 books, 2,076 letters)
+
+### Archmage Wing (the Claude series: 1 of 6 books, 36 letters)
+| Book | Letters | File |
+|------|---------|------|
+| Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
+
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |
@@ -212,7 +219,7 @@ Every letter is built to be remembered, with no extra authoring:
 - The next letter, with its length, as the obvious next tap.
 - Spaced review of kept explanations at 1, 3, 7, 21, 60 days ("Clear to me" steps up, "Still fuzzy" starts over). Due reviews wait at the top of the book and on the front door's sky.
 - Rust code blocks get "run ↗" (Rust Playground; snippets without `fn main` are wrapped in one).
-- Exercises ("Your turn"): a ```` ```rust-exercise ```` block whose top lines are `//! task:`, `//! expect:` (one per output line), `//! hint:`, then the starting code; an optional ```` ```rust-solution ```` block right after. The reader makes it an editor that compiles on the Rust Playground and is solved when the output matches exactly. Reader's code and solved state: localStorage `lv-ex:<book>`. Check a book with `node tools/exercises.mjs rust` (every solution must pass, every starter must not). The Rust, Macros and Silicon books have one per letter. Go books use ```` ```go-exercise ```` / ```` ```go-solution ```` with the same `//!` lines (a complete `package main`); these run on codapi's Go sandbox (api.codapi.org, CORS open; go.dev's playground refuses browsers). Adding a language = one entry in `COMPILERS` in learn.js and in tools/exercises.mjs. The Go book has one per letter.
+- Exercises ("Your turn"): a ```` ```rust-exercise ```` block whose top lines are `//! task:`, `//! expect:` (one per output line), `//! hint:`, then the starting code; an optional ```` ```rust-solution ```` block right after. The reader makes it an editor that compiles on the Rust Playground and is solved when the output matches exactly. Reader's code and solved state: localStorage `lv-ex:<book>`. Check a book with `node tools/exercises.mjs rust` (every solution must pass, every starter must not). The Rust, Macros and Silicon books have one per letter. Go books use ```` ```go-exercise ```` / ```` ```go-solution ```` with the same `//!` lines (a complete `package main`); these run on codapi's Go sandbox (api.codapi.org, CORS open; go.dev's playground refuses browsers). Adding a language = one entry in `COMPILERS` in learn.js and in tools/exercises.mjs. The Go book has one per letter. Books about doing rather than coding use ```` ```claude-exercise ```` : `//! task:`, two or more `//! check:` lines (each independently true-or-false for an honest reader), `//! hint:`; the reader shows a checklist, solved when every line is ticked, stored in the same `lv-ex:<book>`; the verifier checks the shape.
 - **Exercises are part of every letter, in every book.** A new book ships with an exercise in each letter, and a book without them gets them as the next piece of work on it. The exercise computes the letter's own concept (a yield, a carry, a warp count, a price), in the letter's own names and places, so the reader's hands learn what the letter's prose taught. Nothing is done until `node tools/exercises.mjs <book>` reports 0 problems.
 - All on the reader's device (localStorage `lv-learn:<book>`, `lv-learn-days`). Keep the letter-title pattern: it is the question.
 

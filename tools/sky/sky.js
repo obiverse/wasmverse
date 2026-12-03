@@ -11,7 +11,7 @@ import {
   LineSegments, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer,
 } from 'three';
 
-const WINGS = ['Technology', 'Science', 'Finance', 'Building', 'Making', 'Creative', 'Sovereignty', 'Graphic Novel'];
+const WINGS = ['Technology', 'Science', 'Finance', 'Building', 'Making', 'Creative', 'Sovereignty', 'Graphic Novel', 'Archmage'];   // the newest wing takes the outermost ring, so the older constellations keep their places
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 /** Where every book sits: wings on a tilted ring, books on a golden spiral inside each. */

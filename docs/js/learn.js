@@ -230,7 +230,57 @@ const exLoad = (book) => { try { return JSON.parse(localStorage.getItem(EXKEY(bo
 const exSave = (book, s) => { try { localStorage.setItem(EXKEY(book), JSON.stringify(s)); } catch {} };
 const norm = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trim();
 
+/* ── your turn, away from the page: a task to do with Claude (or anywhere), and a checklist of what done looks like ──
+     ```claude-exercise
+     //! task: what to go and do
+     //! check: one thing that must be true when it is done (repeat)
+     //! hint: a nudge, shown on request
+     ```
+   No compiler can see the reader's conversation, so the checklist is the compiler, and honesty is the reader's.
+   Solved when every line is ticked. Ticks stay on this device, in the same store as the code exercises. */
+export function tasks(content, book) {
+  const store = exLoad(book);
+  const counts = {};
+  content.querySelectorAll('pre > code.language-claude-exercise').forEach((code) => {
+    const pre = code.parentElement, art = pre.closest('.chapter');
+    const ch = art?.id || 'x'; counts[ch] = (counts[ch] || 0) + 1;
+    const id = `${ch}:t${counts[ch]}`;
+    const task = [], check = [], hint = [];
+    code.textContent.replace(/\n$/, '').split('\n').forEach((l) => {
+      const m = l.match(/^\/\/!\s*(task|check|hint):\s?(.*)$/);
+      if (m) ({ task, check, hint })[m[1]].push(m[2]);
+    });
+    const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    const ticks = store[id]?.checks || [];
+    const el = document.createElement('section');
+    el.className = 'ex ex-task-only'; el.dataset.ex = id;
+    el.setAttribute('aria-label', 'Exercise');
+    el.innerHTML = `<p class="ex-kicker"><span class="ex-dot" aria-hidden="true"></span>Your turn</p>
+      <p class="ex-task">${rich(task.join(' '))}</p>
+      <ul class="ex-checks">${check.map((c, i) => `<li><label><input type="checkbox" ${ticks[i] ? 'checked' : ''}><span>${rich(c)}</span></label></li>`).join('')}</ul>
+      <div class="ex-actions">
+        ${hint.length ? '<button class="ex-btn ex-hint" type="button">A hint</button>' : ''}
+        <button class="ex-btn ex-reset" type="button">Start over</button>
+      </div>
+      <p class="ex-hint-text" hidden>${rich(hint.join(' '))}</p>
+      <p class="ex-small">Done when every line is true. Nobody checks this but you, which is the point.</p>`;
+    pre.replaceWith(el);
+    const boxes = [...el.querySelectorAll('input[type=checkbox]')];
+    const settle = () => {
+      const checks = boxes.map((b) => b.checked), all = checks.length > 0 && checks.every(Boolean);
+      const was = store[id]?.solved;
+      store[id] = { ...(store[id] || {}), checks, solved: all ? (was || Date.now()) : 0 };
+      exSave(book, store); el.classList.toggle('solved', all);
+    };
+    if (ticks.length && ticks.every(Boolean) && ticks.length === boxes.length) el.classList.add('solved');
+    boxes.forEach((b) => b.addEventListener('change', settle));
+    el.querySelector('.ex-hint')?.addEventListener('click', (e) => { const h = el.querySelector('.ex-hint-text'); h.hidden = !h.hidden; e.target.textContent = h.hidden ? 'A hint' : 'Hide the hint'; });
+    el.querySelector('.ex-reset').addEventListener('click', () => { boxes.forEach((b) => { b.checked = false; }); settle(); });
+  });
+}
+
 export function exercises(content, book) {
+  tasks(content, book);
   const store = exLoad(book);
   const counts = {};
   content.querySelectorAll('pre > code.language-rust-exercise, pre > code.language-go-exercise').forEach((code) => {

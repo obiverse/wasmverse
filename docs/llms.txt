@@ -1,8 +1,12 @@
 # The Letterverse
 
-> The Letterverse is a free library of 60 treatises (2,040 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
+> The Letterverse is a free library of 61 treatises (2,076 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
 
 Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://github.com/obiverse/wasmverse.
+
+## Archmage wing
+
+- [How to Work with Claude, from the First Question to a Trusted Partner](https://obiverse.github.io/wasmverse/books/familiar.html): Everyone has talked to Claude; almost nobody works with it. What the model is and how it reads, the brief that gets the right thing first time, giving it eyes and…
 
 ## Technology wing
 
