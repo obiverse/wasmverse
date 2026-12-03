@@ -58,15 +58,16 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (62 books, 2,124 letters)
+## Current Library (63 books, 2,168 letters)
 
-### Archmage Wing (the Claude series: 2 of 6 books, 84 letters)
+### Archmage Wing (the Claude series: 3 of 6 books, 128 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
 | Letters on the Software Factory (Claude Code, the factory around the partner) | 48 | factory.md |
+| Letters on the Moving Picture (animation and visual work: SVG, CSS, canvas, three.js, Blender, Manim, Remotion, ffmpeg) | 44 | picture.md |
 
-The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two); never assert a feature, limit or price the sheet marks unverified.
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |
@@ -227,6 +228,7 @@ Every letter is built to be remembered, with no extra authoring:
 ## Pictures and labs in the letters
 
 - Blender renders: `tools/art/silicon.py` builds four scenes from geometry (lattice, MOSFET, wafer, metal stack) with a transparent film; `sh tools/art/silicon-ship.sh` trims and ships them to `docs/art/silicon/<name>.webp` (1400 wide) and `<name>-700.webp`. In the markdown: `<figure class="art"><img srcset=…><figcaption>…</figcaption></figure>`.
+- Inline animated SVG: a letter may carry `<figure class="art"><svg …>` with SMIL only (no script), kept contiguous (marked ends a raw-HTML block at a blank line); `.chapter figure.art svg` sizes it. The Moving Picture book's letters 7–10 do this.
 - Interactive labs: `<!-- LAB:id -->` in the markdown; `docs/js/labs.js` maps the id to its init. The silicon book's three (`silicon-mosfet`, `silicon-wafer`, `silicon-simt`) live in `docs/js/silicon-labs.js`, 2D canvas, loaded when scrolled to. The wafer lab adds three.js (`tools/sky/wafer3d.js` → `docs/js/wafer3d.js`, `npm run build:wafer`) only on a capable desktop; everyone else gets the same wafer in 2D.
 
 ## The Sky (front door art)

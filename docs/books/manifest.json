@@ -980,6 +980,25 @@
       ]
     },
     {
+      "id": "picture",
+      "title": "Letters on the Moving Picture",
+      "subtitle": "A Treatise on Animation and Visual Work with Claude, from the First Frame to the Finished Film",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/picture.md",
+      "symbol": "ananse",
+      "accent": "#d98ab0",
+      "letters": 44,
+      "parts": 7,
+      "topic": "Animation with Claude",
+      "headline": "Animation and Visual Work with Claude from First Principles",
+      "category": "Archmage",
+      "description": "Claude does not paint pixels. It writes the picture as text and looks at the result, and that pair is the whole secret of visual work with it. SVG that draws itself, motion in CSS that respects the viewer, the canvas captured to video, a three.js scene lit and in motion, stills and animations rendered from Blender by Python, a mathematics explainer in Manim, a film in Remotion, delivery with ffmpeg at the sizes WhatsApp and YouTube need, and the critique loop that trains the eye. The masquerade is the model. The third book of the Archmage series.",
+      "next": [
+        "factory",
+        "canvas"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",

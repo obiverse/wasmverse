@@ -1934,5 +1934,6 @@ body:not([data-theme="parchment"]):not([data-theme="sepia"]):not([data-theme="da
 /* ── pictures in the letters (Blender renders, transparent film) ── */
 .chapter figure.art { margin: 2rem 0; text-align: center; }
 .chapter figure.art img { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; border-radius: 10px; }
+.chapter figure.art svg { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; }
 .chapter figure.art figcaption { margin: 0.7rem auto 0; max-width: 620px; font: 400 0.88rem/1.5 var(--font-ui); color: var(--text-dim); }
 [data-theme="parchment"] .chapter figure.art img, [data-theme="sepia"] .chapter figure.art img, [data-theme="dawn"] .chapter figure.art img { background: #0e1220; padding: 0.6rem; }
