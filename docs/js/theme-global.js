@@ -171,3 +171,7 @@ applyMode(currentMode);
 // Create UI
 createToggle();
 createAfricanPattern();
+
+/* Depth: loaders on every page, the 3D layer behind a book's hero (js/depth.js), once the page has finished */
+const loadDepth = () => import('./depth.js').catch(() => {});
+if (document.readyState === 'complete') loadDepth(); else addEventListener('load', loadDepth, { once: true });

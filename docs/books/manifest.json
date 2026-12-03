@@ -999,6 +999,25 @@
       ]
     },
     {
+      "id": "word",
+      "title": "Letters on the Written Word",
+      "subtitle": "A Treatise on Writing, Research and Translation with Claude, from the Blank Page to the Bound Book",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/word.md",
+      "symbol": "sankofa",
+      "accent": "#a98ad9",
+      "letters": 44,
+      "parts": 7,
+      "topic": "Writing with Claude",
+      "headline": "Writing and Research with Claude from First Principles",
+      "category": "Archmage",
+      "description": "Claude is the scribe, the commentator in the margin, the corrector and the copyist; the author is you. Capturing your voice from samples, structure as the brief, the editor who names faults instead of rewriting, research with sources that exist, the application, proposal, essay, speech and story, a book-length work run as a folder with a style guide and parallel drafting, translation into and out of African languages with their orthographies and fonts, and publishing from Markdown to Word, PDF, EPUB and the web. The scriptorium of Timbuktu is the model. The fourth book of the Archmage series.",
+      "next": [
+        "rhetoric",
+        "picture"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",

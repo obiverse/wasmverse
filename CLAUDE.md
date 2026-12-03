@@ -58,16 +58,17 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (63 books, 2,168 letters)
+## Current Library (64 books, 2,212 letters)
 
-### Archmage Wing (the Claude series: 3 of 6 books, 128 letters)
+### Archmage Wing (the Claude series: 4 of 6 books, 172 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
 | Letters on the Software Factory (Claude Code, the factory around the partner) | 48 | factory.md |
 | Letters on the Moving Picture (animation and visual work: SVG, CSS, canvas, three.js, Blender, Manim, Remotion, ffmpeg) | 44 | picture.md |
+| Letters on the Written Word (writing, research and translation with Claude; the long work as a folder; pandoc, Typst, EPUB) | 44 | word.md |
 
-The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three); never assert a feature, limit or price the sheet marks unverified.
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |

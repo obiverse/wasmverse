@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "16259cae09cce9d2",
+    "hash": "0979da52415ef419",
     "lastmod": "2026-12-03"
   },
   "/books/wasm.html": {
@@ -221,6 +221,10 @@
   },
   "/books/picture.html": {
     "hash": "ed3354146ab827e2",
+    "lastmod": "2026-12-03"
+  },
+  "/books/word.html": {
+    "hash": "df3d2b222108be5c",
     "lastmod": "2026-12-03"
   },
   "/books/payload.html": {
