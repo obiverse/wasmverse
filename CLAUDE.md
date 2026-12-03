@@ -58,14 +58,15 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (61 books, 2,076 letters)
+## Current Library (62 books, 2,124 letters)
 
-### Archmage Wing (the Claude series: 1 of 6 books, 36 letters)
+### Archmage Wing (the Claude series: 2 of 6 books, 84 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
+| Letters on the Software Factory (Claude Code, the factory around the partner) | 48 | factory.md |
 
-The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one); never assert a feature, limit or price the sheet marks unverified.
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |

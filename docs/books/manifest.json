@@ -961,6 +961,25 @@
       ]
     },
     {
+      "id": "factory",
+      "title": "Letters on the Software Factory",
+      "subtitle": "A Treatise on Claude Code, from the First Session to the Factory That Runs Itself",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/factory.md",
+      "symbol": "funtun",
+      "accent": "#7fb2d9",
+      "letters": 48,
+      "parts": 7,
+      "topic": "Claude Code",
+      "headline": "Claude Code from First Principles: Build a Software Factory",
+      "category": "Archmage",
+      "description": "Claude Code is Claude with hands: it reads your files, runs your commands and changes your code. The people who use it well build a factory around it. CLAUDE.md as the jig, tests as the gauge, hooks as the interlock, skills, subagents, worktrees and MCP as the specialist shops and suppliers, headless runs and CI as the night shift, and the cost of every cut. Modelled on Suame Magazine in Kumasi. The second book of the Archmage series.",
+      "next": [
+        "familiar",
+        "making"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",
