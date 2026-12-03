@@ -6,7 +6,7 @@ Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://gi
 
 ## Archmage wing
 
-- [How to Work with Claude, from the First Question to a Trusted Partner](https://obiverse.github.io/wasmverse/books/familiar.html): Everyone has talked to Claude; almost nobody works with it. What the model is and how it reads, the brief that gets the right thing first time, giving it eyes and…
+- [How to Work with Claude: From Beginner to Trusted Partner](https://obiverse.github.io/wasmverse/books/familiar.html): Everyone has talked to Claude; almost nobody works with it. What the model is and how it reads, the brief that gets the right thing first time, giving it eyes and…
 
 ## Technology wing
 
