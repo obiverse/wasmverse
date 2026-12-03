@@ -21,6 +21,7 @@ body{overflow-x:clip}
 .lv-amb{position:absolute;top:-12vh;bottom:-6vh;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none}
 .lv-amb>canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
 .lv-amb.amb-on>canvas{opacity:1}
+.sky>.lv-amb-sky{position:absolute;inset:0;top:0;bottom:0;left:0;width:100%;transform:none;z-index:-1}
 @media(prefers-reduced-motion:reduce){img.lv-ld,.lv-prog.go{animation:none}}
 `;
 const style = document.createElement('style');
@@ -47,6 +48,23 @@ document.addEventListener('click', (e) => {
   bar.classList.remove('go'); void bar.offsetWidth; bar.classList.add('go');
 });
 addEventListener('pageshow', () => bar.classList.remove('go'));
+
+/* the 3D on the front door: shapes that frame the sky's constellations, always at night like the sky itself */
+const sky = document.querySelector('.sky');
+const okay = () => { const n = navigator.connection || {};
+  return !matchMedia('(prefers-reduced-motion: reduce)').matches && !n.saveData && !/2g|3g/.test(n.effectiveType || '') && !(navigator.deviceMemory && navigator.deviceMemory < 4); };
+if (sky && okay()) {
+  const host = document.createElement('div');
+  host.className = 'lv-amb lv-amb-sky'; host.setAttribute('aria-hidden', 'true');
+  const sc = sky.querySelector('.sky-canvas');
+  if (sc) sc.after(host); else sky.prepend(host);   // above the stars, under the words
+  const go = () => import('/js/scene.js')
+    .then((m) => m.ambient(host, { night: true, colors: ['#e4c98a', '#9b6dff', '#38d0ff', '#ff6b81', '#22d3aa', '#ffd84d'],
+      shapes: [[7.8, 3.0, -6, 0.9, 'torus'], [8.6, -2.6, -7, 1.0, 'knot'], [5.2, -3.5, -3, 0.5, 'gem'],
+        [6.6, 4.8, -9, 0.6, 'pill'], [-7.6, -3.6, -5, 0.6, 'gem'], [-2.6, 4.6, -9, 0.42, 'sphere']] }))
+    .catch(() => host.remove());
+  (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(go, { timeout: 2500 });
+}
 
 /* the 3D behind a book's hero */
 const hero = document.querySelector('.bp-hero');
