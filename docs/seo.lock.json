@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "0979da52415ef419",
+    "hash": "6a4d42a725c64258",
     "lastmod": "2026-12-03"
   },
   "/books/wasm.html": {
@@ -227,6 +227,10 @@
     "hash": "df3d2b222108be5c",
     "lastmod": "2026-12-03"
   },
+  "/books/business.html": {
+    "hash": "f3f14a7d878518de",
+    "lastmod": "2026-12-03"
+  },
   "/books/payload.html": {
     "hash": "97f655a053bd790b",
     "lastmod": "2026-11-30"
@@ -264,7 +268,7 @@
     "lastmod": "2026-11-30"
   },
   "/read.html": {
-    "hash": "7d259e5196071702",
-    "lastmod": "2026-11-30"
+    "hash": "dbaabdb14e72e9fb",
+    "lastmod": "2026-12-03"
   }
 }

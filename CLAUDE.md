@@ -58,17 +58,18 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (64 books, 2,212 letters)
+## Current Library (65 books, 2,256 letters)
 
-### Archmage Wing (the Claude series: 4 of 6 books, 172 letters)
+### Archmage Wing (the Claude series: 5 of 6 books, 216 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
 | Letters on the Software Factory (Claude Code, the factory around the partner) | 48 | factory.md |
 | Letters on the Moving Picture (animation and visual work: SVG, CSS, canvas, three.js, Blender, Manim, Remotion, ffmpeg) | 44 | picture.md |
 | Letters on the Written Word (writing, research and translation with Claude; the long work as a folder; pandoc, Typst, EPUB) | 44 | word.md |
+| Letters on the Business of One (the one-person company: plain-text books, tax and invoices by country, WhatsApp, the disclosed customer agent, scheduled work) | 44 | business.md |
 
-The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four); never assert a feature, limit or price the sheet marks unverified.
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four, `business/FACTS.md` for book five); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |
@@ -181,7 +182,9 @@ docs/
   js/
     library.js             Hub logic (cards, filtering, canvas animations)
     reader.js              Reader logic (sidebar, scrollspy, chapters, demos)
-    search.js              Global Cmd+K search (Euler TF-IDF)
+    search.js              The search window (⌘K, "/", any [data-search-open], ?q=): facets by wing, sorts, Markov "where next"
+    search-engine.js       BM25 over the prebuilt index × a Markov-chain prior; typo, prefix and phrase aware; also orders the shelf
+    search-terms.js        The one tokenizer, shared by the index builder and the query
     theme-global.js        Dark/light/system theme toggle
     marked.min.js          Markdown parser
     book.js                spineHTML / coverHTML / renderShelf / headline / summary — every book drawn from manifest.json
@@ -189,6 +192,8 @@ docs/
   art/                     nebula-*.webp (Blender: tools/art/nebula.py, ship.sh) and sky-*.webp (stills of the live sky)
   js/sky.js                The front door's sky (three.js, built from tools/sky/sky.js): stars = books, constellations = wings
   books/{id}.html          One static page per book (tools/books.mjs) — what links, crawlers and WhatsApp see
+  search/                  The search index (tools/search.mjs, run by books.mjs): meta.json (one card per letter, ~70 KB
+                           gzipped), t/<xx>.json (terms and phrases by first two letters), g/<id>.json (abstracts)
   og/{id}.jpg              Share card per book (tools/og/build.sh)
   seo.config.mjs           The site described once (SEO framework, tools/seo/); seo.lock.json dates pages by content
   euler-shell.js           Wasm↔JS bridge (boot, persist, theme, typography)

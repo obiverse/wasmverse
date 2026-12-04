@@ -1018,6 +1018,25 @@
       ]
     },
     {
+      "id": "business",
+      "title": "Letters on the Business of One",
+      "subtitle": "A Treatise on Running a One-Person Company with Claude, from the First Ledger Line to the Agent That Works While You Sleep",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/business.md",
+      "symbol": "fawohodie",
+      "accent": "#8cc79a",
+      "letters": 44,
+      "parts": 7,
+      "topic": "Running a business with Claude",
+      "headline": "Run a One-Person Business with Claude from First Principles",
+      "category": "Archmage",
+      "description": "One principal who decides and signs; Claude as the clerks, agents, correspondent and crier of a merchant house. Writing the business down, plain-text books and spreadsheets, pricing, cash flow, invoices and tax for Rwanda, Kenya, Nigeria, Ghana and South Africa, WhatsApp and the customer agent that says what it is, marketing on a small budget, contracts and data protection drafted for a lawyer to check, and the work that runs on a schedule with a log and an off switch. A one-woman coffee roastery in Kigali is the running example. The fifth book of the Archmage series.",
+      "next": [
+        "enterprise",
+        "word"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",
