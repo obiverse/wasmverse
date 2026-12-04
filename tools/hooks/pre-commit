@@ -2,6 +2,8 @@
 # SEO must match the pages being committed: heads, lastmod (seo.lock.json) and crawl files.
 # The Letterverse lives in docs/ (served at /wasmverse/), so its config is docs/seo.config.mjs.
 # Installed by port.sh (git config core.hooksPath tools/hooks). Skip once: git commit --no-verify
+# The search index (docs/search/) must match the books too.
+node tools/search.mjs --check || exit 1
 node tools/seo.mjs docs/seo.config.mjs --check >/dev/null 2>&1 && exit 0
 node tools/seo.mjs docs/seo.config.mjs --check | grep -E '^stale [^:]'
 echo "seo: run  node tools/books.mjs  then add what it wrote, and commit again"

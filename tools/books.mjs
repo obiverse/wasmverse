@@ -1,6 +1,6 @@
 // One page per book, from docs/books/manifest.json and each book's markdown:
 //   node tools/books.mjs        writes docs/books/<id>.html, the home page's static list of books,
-//                               then runs tools/seo.mjs (heads, sitemap, llms.txt, lastmod)
+//                               then runs tools/seo.mjs (heads, sitemap, llms.txt, lastmod) and tools/search.mjs (the search index)
 // Why static pages: link previews (WhatsApp) and most crawlers never run JavaScript, so read.html?book=x
 // looked like one empty page to them. Each book page carries its own share card, contents and opening text.
 // Share-card pictures: sh tools/og/build.sh (slower; needs Chrome).
@@ -170,3 +170,4 @@ console.log('wrote docs/index.html (the list of books)');
 
 // 3. heads, sitemap, llms.txt, lastmod
 execFileSync('node', [join(ROOT, 'tools/seo.mjs'), join(DOCS, 'seo.config.mjs')], { stdio: 'inherit' });
+execFileSync('node', [join(ROOT, 'tools/search.mjs')], { stdio: 'inherit' });

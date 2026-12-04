@@ -700,6 +700,10 @@
   transition: all 0.25s;
 }
 
+#mobile-search { display: none; position: fixed; top: 0.8rem; left: calc(0.8rem + 50px); z-index: 200; width: 42px; height: 42px;
+  align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--bg-elevated);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--gold); cursor: pointer; border-radius: 8px; }
+#mobile-search svg { width: 18px; height: 18px; }
 #mobile-toggle:hover { border-color: var(--gold-dim); background: rgba(201,169,110,0.1); }
 #mobile-toggle:active { transform: scale(0.92); }
 
@@ -999,7 +1003,7 @@ body { font-size: var(--font-size, 19px); line-height: var(--line-height, 1.85);
   #app.visible { grid-template-columns: 1fr; }
   #sidebar { transform: translateX(-100%); }
   #sidebar.open { transform: translateX(0); box-shadow: 4px 0 30px rgba(0,0,0,0.6); }
-  #mobile-toggle { display: flex; }
+  #mobile-toggle, #mobile-search { display: flex; }
   /* Clear the fixed mobile toggle (≈52px) so sidebar header content isn't hidden behind it */
   #sidebar-header { padding-left: 3.6rem; }
   #content { grid-column: 1; padding: 2.5rem 1.2rem 5rem; }

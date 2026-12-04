@@ -17,6 +17,7 @@ import * as idb from './idb.js';
 import * as nostr from './nostr-shell.js';
 import { adinkraSVGs } from './adinkra.js';
 import { renderShelf, plainTopic } from './book.js';
+import * as searchEngine from './search-engine.js';
 
 const [euler] = await Promise.all([boot(), nostr.restoreSession()]);
 applyTheme();
@@ -306,7 +307,8 @@ function initControls(manifest) {
 
   controls.innerHTML = `
     <div class="lib-stats">${manifest.books.length} treatises &middot; ${totalLetters} letters</div>
-    <input type="search" class="lib-search" id="lib-search" placeholder="Search treatises... (or \u2318K for deep search)">
+    <input type="search" class="lib-search" id="lib-search" placeholder="Search books and letters\u2026" aria-label="Search books and letters">
+    <p class="search-hint" id="lib-search-hint" hidden></p>
     <div class="ctrl-group ctrl-categories" id="filter-group">
       <button class="ctrl-btn active" data-filter="all">All <span class="ctrl-count">${manifest.books.length}</span></button>
       ${catBtns}
@@ -315,6 +317,8 @@ function initControls(manifest) {
       <button class="ctrl-btn active" data-sort="default">Default</button>
       <button class="ctrl-btn" data-sort="title">A-Z</button>
       <button class="ctrl-btn" data-sort="progress">Progress</button>
+      <button class="ctrl-btn" data-sort="size">Longest</button>
+      <button class="ctrl-btn" data-sort="central">Most central</button>
     </div>`;
 
   sectionLabel.after(controls);
@@ -346,19 +350,29 @@ function initControls(manifest) {
     filterBooks(btn.dataset.filter);
   });
 
-  // Search
+  // Search: the same engine as the search window, so the shelf orders itself by how well each book answers
   let searchTimer;
   controls.querySelector('#lib-search').addEventListener('input', e => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => filterBySearch(e.target.value.toLowerCase().trim()), 200);
+    searchTimer = setTimeout(() => filterBySearch(e.target.value.trim()), 150);
   });
+  [...document.querySelectorAll('#books-grid .book-card')].forEach((c, i) => { c.dataset.order = i; });
 }
 
-function sortBooks(key) {
+async function sortBooks(key) {
   const grid = document.getElementById('books-grid');
   const cards = [...grid.querySelectorAll('.book-card')];
 
-  if (key === 'title') {
+  if (key === 'default') {
+    cards.sort((a, b) => a.dataset.order - b.dataset.order);
+  } else if (key === 'size') {
+    cards.sort((a, b) => (b.dataset.letters || 0) - (a.dataset.letters || 0));
+  } else if (key === 'central') {
+    // the stationary distribution of a reader walking the library's links (tools/search.mjs)
+    const m = await searchEngine.load().catch(() => null); if (!m) return;
+    const r = Object.fromEntries(m.books.map((b) => [b.id, m.docs[b.d].r]));
+    cards.sort((a, b) => (r[b.dataset.book] || 0) - (r[a.dataset.book] || 0));
+  } else if (key === 'title') {
     cards.sort((a, b) => a.querySelector('.card-title').textContent.localeCompare(b.querySelector('.card-title').textContent));
   } else if (key === 'progress') {
     cards.sort((a, b) => {
@@ -382,14 +396,32 @@ function filterBooks(category) {
   });
 }
 
-function filterBySearch(query) {
-  document.querySelectorAll('.book-card').forEach(card => {
-    if (!query || card.textContent.toLowerCase().includes(query)) {
-      card.classList.remove('filtered-out');
-    } else {
-      card.classList.add('filtered-out');
-    }
-  });
+let searchSeq = 0;
+async function filterBySearch(query) {
+  const grid = document.getElementById('books-grid'), hint = document.getElementById('lib-search-hint');
+  const cards = [...grid.querySelectorAll('.book-card')], my = ++searchSeq;
+  if (!query) {
+    cards.forEach(c => c.classList.remove('filtered-out', 'search-hit'));
+    hint.hidden = true;
+    sortBooks(document.querySelector('#sort-group .ctrl-btn.active')?.dataset.sort || 'default');
+    return;
+  }
+  let ranked;
+  try { ranked = await searchEngine.rankBooks(query); } catch {
+    const q = query.toLowerCase(); // offline before the index was ever fetched: the old way, plain text
+    cards.forEach(c => c.classList.toggle('filtered-out', !c.textContent.toLowerCase().includes(q)));
+    return;
+  }
+  if (my !== searchSeq) return;
+  const rank = new Map(ranked.map(([id, , n], i) => [id, [i, n]]));
+  cards.forEach(c => c.classList.toggle('filtered-out', !rank.has(c.dataset.book)));
+  cards.filter(c => rank.has(c.dataset.book)).sort((a, b) => rank.get(a.dataset.book)[0] - rank.get(b.dataset.book)[0]).forEach(c => grid.appendChild(c));
+  const letters = (await searchEngine.query(query)).results.filter(r => r.doc.k === 'l').length;
+  if (my !== searchSeq) return;
+  hint.hidden = false;
+  hint.innerHTML = ranked.length
+    ? `${ranked.length} book${ranked.length === 1 ? '' : 's'}, best first. <a href="#" data-search-open="${query.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]))}">See the ${letters.toLocaleString('en')} letter${letters === 1 ? '' : 's'} that match \u2192</a>`
+    : 'No book answers that yet. Try another word.';
 }
 
 /* ═══════════════════════════════════════════════
@@ -455,6 +487,7 @@ async function loadLibrary() {
       card.dataset.book = book.id;
       card.dataset.category = book.category || 'Other';
       card.dataset.progress = pct.toFixed(2);
+      card.dataset.letters = book.letters || 0;
       card.style.setProperty('--card-accent', book.accent || '#c9a96e');
       // Stagger reveal via CSS custom property
       card.style.setProperty('--reveal-delay', `${idx * 0.04}s`);

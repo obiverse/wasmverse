@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://obiverse.github.io/wasmverse/read.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://obiverse.github.io/wasmverse/og-image.jpg">
-  <meta property="og:image:alt" content="The Letterverse: its 64 books as stars in a night sky, in constellations by wing">
+  <meta property="og:image:alt" content="The Letterverse: its 65 books as stars in a night sky, in constellations by wing">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,6 +60,7 @@
 
 <div id="app">
   <button id="mobile-toggle" aria-label="Toggle navigation">&#9776;</button>
+  <button id="mobile-search" data-search-open aria-label="Search the library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
   <div id="sidebar-overlay"></div>
 
   <nav id="sidebar">
@@ -77,6 +78,7 @@
       <div id="starmap" class="starmap"></div>
     </div>
     <div id="sidebar-controls">
+      <button class="sidebar-ctrl-btn" data-search-open title="Search every letter (&#8984;K or /)">Search</button>
       <button class="sidebar-ctrl-btn" id="btn-theme" title="Theme">&#9681;</button>
       <button class="sidebar-ctrl-btn" id="btn-typo" title="Typography">Aa</button>
       <button class="sidebar-ctrl-btn" id="btn-export" title="Export">&#8615;</button>

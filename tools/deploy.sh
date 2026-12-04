@@ -7,7 +7,8 @@
 set -e
 cd "$(git rev-parse --show-toplevel)"
 node tools/seo.mjs docs/seo.config.mjs --check >/dev/null || { node tools/seo.mjs docs/seo.config.mjs --check | grep '^stale'; echo "run: node tools/books.mjs, commit, deploy again"; exit 1; }
-[ -z "$(git status --porcelain -- docs/seo.config.mjs docs/seo.lock.json docs/robots.txt docs/sitemap.xml docs/llms.txt docs/books/*.html)" ] || { echo "commit the seo files first"; exit 1; }
+node tools/search.mjs --check
+[ -z "$(git status --porcelain -- docs/search docs/seo.config.mjs docs/seo.lock.json docs/robots.txt docs/sitemap.xml docs/llms.txt docs/books/*.html)" ] || { echo "commit the seo files first"; exit 1; }
 branch=$(git rev-parse --abbrev-ref HEAD)
 git fetch -q origin "$branch" 2>/dev/null || true
 base=$(git rev-parse -q --verify "origin/$branch" || git rev-list --max-parents=0 HEAD | tail -1)

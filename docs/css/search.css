@@ -175,9 +175,58 @@
   letter-spacing: 0.03em;
 }
 
-/* Responsive */
-@media (max-width: 480px) {
-  .search-overlay { padding-top: 5vh; }
-  .search-modal { width: 95%; border-radius: 12px; }
-  .search-kbd { display: none; }
+/* Facets and sort */
+.search-modal { max-width: 680px; }
+.search-results { max-height: 58vh; }
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-kbd { cursor: pointer; }
+.search-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: space-between; padding: 0.5rem 1.2rem 0; }
+.search-bar:empty, .search-chips:empty { display: none; }
+.search-chips, .search-sort { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.search-sort[hidden] { display: none; }
+.search-chips button, .search-sort button {
+  font: 500 0.68rem/1 var(--font-ui, system-ui); color: var(--text-dim); background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 0.35rem 0.65rem; cursor: pointer;
 }
+.search-chips button i { font-style: normal; opacity: 0.6; margin-left: 0.2rem; }
+.search-chips button:hover, .search-sort button:hover { color: var(--text-bright); border-color: var(--gold-dim); }
+.search-chips button.on, .search-sort button.on { color: var(--gold-bright); border-color: var(--gold-dim); background: rgba(201,169,110,0.1); }
+.search-group {
+  padding: 0.7rem 1.2rem 0.3rem; font: 600 0.6rem/1 var(--font-ui, system-ui); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-dim);
+}
+.search-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--acc, var(--gold)); margin-right: 0.45rem; vertical-align: 0.05rem; }
+.search-facts { float: right; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
+.search-result { border-left: 2px solid transparent; }
+.search-result.focused, .search-result:hover { border-left-color: var(--acc, var(--gold)); }
+.search-result.is-book .search-result-title { font-size: 1.08rem; }
+.search-result-title mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--gold-dim); text-underline-offset: 3px; }
+.search-status b { color: var(--gold); font-weight: 600; }
+.search-more { display: block; padding: 0.9rem 1.2rem; text-align: center; color: var(--gold); font: 500 0.8rem var(--font-ui, system-ui); text-decoration: none; }
+.search-more:hover { background: rgba(201,169,110,0.06); }
+html.search-open { overflow: hidden; }
+
+/* A visible way in, for readers without a keyboard */
+.search-trigger {
+  display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;
+  font: 500 0.8rem/1 var(--font-ui, system-ui); color: var(--text-dim);
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border, rgba(255,255,255,0.1)); border-radius: 999px; padding: 0.45rem 0.8rem;
+}
+.search-trigger:hover { color: var(--gold-bright); border-color: var(--gold-dim); }
+.search-trigger svg { width: 14px; height: 14px; }
+.search-hint { margin: 0.4rem 0 0; font: 0.8rem/1.4 var(--font-ui, system-ui); color: var(--text-dim); }
+.search-hint a { color: var(--gold); }
+
+/* Phones: the whole screen is the search */
+@media (max-width: 600px) {
+  .search-overlay { padding-top: 0; align-items: stretch; }
+  .search-modal { width: 100%; max-width: none; height: 100dvh; border-radius: 0; border: 0; display: flex; flex-direction: column; }
+  .search-results { max-height: none; flex: 1; }
+  .search-footer { display: none; }
+  .search-input { font-size: 16px; }
+  .search-chips, .search-sort { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .search-bar { flex-direction: column; flex-wrap: nowrap; }
+  .search-facts { float: none; margin-left: 0.5rem; }
+}
+.search-status:empty { display: none; }
+.search-chips button, .search-sort button { white-space: nowrap; flex: none; }
