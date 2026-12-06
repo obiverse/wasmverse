@@ -58,9 +58,9 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (65 books, 2,256 letters)
+## Current Library (66 books, 2,300 letters)
 
-### Archmage Wing (the Claude series: 5 of 6 books, 216 letters)
+### Archmage Wing (the Claude series: all 6 books, 260 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Familiar (Working with Claude, for everyone) | 36 | familiar.md |
@@ -68,8 +68,9 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 | Letters on the Moving Picture (animation and visual work: SVG, CSS, canvas, three.js, Blender, Manim, Remotion, ffmpeg) | 44 | picture.md |
 | Letters on the Written Word (writing, research and translation with Claude; the long work as a folder; pandoc, Typst, EPUB) | 44 | word.md |
 | Letters on the Business of One (the one-person company: plain-text books, tax and invoices by country, WhatsApp, the disclosed customer agent, scheduled work) | 44 | business.md |
+| Letters on the Archmage (building on the API: evals and judges, caching, batch and routing, latency, tools, retrieval, agents and Managed Agents, injection, privacy law, launch, upgrades, teaching) | 44 | archmage.md |
 
-The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four, `business/FACTS.md` for book five); never assert a feature, limit or price the sheet marks unverified.
+The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four, `business/FACTS.md` for book five, `archmage/FACTS.md` for book six); never assert a feature, limit or price the sheet marks unverified.
 
 ### Technology Wing (23 books, 736 letters)
 | Book | Letters | File |
@@ -182,13 +183,14 @@ docs/
   js/
     library.js             Hub logic (cards, filtering, canvas animations)
     reader.js              Reader logic (sidebar, scrollspy, chapters, demos)
-    search.js              The search window (⌘K, "/", any [data-search-open], ?q=): facets by wing, sorts, Markov "where next"
+    search.js              The search window (⌘K, "/", the Search box in every page's nav and the hero, any [data-search-open], ?q=): recent searches, things to try, subjects as doors, facets by wing, sorts, Markov "where next"
     search-engine.js       BM25 over the prebuilt index × a Markov-chain prior; typo, prefix and phrase aware; also orders the shelf
     search-terms.js        The one tokenizer, shared by the index builder and the query
     theme-global.js        Dark/light/system theme toggle
     marked.min.js          Markdown parser
     book.js                spineHTML / coverHTML / renderShelf / headline / summary — every book drawn from manifest.json
     adinkra.js             The Adinkra symbols, one source for cards, spines and covers
+    wings.js               The wings in shelf order with a plain-words blurb each: the front door's subjects, the library's filters, the search window's doors
   art/                     nebula-*.webp (Blender: tools/art/nebula.py, ship.sh) and sky-*.webp (stills of the live sky)
   js/sky.js                The front door's sky (three.js, built from tools/sky/sky.js): stars = books, constellations = wings
   books/{id}.html          One static page per book (tools/books.mjs) — what links, crawlers and WhatsApp see

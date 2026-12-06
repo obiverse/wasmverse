@@ -1037,6 +1037,25 @@
       ]
     },
     {
+      "id": "archmage",
+      "title": "Letters on the Archmage",
+      "subtitle": "A Treatise on Building with Claude, from the First Call to the Product That Serves Thousands, Measured, Affordable and Safe",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/archmage.md",
+      "symbol": "dwennimmen",
+      "accent": "#d4b25c",
+      "letters": 44,
+      "parts": 7,
+      "topic": "Building products on the Claude API",
+      "headline": "Build Products on the Claude API from First Principles",
+      "category": "Archmage",
+      "description": "The master caster and the molten metal: building products on the Claude API as the bronze-casters' guild of Benin built for the court. The Messages API and tokens, the system prompt as a commission, evals with graders, a calibrated judge and honest error bars, cost cut by caching, batch and routing, latency and rate limits, tools, structured output, retrieval with citations, workflows and agents (the Agent SDK and Managed Agents), hallucination, prompt injection, privacy under African data-protection law, red-teaming, launch, model upgrades and teaching the next apprentice. A dairy cooperative's farmer assistant in Nyeri, Kenya, is the running example. The sixth and last book of the Archmage series.",
+      "next": [
+        "compound-ai",
+        "familiar"
+      ]
+    },
+    {
       "id": "payload",
       "title": "Letters on the Sovereign Workshop",
       "subtitle": "A Treatise on Payload CMS, from the First Collection to the Thousand-Client Agency",

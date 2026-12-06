@@ -1,6 +1,6 @@
 # The Letterverse
 
-> The Letterverse is a free library of 65 treatises (2,256 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
+> The Letterverse is a free library of 66 treatises (2,300 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
 
 Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://github.com/obiverse/wasmverse.
 
@@ -11,6 +11,7 @@ Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://gi
 - [Animation and Visual Work with Claude from First Principles](https://obiverse.github.io/wasmverse/books/picture.html): Claude does not paint pixels. It writes the picture as text and looks at the result, and that pair is the whole secret of visual work with it.
 - [Writing and Research with Claude from First Principles](https://obiverse.github.io/wasmverse/books/word.html): Claude is the scribe, the commentator in the margin, the corrector and the copyist; the author is you.
 - [Run a One-Person Business with Claude from First Principles](https://obiverse.github.io/wasmverse/books/business.html): One principal who decides and signs; Claude as the clerks, agents, correspondent and crier of a merchant house.
+- [Build Products on the Claude API from First Principles](https://obiverse.github.io/wasmverse/books/archmage.html): The master caster and the molten metal: building products on the Claude API as the bronze-casters' guild of Benin built for the court.
 
 ## Technology wing
 

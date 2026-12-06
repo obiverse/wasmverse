@@ -1,271 +1,275 @@
 {
   "/": {
-    "hash": "6a4d42a725c64258",
-    "lastmod": "2026-12-03"
+    "hash": "a552c95dcd7967a9",
+    "lastmod": "2026-12-06"
   },
   "/books/wasm.html": {
-    "hash": "6641d724df5d6cb4",
-    "lastmod": "2026-11-30"
+    "hash": "745dd26e49e26bb7",
+    "lastmod": "2026-12-06"
   },
   "/books/rust.html": {
-    "hash": "b2e0022c99d5e262",
-    "lastmod": "2026-11-30"
+    "hash": "0cd5207a2f36e116",
+    "lastmod": "2026-12-06"
   },
   "/books/bitcoin.html": {
-    "hash": "c0ecb730ff7e376d",
-    "lastmod": "2026-11-30"
+    "hash": "92bb19d2f71d72c1",
+    "lastmod": "2026-12-06"
   },
   "/books/pwa.html": {
-    "hash": "086e605d7bdb1d89",
-    "lastmod": "2026-11-30"
+    "hash": "48eed109af78e8ed",
+    "lastmod": "2026-12-06"
   },
   "/books/euler.html": {
-    "hash": "9936428763cd38d7",
-    "lastmod": "2026-11-30"
+    "hash": "3b8c840fb0426c5a",
+    "lastmod": "2026-12-06"
   },
   "/books/making.html": {
-    "hash": "f438991ec301ac31",
-    "lastmod": "2026-11-30"
+    "hash": "819e8cf701dedb1d",
+    "lastmod": "2026-12-06"
   },
   "/books/messages.html": {
-    "hash": "c63b5fc56107d0dd",
-    "lastmod": "2026-11-30"
+    "hash": "89222398c874a1d5",
+    "lastmod": "2026-12-06"
   },
   "/books/math.html": {
-    "hash": "59bdbaaf962ee5e8",
-    "lastmod": "2026-11-30"
+    "hash": "e094a3cc491e7ce1",
+    "lastmod": "2026-12-06"
   },
   "/books/enterprise.html": {
-    "hash": "7d651a08bbe1edbe",
-    "lastmod": "2026-11-30"
+    "hash": "e548cbeaa254838d",
+    "lastmod": "2026-12-06"
   },
   "/books/canvas.html": {
-    "hash": "d5efdcdea426d08c",
-    "lastmod": "2026-11-30"
+    "hash": "5aff3b6e09603ace",
+    "lastmod": "2026-12-06"
   },
   "/books/wealth.html": {
-    "hash": "87d927fe9d55d26c",
-    "lastmod": "2026-11-30"
+    "hash": "533458e0820c6174",
+    "lastmod": "2026-12-06"
   },
   "/books/systems.html": {
-    "hash": "aff1397126b836cb",
-    "lastmod": "2026-11-30"
+    "hash": "7adadd581d49984b",
+    "lastmod": "2026-12-06"
   },
   "/books/thought.html": {
-    "hash": "28199fedfdba838c",
-    "lastmod": "2026-11-30"
+    "hash": "f37d6724f864af68",
+    "lastmod": "2026-12-06"
   },
   "/books/algorithms.html": {
-    "hash": "de8af3ce3184dd47",
-    "lastmod": "2026-11-30"
+    "hash": "36653e421aac358b",
+    "lastmod": "2026-12-06"
   },
   "/books/crypto.html": {
-    "hash": "259cd633e58affcb",
-    "lastmod": "2026-11-30"
+    "hash": "bc97357066a22c54",
+    "lastmod": "2026-12-06"
   },
   "/books/rhetoric.html": {
-    "hash": "ee97218db508fa1a",
-    "lastmod": "2026-11-30"
+    "hash": "b02a527ce225861e",
+    "lastmod": "2026-12-06"
   },
   "/books/governance.html": {
-    "hash": "97caee3643026bb4",
-    "lastmod": "2026-11-30"
+    "hash": "17e7fb7f2de593d0",
+    "lastmod": "2026-12-06"
   },
   "/books/manufacturing.html": {
-    "hash": "c6ab1d45cd5e82f1",
-    "lastmod": "2026-11-30"
+    "hash": "d3069d1e955315e7",
+    "lastmod": "2026-12-06"
   },
   "/books/industry.html": {
-    "hash": "dc2f55a29f389309",
-    "lastmod": "2026-11-30"
+    "hash": "ee789179805df7d8",
+    "lastmod": "2026-12-06"
   },
   "/books/electricity.html": {
-    "hash": "32b5b9a35655be29",
-    "lastmod": "2026-11-30"
+    "hash": "d824611febf11931",
+    "lastmod": "2026-12-06"
   },
   "/books/keys.html": {
-    "hash": "8bf945c33c78d3cd",
-    "lastmod": "2026-11-30"
+    "hash": "405bb433085695ed",
+    "lastmod": "2026-12-06"
   },
   "/books/lightning.html": {
-    "hash": "72f378619448da40",
-    "lastmod": "2026-11-30"
+    "hash": "3a004c8b3f172cd2",
+    "lastmod": "2026-12-06"
   },
   "/books/whispers.html": {
-    "hash": "3ec716e76e1438e2",
-    "lastmod": "2026-11-30"
+    "hash": "e0ce0ec2dffbd439",
+    "lastmod": "2026-12-06"
   },
   "/books/cloak.html": {
-    "hash": "9307ef5ec98612a0",
-    "lastmod": "2026-11-30"
+    "hash": "060240cafcc2eb1f",
+    "lastmod": "2026-12-06"
   },
   "/books/fortress.html": {
-    "hash": "12c1fca06c4710c2",
-    "lastmod": "2026-11-30"
+    "hash": "ba91c715125e73e0",
+    "lastmod": "2026-12-06"
   },
   "/books/strength.html": {
-    "hash": "9a36dacf5fdc4af5",
-    "lastmod": "2026-11-30"
+    "hash": "5a66a09d36249765",
+    "lastmod": "2026-12-06"
   },
   "/books/chemistry.html": {
-    "hash": "e94d582fd51a462e",
-    "lastmod": "2026-11-30"
+    "hash": "b90064e30537810f",
+    "lastmod": "2026-12-06"
   },
   "/books/agriculture.html": {
-    "hash": "83e1cada18fba0ce",
-    "lastmod": "2026-11-30"
+    "hash": "00495e7f01e7e061",
+    "lastmod": "2026-12-06"
   },
   "/books/health.html": {
-    "hash": "eaf1e40324fa94e6",
-    "lastmod": "2026-11-30"
+    "hash": "8a240d4d7ca6ab62",
+    "lastmod": "2026-12-06"
   },
   "/books/water.html": {
-    "hash": "8c28f297db566a06",
-    "lastmod": "2026-11-30"
+    "hash": "fb9309aeb46e4f0f",
+    "lastmod": "2026-12-06"
   },
   "/books/heat.html": {
-    "hash": "de8e15385664b67f",
-    "lastmod": "2026-11-30"
+    "hash": "4d31257ca5b4144c",
+    "lastmod": "2026-12-06"
   },
   "/books/earth.html": {
-    "hash": "68f395a5d0fc89e0",
-    "lastmod": "2026-11-30"
+    "hash": "f9d299f49ef39ca2",
+    "lastmod": "2026-12-06"
   },
   "/books/android.html": {
-    "hash": "d8378d7fa7345d2d",
-    "lastmod": "2026-11-30"
+    "hash": "6052fdbf8372ddbd",
+    "lastmod": "2026-12-06"
   },
   "/books/linux.html": {
-    "hash": "b5ed43ed20381f71",
-    "lastmod": "2026-11-30"
+    "hash": "3972e35b64fdbd6e",
+    "lastmod": "2026-12-06"
   },
   "/books/design.html": {
-    "hash": "24fd205519f587bc",
-    "lastmod": "2026-11-30"
+    "hash": "02c42433a5f4120b",
+    "lastmod": "2026-12-06"
   },
   "/books/claude-ai.html": {
-    "hash": "5e6673f0706d5eae",
-    "lastmod": "2026-11-30"
+    "hash": "08d0145cdd7fb795",
+    "lastmod": "2026-12-06"
   },
   "/books/nine-scrolls.html": {
-    "hash": "2f668d975adae9b3",
-    "lastmod": "2026-11-30"
+    "hash": "d040e19f9ccc1a3a",
+    "lastmod": "2026-12-06"
   },
   "/books/qibla.html": {
-    "hash": "13c66ee0e99ed06c",
-    "lastmod": "2026-11-30"
+    "hash": "86b616adebd388ee",
+    "lastmod": "2026-12-06"
   },
   "/books/qibla-graphic.html": {
-    "hash": "c2539bce152fee80",
-    "lastmod": "2026-11-30"
+    "hash": "5e12e12ce7008f8d",
+    "lastmod": "2026-12-06"
   },
   "/books/oga-plastic.html": {
-    "hash": "1f840a8c94ab3a32",
-    "lastmod": "2026-11-30"
+    "hash": "f9bbbe511c25e8fb",
+    "lastmod": "2026-12-06"
   },
   "/books/games.html": {
-    "hash": "44ea0ab8ae850da2",
-    "lastmod": "2026-11-30"
+    "hash": "a0964294dfeb4d74",
+    "lastmod": "2026-12-06"
   },
   "/books/otrade.html": {
-    "hash": "3031b1ebf18fba22",
-    "lastmod": "2026-11-30"
+    "hash": "15cd074cded80fed",
+    "lastmod": "2026-12-06"
   },
   "/books/mean.html": {
-    "hash": "23748e52eaa7bbf2",
-    "lastmod": "2026-11-30"
+    "hash": "eb069131c2784e2b",
+    "lastmod": "2026-12-06"
   },
   "/books/mern.html": {
-    "hash": "7089aabd71859310",
-    "lastmod": "2026-11-30"
+    "hash": "eb106a667167d4ea",
+    "lastmod": "2026-12-06"
   },
   "/books/devops.html": {
-    "hash": "aa91e2c6d56611fe",
-    "lastmod": "2026-11-30"
+    "hash": "2d386577de06c5a6",
+    "lastmod": "2026-12-06"
   },
   "/books/django.html": {
-    "hash": "4fb1419fad5c8c52",
-    "lastmod": "2026-11-30"
+    "hash": "c1396ca00cfb2be4",
+    "lastmod": "2026-12-06"
   },
   "/books/kubernetes.html": {
-    "hash": "6578215f9490af4a",
-    "lastmod": "2026-11-30"
+    "hash": "057b53c77dda6ac4",
+    "lastmod": "2026-12-06"
   },
   "/books/flutter.html": {
-    "hash": "6e010a713f67108a",
-    "lastmod": "2026-11-30"
+    "hash": "0f1b029046a61c86",
+    "lastmod": "2026-12-06"
   },
   "/books/go.html": {
-    "hash": "296e64832ea23bf6",
-    "lastmod": "2026-11-30"
+    "hash": "5912b4bd200a940a",
+    "lastmod": "2026-12-06"
   },
   "/books/postgres.html": {
-    "hash": "4ff2e8dbb36c5afe",
-    "lastmod": "2026-11-30"
+    "hash": "25dab7b6d7529b09",
+    "lastmod": "2026-12-06"
   },
   "/books/macros.html": {
-    "hash": "92c69df1dda84693",
-    "lastmod": "2026-11-30"
+    "hash": "36ddc16f15f31d6e",
+    "lastmod": "2026-12-06"
   },
   "/books/silicon.html": {
-    "hash": "e741bde38d10a995",
-    "lastmod": "2026-12-01"
+    "hash": "dc4112ec1691d3e0",
+    "lastmod": "2026-12-06"
   },
   "/books/familiar.html": {
-    "hash": "f50b7ffaf01d5a2a",
-    "lastmod": "2026-12-03"
+    "hash": "6e29f36517aed9df",
+    "lastmod": "2026-12-06"
   },
   "/books/factory.html": {
-    "hash": "c36e5751557cfde2",
-    "lastmod": "2026-12-03"
+    "hash": "c6684cecf6745ad9",
+    "lastmod": "2026-12-06"
   },
   "/books/picture.html": {
-    "hash": "ed3354146ab827e2",
-    "lastmod": "2026-12-03"
+    "hash": "b1dfed91882eda72",
+    "lastmod": "2026-12-06"
   },
   "/books/word.html": {
-    "hash": "df3d2b222108be5c",
-    "lastmod": "2026-12-03"
+    "hash": "cebc31f14fab27e5",
+    "lastmod": "2026-12-06"
   },
   "/books/business.html": {
-    "hash": "f3f14a7d878518de",
-    "lastmod": "2026-12-03"
+    "hash": "173ce92c0a8b6620",
+    "lastmod": "2026-12-06"
+  },
+  "/books/archmage.html": {
+    "hash": "fd8ce0443023352d",
+    "lastmod": "2026-12-06"
   },
   "/books/payload.html": {
-    "hash": "97f655a053bd790b",
-    "lastmod": "2026-11-30"
+    "hash": "c6e9e3d954b12dde",
+    "lastmod": "2026-12-06"
   },
   "/books/opay.html": {
-    "hash": "0019c58e744431ed",
-    "lastmod": "2026-11-30"
+    "hash": "64387c7470cd57d6",
+    "lastmod": "2026-12-06"
   },
   "/books/supabase.html": {
-    "hash": "28ffbb66090148b2",
-    "lastmod": "2026-11-30"
+    "hash": "d158c4085aafceac",
+    "lastmod": "2026-12-06"
   },
   "/books/momo.html": {
-    "hash": "1d7eb1b9bd0660e4",
-    "lastmod": "2026-11-30"
+    "hash": "3236fb04c45513e1",
+    "lastmod": "2026-12-06"
   },
   "/books/flutterwave.html": {
-    "hash": "bcca457f5ebad44d",
-    "lastmod": "2026-11-30"
+    "hash": "ab02e3ed22d353a3",
+    "lastmod": "2026-12-06"
   },
   "/books/checkers.html": {
-    "hash": "6a42301e665c9782",
-    "lastmod": "2026-11-30"
+    "hash": "e97c1848ffccbd5f",
+    "lastmod": "2026-12-06"
   },
   "/books/compound-ai.html": {
-    "hash": "9afaabd35e759b49",
-    "lastmod": "2026-11-30"
+    "hash": "de70df249a21ee63",
+    "lastmod": "2026-12-06"
   },
   "/books/master-builder.html": {
-    "hash": "2e5377a7e597cbe0",
-    "lastmod": "2026-11-30"
+    "hash": "0dce2245e0ee0cb5",
+    "lastmod": "2026-12-06"
   },
   "/community.html": {
-    "hash": "85e236509cc725ad",
-    "lastmod": "2026-11-30"
+    "hash": "d8b1ffd86e84b48b",
+    "lastmod": "2026-12-06"
   },
   "/read.html": {
     "hash": "dbaabdb14e72e9fb",
