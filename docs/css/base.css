@@ -536,3 +536,24 @@ pre, code, kbd, samp, .chapter pre, .chapter code, .search-kbd, .nostr-pubkey, .
 /* Inter's figures line up in tables and counters */
 body { font-optical-sizing: auto; }
 .card-meta, .spine-n, [data-n], .portal-stat-n, .ctrl-count { font-variant-numeric: tabular-nums; }
+
+/* ── search, from every page's nav: a quiet box that says what it does and its key ── */
+.nav-search {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-width: 11rem; padding: 0.38rem 0.5rem 0.38rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-dim); font: 500 0.8rem/1 var(--font-ui); letter-spacing: 0;
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.nav-search:hover, .nav-search:focus-visible { border-color: rgba(201, 169, 110, 0.55); color: var(--text-bright); background: rgba(201, 169, 110, 0.06); }
+.nav-search svg { width: 15px; height: 15px; flex: none; }
+.nav-search span { flex: 1; text-align: left; }
+.nav-search kbd { font: 600 0.68rem/1 var(--font-code); padding: 0.2rem 0.4rem; border: 1px solid var(--border); border-radius: 5px; color: var(--text-dim); }
+@media (max-width: 580px) {
+  .nav-search { min-width: 0; padding: 0.45rem; border-radius: 50%; }
+  .nav-search span, .nav-search kbd { display: none; }
+}
+.site-nav-brand { white-space: nowrap; }
+@media (max-width: 420px) { .site-nav { gap: 0.65rem !important; } }
+@media (max-width: 420px) { .site-nav:has(.identity-btn) .site-nav-link { display: none; } }

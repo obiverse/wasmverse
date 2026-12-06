@@ -230,3 +230,26 @@ html.search-open { overflow: hidden; }
 }
 .search-status:empty { display: none; }
 .search-chips button, .search-sort button { white-space: nowrap; flex: none; }
+
+/* ── the empty window: recent searches, things to try, subjects as doors ── */
+.search-intro { padding-bottom: 0.2rem; }
+.search-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.3rem 1.2rem 0.4rem; }
+.search-pills button {
+  font: 500 0.8rem/1 var(--font-ui, system-ui); color: var(--text); background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 0.45rem 0.8rem; cursor: pointer;
+}
+.search-pills button:hover, .search-pills button:focus-visible { color: var(--text-bright); border-color: var(--gold-dim); background: rgba(201,169,110,0.08); }
+.search-subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; padding: 0.3rem 1.2rem 0.6rem; }
+.search-subjects a {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: 0.65rem 0.75rem; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); text-decoration: none; color: var(--text);
+}
+.search-subjects a:hover, .search-subjects a:focus-visible { border-color: var(--gold-dim); background: rgba(201,169,110,0.06); }
+.search-subjects b { font: 700 0.92rem/1.2 var(--font-heading, serif); color: var(--text-bright); }
+.search-subjects span { font: 0.74rem/1.35 var(--font-ui, system-ui); color: var(--text-dim); }
+.search-subjects i { font: normal 600 0.66rem/1 var(--font-ui, system-ui); color: var(--gold); margin-top: auto; padding-top: 0.15rem; }
+.search-back { display: inline-block; margin: 0.7rem 1.2rem 0; font: 600 0.8rem/1 var(--font-ui, system-ui); color: var(--gold); text-decoration: none; }
+.search-back:hover { color: var(--gold-bright); }
+@media (max-width: 600px) { .search-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.search-empty.search-intro { padding: 1rem 1.2rem 0.3rem; }
+.search-blurb { margin: 0; padding: 0 1.2rem 0.4rem; font: 0.95rem/1.4 var(--font-body, serif); color: var(--text); }

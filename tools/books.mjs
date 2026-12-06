@@ -60,6 +60,7 @@ function readingTime(md) {
 
 const NAV = `<nav class="site-nav" aria-label="Site navigation">
   <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <button class="nav-search" type="button" data-search-open aria-label="Search every letter (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><span>Search</span><kbd>/</kbd></button>
   <a class="site-nav-link" href="../#library">Library</a>
   <a class="site-nav-link" href="../community.html">Community</a>
 </nav>`;
@@ -89,6 +90,7 @@ function page(b) {
 <link rel="stylesheet" href="../css/front.css">
 <link rel="stylesheet" href="../css/book.css">
 <link rel="stylesheet" href="../css/bookpage.css">
+<link rel="stylesheet" href="../css/search.css">
 </head>
 <body style="--a:${esc(b.accent || '#c9a96e')}">
 <!-- Written by tools/books.mjs from manifest.json and ${esc(b.file.replace('books/', ''))}. Edit those, not this. -->
@@ -137,6 +139,7 @@ ${next.length ? `
 <footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
 
 <script type="module" src="../js/theme-global.js"></script>
+<script type="module" src="../js/search.js"></script>
 <script type="module">
 import { tiltCover } from '../js/book.js';
 tiltCover(document.querySelector('.bp-hero'));

@@ -9,8 +9,8 @@
    no images: a new book in manifest.json is on the shelf with no other work.
    ═══════════════════════════════════════════════ */
 import { adinkraSVGs } from './adinkra.js';
-
-export const WINGS = ['Archmage', 'Technology', 'Science', 'Finance', 'Building', 'Making', 'Creative', 'Sovereignty', 'Graphic Novel'];
+import { WINGS } from './wings.js';
+export { WINGS };
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
@@ -104,7 +104,7 @@ export function renderShelf(root, manifest, { isStarted = () => false } = {}) {
   });
 
   const n = books.length, letters = books.reduce((s, b) => s + (b.letters || 0), 0);
-  const idle = `${n} treatises, ${letters.toLocaleString('en')} letters. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Point at'} a spine.`;
+  const idle = `${n} treatises, ${letters.toLocaleString('en')} letters. ${matchMedia('(hover: none)').matches ? 'Swipe along the shelf and tap a spine to open its book.' : 'Point at a spine to name it; click to open it.'}`;
   root.innerHTML = `<nav class="shelf-case" aria-label="Every book in the library"></nav><p class="shelf-caption" aria-live="polite">${idle}</p>`;
   const kase = root.querySelector('.shelf-case'), caption = root.querySelector('.shelf-caption');
   const byId = Object.fromEntries(books.map(b => [b.id, b]));

@@ -17,6 +17,7 @@ import * as idb from './idb.js';
 import * as nostr from './nostr-shell.js';
 import { adinkraSVGs } from './adinkra.js';
 import { renderShelf, plainTopic } from './book.js';
+import { WINGS, wingBlurb } from './wings.js';
 import * as searchEngine from './search-engine.js';
 
 const [euler] = await Promise.all([boot(), nostr.restoreSession()]);
@@ -122,6 +123,7 @@ function getLastReadBook() {
    No display:none. No layout reflow. Just opacity.
    ═══════════════════════════════════════════════ */
 const COMPASS_PATHS = {
+  claude:    ['familiar', 'factory', 'word', 'business', 'archmage'],
   sovereign: ['crypto', 'bitcoin', 'keys', 'lightning', 'whispers', 'cloak', 'fortress'],
   coder:     ['math', 'algorithms', 'rust', 'wasm'],
   maker:     ['electricity', 'strength', 'manufacturing', 'industry'],
@@ -147,6 +149,7 @@ function initCompass() {
           c.style.order = '';
         });
         document.querySelectorAll('.compass-pill').forEach(p => p.classList.remove('active'));
+        countShown();
         return;
       }
 
@@ -171,6 +174,7 @@ function initCompass() {
         }
       });
 
+      countShown();
       // Scroll to the first in-path card after a brief paint
       requestAnimationFrame(() => {
         const first = grid.querySelector('.book-card.in-path');
@@ -295,30 +299,34 @@ function initControls(manifest) {
   const section = document.querySelector('.books-section');
   const sectionLabel = section.querySelector('.section-label');
   const totalLetters = manifest.books.reduce((s, b) => s + (b.letters || 0), 0);
-  const categories = [...new Set(manifest.books.map(b => b.category || 'Other'))].sort();
+  const present = new Set(manifest.books.map(b => b.category || 'Other'));
+  const categories = [...WINGS.filter(c => present.has(c)), ...[...present].filter(c => !WINGS.includes(c)).sort()];
 
   const controls = document.createElement('div');
   controls.className = 'library-controls';
 
   const catBtns = categories.map(c => {
     const count = manifest.books.filter(b => b.category === c).length;
-    return `<button class="ctrl-btn" data-filter="${c}">${c} <span class="ctrl-count">${count}</span></button>`;
+    return `<button class="ctrl-btn" data-filter="${c}" title="${wingBlurb(c)}">${c} <span class="ctrl-count">${count}</span></button>`;
   }).join('');
 
   controls.innerHTML = `
-    <div class="lib-stats">${manifest.books.length} treatises &middot; ${totalLetters} letters</div>
-    <input type="search" class="lib-search" id="lib-search" placeholder="Search books and letters\u2026" aria-label="Search books and letters">
+    <div class="lib-stats" id="lib-stats" aria-live="polite">${manifest.books.length} treatises &middot; ${totalLetters.toLocaleString('en')} letters</div>
+    <input type="search" class="lib-search" id="lib-search" placeholder="Filter the books: a subject, a skill, a word\u2026" aria-label="Filter the books">
     <p class="search-hint" id="lib-search-hint" hidden></p>
     <div class="ctrl-group ctrl-categories" id="filter-group">
       <button class="ctrl-btn active" data-filter="all">All <span class="ctrl-count">${manifest.books.length}</span></button>
       ${catBtns}
     </div>
+    <p class="wing-note" id="wing-note" hidden></p>
     <div class="ctrl-group" id="sort-group">
-      <button class="ctrl-btn active" data-sort="default">Default</button>
-      <button class="ctrl-btn" data-sort="title">A-Z</button>
-      <button class="ctrl-btn" data-sort="progress">Progress</button>
+      <span class="ctrl-label">Order</span>
+      <button class="ctrl-btn active" data-sort="default" title="Wing by wing, as on the shelf">Shelf</button>
+      <button class="ctrl-btn" data-sort="title">A\u2013Z</button>
+      <button class="ctrl-btn" data-sort="short" title="Quickest to finish first">Shortest</button>
       <button class="ctrl-btn" data-sort="size">Longest</button>
-      <button class="ctrl-btn" data-sort="central">Most central</button>
+      <button class="ctrl-btn" data-sort="central" title="The books the rest of the library points to most">Most linked</button>
+      ${manifest.books.some(b => getProgress(b.id).chaptersRead > 0) ? '<button class="ctrl-btn" data-sort="progress" title="The books you have started, furthest first">Yours</button>' : ''}
     </div>`;
 
   sectionLabel.after(controls);
@@ -348,6 +356,9 @@ function initControls(manifest) {
     }
 
     filterBooks(btn.dataset.filter);
+    const note = controls.querySelector('#wing-note'), f = btn.dataset.filter;
+    note.hidden = f === 'all' || !wingBlurb(f); note.textContent = wingBlurb(f);
+    countShown();
   });
 
   // Search: the same engine as the search window, so the shelf orders itself by how well each book answers
@@ -365,6 +376,8 @@ async function sortBooks(key) {
 
   if (key === 'default') {
     cards.sort((a, b) => a.dataset.order - b.dataset.order);
+  } else if (key === 'short') {
+    cards.sort((a, b) => (a.dataset.letters || 0) - (b.dataset.letters || 0));
   } else if (key === 'size') {
     cards.sort((a, b) => (b.dataset.letters || 0) - (a.dataset.letters || 0));
   } else if (key === 'central') {
@@ -396,6 +409,17 @@ function filterBooks(category) {
   });
 }
 
+/* "Showing 10 of 66": the count follows every filter, search and path */
+function countShown() {
+  const stats = document.getElementById('lib-stats'); if (!stats) return;
+  const cards = [...document.querySelectorAll('#books-grid .book-card')];
+  const shown = cards.filter(c => !c.classList.contains('filtered-out') && !c.classList.contains('not-in-path'));
+  const letters = shown.reduce((s, c) => s + +(c.dataset.letters || 0), 0);
+  stats.textContent = shown.length === cards.length
+    ? `${cards.length} treatises \u00b7 ${letters.toLocaleString('en')} letters`
+    : `Showing ${shown.length} of ${cards.length} treatises \u00b7 ${letters.toLocaleString('en')} letters`;
+}
+
 let searchSeq = 0;
 async function filterBySearch(query) {
   const grid = document.getElementById('books-grid'), hint = document.getElementById('lib-search-hint');
@@ -403,6 +427,7 @@ async function filterBySearch(query) {
   if (!query) {
     cards.forEach(c => c.classList.remove('filtered-out', 'search-hit'));
     hint.hidden = true;
+    countShown();
     sortBooks(document.querySelector('#sort-group .ctrl-btn.active')?.dataset.sort || 'default');
     return;
   }
@@ -415,6 +440,7 @@ async function filterBySearch(query) {
   if (my !== searchSeq) return;
   const rank = new Map(ranked.map(([id, , n], i) => [id, [i, n]]));
   cards.forEach(c => c.classList.toggle('filtered-out', !rank.has(c.dataset.book)));
+  countShown();
   cards.filter(c => rank.has(c.dataset.book)).sort((a, b) => rank.get(a.dataset.book)[0] - rank.get(b.dataset.book)[0]).forEach(c => grid.appendChild(c));
   const letters = (await searchEngine.query(query)).results.filter(r => r.doc.k === 'l').length;
   if (my !== searchSeq) return;
@@ -422,6 +448,37 @@ async function filterBySearch(query) {
   hint.innerHTML = ranked.length
     ? `${ranked.length} book${ranked.length === 1 ? '' : 's'}, best first. <a href="#" data-search-open="${query.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]))}">See the ${letters.toLocaleString('en')} letter${letters === 1 ? '' : 's'} that match \u2192</a>`
     : 'No book answers that yet. Try another word.';
+}
+
+/* ═══════════════════════════════════════════════
+   SUBJECTS — each wing in plain words, its size, three of its books;
+   a tap filters the library to that wing and brings it into view
+   ═══════════════════════════════════════════════ */
+function initSubjects(manifest) {
+  const grid = document.getElementById('subject-grid'); if (!grid) return;
+  const by = new Map();
+  for (const b of manifest.books) { const c = b.category || 'Other'; if (!by.has(c)) by.set(c, []); by.get(c).push(b); }
+  const order = [...WINGS.filter(c => by.has(c)), ...[...by.keys()].filter(c => !WINGS.includes(c))];
+  const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  grid.innerHTML = order.map(c => {
+    const books = by.get(c), letters = books.reduce((s, b) => s + (b.letters || 0), 0);
+    const dots = books.slice(0, 7).map(b => `<i style="background:${esc(b.accent || '#c9a96e')}"></i>`).join('');
+    return `<a class="subject" href="#library" data-wing="${esc(c)}">
+      <span class="subject-dots" aria-hidden="true">${dots}</span>
+      <span class="subject-name">${esc(c)}</span>
+      <span class="subject-blurb">${esc(wingBlurb(c))}</span>
+      <span class="subject-books">${books.slice(0, 3).map(b => esc(plainTopic(b))).join(' \u00b7 ')}${books.length > 3 ? ' \u2026' : ''}</span>
+      <span class="subject-count">${books.length} ${books.length === 1 ? 'book' : 'books'} \u00b7 ${letters.toLocaleString('en')} letters</span>
+    </a>`;
+  }).join('');
+  grid.addEventListener('click', e => {
+    const a = e.target.closest('[data-wing]'); if (!a) return;
+    e.preventDefault();
+    const search = document.getElementById('lib-search');
+    if (search && search.value) { search.value = ''; filterBySearch(''); }
+    document.querySelector(`#filter-group [data-filter="${CSS.escape(a.dataset.wing)}"]`)?.click();
+    document.getElementById('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 /* ═══════════════════════════════════════════════
@@ -520,6 +577,7 @@ async function loadLibrary() {
     initContinueBanner(manifest);
     initHerald();
     initControls(manifest);
+    initSubjects(manifest);
     initCompass();
     initViewTransitions();
     warmRecentBooks(manifest); // fire-and-forget — never blocks render
@@ -843,6 +901,7 @@ const QUIZ_QUESTIONS = [
       { label: 'Hardware & Electronics', tags: ['electricity', 'strength', 'manufacturing', 'industry'] },
       { label: 'Businesses & Teams',     tags: ['enterprise', 'wealth', 'governance', 'rhetoric'] },
       { label: 'Ideas & Writing',        tags: ['rhetoric', 'thought', 'systems', 'canvas'] },
+      { label: 'Things with AI & Claude', tags: ['familiar', 'factory', 'archmage', 'compound-ai'] },
       { label: 'Nothing yet — show me',  tags: ['math', 'enterprise', 'bitcoin'] },
     ]
   },
@@ -855,6 +914,7 @@ const QUIZ_QUESTIONS = [
       { label: 'How to protect my digital life',    tags: ['crypto', 'keys', 'whispers', 'cloak', 'fortress'] },
       { label: 'How systems and societies work',    tags: ['systems', 'governance', 'thought', 'rhetoric'] },
       { label: 'How the physical world works',      tags: ['electricity', 'strength', 'manufacturing', 'math'] },
+      { label: 'How to work well with AI',          tags: ['familiar', 'word', 'business', 'thought'] },
     ]
   },
   {

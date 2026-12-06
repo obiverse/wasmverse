@@ -52,6 +52,7 @@ self.addEventListener('install', e => {
         './js/search.js',
         './js/search-engine.js',
         './js/search-terms.js',
+        './js/wings.js',
         './search/meta.json',
         './js/theme-global.js',
         './js/nostr-shell.js',

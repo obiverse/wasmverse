@@ -8,6 +8,7 @@ import { fold, stem, words } from './search-terms.js';
 
 const BASE = new URL('../search/', import.meta.url);
 const K1 = 1.2, B = 0.75, PRIOR = 0.35;
+const INTENT = new Set('learn learning understand understanding intro introduction tutorial guide basics beginner beginners explain explained teach work works working'.split(' '));
 let meta, metaP; const drawers = new Map(), gists = new Map(), books = new Map();
 
 export function load() {
@@ -52,6 +53,9 @@ export function parse(text) {
     const neg = t.startsWith('-') && t.length > 1; if (neg) t = t.slice(1);
     for (const w of words(t)) neg ? q.not.push(w) : q.groups.push({ w, prefix: live && i === toks.length - 1 });
   });
+  // "learn rust", "how do transistors work": words of intent say what the reader wants, not what the letter is about
+  const kept = q.groups.filter((g, i) => g.prefix || q.must.includes(i) || !INTENT.has(g.w));
+  if (kept.length && kept.length < q.groups.length) { q.must = q.must.map((i) => kept.indexOf(q.groups[i])); q.groups = kept; }
   return q;
 }
 
@@ -151,4 +155,5 @@ export async function snippet(doc, terms) {
 }
 
 export const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
-export const href = (doc) => { const b = meta.books[doc.b].id; return doc.k === 'b' ? `read.html?book=${b}` : `read.html?book=${b}#${slug(doc.t)}`; };
+// absolute, so a result opens the reader from any page (the front door, a book's page in books/, the reader)
+export const href = (doc) => { const b = meta.books[doc.b].id; return new URL(doc.k === 'b' ? `../read.html?book=${b}` : `../read.html?book=${b}#${slug(doc.t)}`, import.meta.url).href; };

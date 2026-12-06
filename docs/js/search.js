@@ -6,10 +6,16 @@
    Opens with ⌘K / Ctrl+K, "/", any [data-search-open], or ?q= on the page's address. Engine: js/search-engine.js. */
 import * as E from './search-engine.js';
 import { get as getEuler } from '../euler-shell.js';
+import { WINGS, wingBlurb } from './wings.js';
 
-const SORTS = [['match', 'Best match'], ['order', 'Reading order'], ['short', 'Shortest'], ['central', 'Most central']];
+const SORTS = [['match', 'Best match'], ['order', 'Reading order'], ['short', 'Shortest'], ['central', 'Most linked']];
 let overlay, input, resultsEl, statusEl, chipsEl, sortEl;
-let state = { sort: 'match', wing: '', ex: false, here: false, shown: 30 }, last = null, seq = 0, focusIdx = -1;
+const TRY = ['mobile money', 'proof of work', 'how a transistor works', 'start a business', 'prompt caching', 'mutex', 'tax in Kenya', 'lost wax'];
+const RECENT = 'lv-recent-q';
+const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } };
+function remember(q) { q = q.trim(); if (q.length < 2) return; try { localStorage.setItem(RECENT, JSON.stringify([q, ...recent().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 6))); } catch {} }
+const pills = (qs) => `<div class="search-pills">${qs.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`;
+let state = { sort: 'match', wing: '', ex: false, here: false, shown: 30, browse: '' }, last = null, seq = 0, focusIdx = -1;
 const here = () => new URLSearchParams(location.search).get('book');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -26,7 +32,7 @@ function createModal() {
       <div class="search-bar"><div class="search-chips" id="search-chips"></div><div class="search-sort" id="search-sort" role="group" aria-label="Sort"></div></div>
       <div class="search-status" id="search-status" aria-live="polite"></div>
       <div class="search-results" id="search-results" role="listbox"></div>
-      <div class="search-footer"><span>↑↓ move</span><span>⏎ open</span><span>in:rust · wing:finance · "must" · -not</span><span>esc close</span></div>
+      <div class="search-footer"><span>↑↓ move</span><span>⏎ open</span><span title="in:rust searches one book; &quot;exact words&quot; must all appear; -word leaves a word out">in:rust · "exact words" · -word</span><span>esc close</span></div>
     </div>`;
   document.body.appendChild(overlay);
   input = overlay.querySelector('.search-input');
@@ -43,20 +49,26 @@ function createModal() {
     if (k === 'wing') state.wing = state.wing === v ? '' : v; else if (k === 'ex') state.ex = !state.ex; else if (k === 'here') { state.here = !state.here; run(); return; }
     state.shown = 30; paint(); input.focus();
   });
-  resultsEl.addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); if (m) { e.preventDefault(); state.shown += 30; paint(); } else if (e.target.closest('a')) close(); });
+  resultsEl.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-more]'), q = e.target.closest('[data-q]'), w = e.target.closest('[data-browse]');
+    if (m) { e.preventDefault(); state.shown += 30; paint(); }
+    else if (q) { input.value = q.dataset.q; input.focus(); run(); }
+    else if (w) { e.preventDefault(); state.browse = w.dataset.browse; resultsEl.scrollTop = 0; empty(); input.focus(); }
+    else if (e.target.closest('a')) { remember(input.value); close(); }
+  });
   let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 90); });
   input.addEventListener('keydown', (e) => {
     const items = resultsEl.querySelectorAll('a.search-result');
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1, items); }
-    else if (e.key === 'Enter') { e.preventDefault(); const f = resultsEl.querySelector('.search-result.focused') || items[0]; if (f) { location.href = f.href; close(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); const f = resultsEl.querySelector('.search-result.focused') || items[0]; if (f) { remember(input.value); location.href = f.href; close(); } }
   });
 }
 
 export function open(text = '') {
   if (!overlay) createModal();
   overlay.classList.add('open'); document.documentElement.classList.add('search-open');
-  input.value = text; state = { sort: 'match', wing: '', ex: false, here: false, shown: 30 };
+  input.value = text; state = { sort: 'match', wing: '', ex: false, here: false, shown: 30, browse: '' };
   setTimeout(() => { input.focus(); if (text) input.setSelectionRange(text.length, text.length); }, 40);
   E.load().then(run).catch((e) => { statusEl.textContent = 'The index could not be loaded (' + e.message + '). Offline, search works once it has been opened online.'; });
 }
@@ -67,6 +79,7 @@ async function run() {
   const text = input.value, my = ++seq;
   if (!E.catalogue()) return;
   if (!text.trim()) { last = null; empty(); return; }
+  state.browse = '';
   const r = await E.query(text, { book: state.here ? here() : '', near: E.catalogue().books.findIndex((b) => b.id === here()) });
   if (my !== seq) return;
   last = r; state.shown = 30; focusIdx = -1; paint();
@@ -76,6 +89,7 @@ async function run() {
 function empty() {
   const m = E.catalogue(), out = [];
   chipsEl.innerHTML = ''; sortEl.hidden = true; statusEl.textContent = '';
+  if (state.browse) return browse(state.browse);
   const eu = getEuler();
   try {
     const c = eu && eu.get_continue_info(); const info = c && JSON.parse(c);
@@ -92,9 +106,28 @@ function empty() {
     out.push(['From this letter', [...next, ...(at.n || []).map((i) => m.docs[i])]]);
   }
   const seen = new Set(); // the stationary distribution's peaks, one per book
-  out.push(['Where the library’s roads meet', m.docs.filter((d) => d.k === 'l').sort((a, z) => z.r - a.r).filter((d) => !seen.has(d.b) && seen.add(d.b)).slice(0, 6)]);
-  resultsEl.innerHTML = out.map(([h, ds]) => `<div class="search-group">${h}</div>` + ds.map((d) => card(d)).join('')).join('')
-    + '<div class="search-empty">Type a word, a half-remembered title, or a subject. Typos are forgiven.</div>';
+  out.push(['Good places to start: the letters others lead to most', m.docs.filter((d) => d.k === 'l').sort((a, z) => z.r - a.r).filter((d) => !seen.has(d.b) && seen.add(d.b)).slice(0, 6)]);
+  const r = recent();
+  resultsEl.innerHTML = '<div class="search-empty search-intro">Type a word, a half-remembered title, or a question. Typos are forgiven.</div>'
+    + (r.length ? '<div class="search-group">Your recent searches</div>' + pills(r) : '')
+    + '<div class="search-group">Try</div>' + pills(TRY.slice(0, r.length ? 4 : 8))
+    + '<div class="search-group">Browse by subject</div>' + subjects()
+    + out.map(([h, ds]) => `<div class="search-group">${h}</div>` + ds.map((d) => card(d)).join('')).join('');
+  fill([...resultsEl.querySelectorAll('[data-doc]')], []);
+}
+
+/* The wings as doors: each opens to its books, inside the window */
+function subjects() {
+  const m = E.catalogue(), n = new Map();
+  m.books.forEach((b) => n.set(b.c, (n.get(b.c) || 0) + 1));
+  return '<div class="search-subjects">' + [...WINGS.filter((c) => n.has(c)), ...[...n.keys()].filter((c) => !WINGS.includes(c))].map((c) =>
+    `<a href="#" data-browse="${esc(c)}"><b>${esc(c)}</b><span>${esc(wingBlurb(c))}</span><i>${n.get(c)} ${n.get(c) === 1 ? 'book' : 'books'}</i></a>`).join('') + '</div>';
+}
+function browse(c) {
+  const m = E.catalogue(), docs = m.books.filter((b) => b.c === c).map((b) => m.docs[b.d]);
+  statusEl.textContent = '';
+  resultsEl.innerHTML = `<a class="search-back" href="#" data-browse="">\u2190 All subjects</a><div class="search-group">${esc(c)}</div><p class="search-blurb">${esc(wingBlurb(c))}</p>`
+    + docs.map((d) => card(d)).join('');
   fill([...resultsEl.querySelectorAll('[data-doc]')], []);
 }
 
@@ -116,7 +149,7 @@ function paint() {
   sortEl.hidden = false; sortEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.s === state.sort));
   const fix = fixes.length ? ` · showing ${fixes.map(([a, b]) => `<b>${esc(b)}</b> for “${esc(a)}”`).join(', ')}` : '';
   statusEl.innerHTML = pool.length ? `${letters.length.toLocaleString('en')} letter${letters.length === 1 ? '' : 's'}${fix}` : '';
-  if (!pool.length) { resultsEl.innerHTML = `<div class="search-empty">Nothing for “${esc(input.value.trim())}”${state.wing || state.ex || state.here ? ' with these filters' : ''}. Try fewer words, or another way of saying it.</div>`; return; }
+  if (!pool.length) { resultsEl.innerHTML = `<div class="search-empty">Nothing for “${esc(input.value.trim())}”${state.wing || state.ex || state.here ? ' with these filters' : ''}. Try fewer words, or another way of saying it.</div><div class="search-group">Or try</div>${pills(TRY.slice(0, 5))}<div class="search-group">Browse by subject</div>${subjects()}`; return; }
   const shown = letters.slice(0, state.shown);
   resultsEl.innerHTML = (bookHits.length ? '<div class="search-group">Books</div>' + bookHits.map((r) => card(r.doc)).join('') + '<div class="search-group">Letters</div>' : '')
     + shown.map((r) => card(r.doc)).join('')
@@ -127,7 +160,8 @@ function paint() {
 function card(d) {
   const m = E.catalogue(), b = m.books[d.b];
   const where = d.k === 'b' ? `${esc(b.c)} wing` : esc(b.t) + (d.p != null ? ` · ${esc(b.p[d.p])}` : '');
-  const facts = d.k === 'b' ? '' : `<span class="search-facts">${d.m} min${d.x ? ' · exercise' : ''}</span>`;
+  const nl = d.k === 'b' ? (m.books[d.b + 1]?.d ?? m.docs.length) - b.d - 1 : 0;
+  const facts = d.k === 'b' ? `<span class="search-facts">${nl} letters</span>` : `<span class="search-facts">${d.m} min${d.x ? ' · exercise' : ''}</span>`;
   return `<a class="search-result${d.k === 'b' ? ' is-book' : ''}" href="${E.href(d)}" data-doc="${d.i}" style="--acc:${esc(b.a)}" role="option">
     <div class="search-result-book"><i class="search-dot"></i>${where}${facts}</div>
     <div class="search-result-title">${mark(d.t)}</div>
