@@ -1,6 +1,6 @@
 # The Letterverse
 
-> The Letterverse is a free library of 66 treatises (2,300 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
+> The Letterverse is a free library of 67 treatises (2,348 letters) teaching technology, science, money and enterprise from first principles, in the manner of Euler's Letters to a German Princess, grounded in African life. It reads offline.
 
 Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://github.com/obiverse/wasmverse.
 
@@ -34,6 +34,7 @@ Made by OBIVERSE (Obiverse LLC), https://obiverse.github.io/. Source: https://gi
 - [Learn Go from First Principles](https://obiverse.github.io/wasmverse/books/go.html): The elder of plain speech says little, and what little he says everyone remembers.
 - [Learn PostgreSQL from First Principles](https://obiverse.github.io/wasmverse/books/postgres.html): The most enduring asset of a serious application is not its code but its data.
 - [Learn Rust Macros from First Principles](https://obiverse.github.io/wasmverse/books/macros.html): Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith…
+- [Learn Systems Programming in Rust by Building Real Tools](https://obiverse.github.io/wasmverse/books/toolsmith.html): Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter.
 - [How Chips and GPUs Are Made, from Sand to AI](https://obiverse.github.io/wasmverse/books/silicon.html): Everyone says chips are made from sand; almost no one can say how. From a grain of quartz to a single crystal, from light printed through a stencil to a billion…
 - [Learn Payload CMS from First Principles](https://obiverse.github.io/wasmverse/books/payload.html): Run a software shop on Payload the way agencies ran on WordPress and Django — but with far better margins.
 - [Learn Supabase & Full-Stack from First Principles](https://obiverse.github.io/wasmverse/books/supabase.html): Supabase is a baobab: one root — PostgreSQL — from which every branch a modern application needs grows as one living thing.

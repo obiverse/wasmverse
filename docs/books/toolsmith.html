@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Systems Programming in Rust by Building Real Tools — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Systems Programming in Rust by Building Real Tools — The Letterverse</title>
+  <meta name="description" content="Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/toolsmith.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Systems Programming in Rust by Building Real Tools">
+  <meta property="og:description" content="Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/toolsmith.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/toolsmith.jpg">
+  <meta property="og:image:alt" content="Systems Programming in Rust: Letters on the Small Sharp Tool, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Systems Programming in Rust by Building Real Tools">
+  <meta name="twitter:description" content="Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/toolsmith.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#webpage","url":"https://obiverse.github.io/wasmverse/books/toolsmith.html","name":"Learn Systems Programming in Rust by Building Real Tools — The Letterverse","description":"Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/toolsmith.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#book"}],"dateModified":"2026-12-08"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#book","name":"Letters on the Small Sharp Tool","alternateName":"Systems Programming in Rust","description":"Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter. C, Go and Rust side by side; bits, bytes, two's complement, layout and endianness before any abstraction; then ownership, enums, a transaction engine, iterators as Unix pipes, traits, a storage engine, a zero-copy parser, errors as values, files, a tiny filesystem, a write-ahead log that survives the power cut, threads, channels, a TCP ledger server, a hand-built async executor, a lexer, parser and interpreter, unsafe, FFI with C, measurement, replication, and the whole platform assembled. The smiths of Kamukunji, Nairobi, each making one thing well, are the Unix philosophy in steel; their savings chama is the running example. Std only; 48 exercises on the Rust Playground.","url":"https://obiverse.github.io/wasmverse/books/toolsmith.html","image":"https://obiverse.github.io/wasmverse/og/toolsmith.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/toolsmith.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Systems Programming in Rust","item":"https://obiverse.github.io/wasmverse/books/toolsmith.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+<link rel="stylesheet" href="../css/search.css">
+</head>
+<body style="--a:#c0562f">
+<!-- Written by tools/books.mjs from manifest.json and toolsmith.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <button class="nav-search" type="button" data-search-open aria-label="Search every letter (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><span>Search</span><kbd>/</kbd></button>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#c0562f" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14 C8 10 12 8 16 8 C20 8 20 12 20 14 C20 12 20 8 24 8 C28 8 32 10 32 14 C32 18 28 20 20 20 C12 20 8 18 8 14Z"/><path d="M8 26 C8 22 12 20 16 20 C20 20 20 24 20 26 C20 24 20 20 24 20 C28 20 32 22 32 26 C32 30 28 32 20 32 C12 32 8 30 8 26Z"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/><circle cx="26" cy="14" r="1.5" fill="currentColor"/><circle cx="14" cy="26" r="1.5" fill="currentColor"/><circle cx="26" cy="26" r="1.5" fill="currentColor"/></svg></span>
+        <span class="book3d-topic">Systems Programming in Rust</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Small Sharp Tool</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Systems Programming in Rust by Building Real Tools</h1>
+      <p class="bp-name">Letters on the Small Sharp Tool</p>
+      <p class="bp-sub">A Treatise on Systems Programming in Rust, in the Tradition of Kernighan, Ritchie and Pike</p>
+      <p class="bp-desc">Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter. C, Go and Rust side by side; bits, bytes, two's complement, layout and endianness before any abstraction; then ownership, enums, a transaction engine, iterators as Unix pipes, traits, a storage engine, a zero-copy parser, errors as values, files, a tiny filesystem, a write-ahead log that survives the power cut, threads, channels, a TCP ledger server, a hand-built async executor, a lexer, parser and interpreter, unsafe, FFI with C, measurement, replication, and the whole platform assembled. The smiths of Kamukunji, Nairobi, each making one thing well, are the Unix philosophy in steel; their savings chama is the running example. Std only; 48 exercises on the Rust Playground.</p>
+      <p class="bp-facts"><b>48</b> letters <span>&middot;</span> <b>9</b> parts <span>&middot;</span> about 5 hours of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=toolsmith#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Program and the Smith's Order Book</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>Before we write a line of Rust, let us agree on what a program is, because everything else in this book rests on the answer.</p>
+      <p>A program is a transformation from input to output, written down so precisely that a machine can carry it out without understanding it. Each part of that sentence matters. A transformation: something comes in, something different goes out. Written down: it exists as text before it exists as action. So precisely: there is no room for &quot;you know what I mean&quot;, because the machine does not know what you mean. Without understanding: the machine follows; it does not interpret. Every difficulty in programming comes from the distance between what we meant and what we wrote, and every good habit in this book is a way to shorten that distance.</p>
+      <p>The oldest tradition in our craft is to begin with the smallest program that does anything at all. Kernighan and Ritchie's book of 1978 opens with a program that prints hello, world, and almost every language since has kept the custom. Here it is in the three languages we will set side by side throughout this book.</p>
+      <a class="bp-go" href="../read.html?book=toolsmith#letter-1-on-the-program-and-the-smith-s-order-book">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=toolsmith#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Machine and the Language</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-1-on-the-program-and-the-smith-s-order-book">Letter 1: On the Program and the Smith's Order Book</a></li><li><a href="../read.html?book=toolsmith#letter-2-on-variables-and-the-labelled-bin">Letter 2: On Variables and the Labelled Bin</a></li><li><a href="../read.html?book=toolsmith#letter-3-on-types-and-the-sets-of-values">Letter 3: On Types and the Sets of Values</a></li><li><a href="../read.html?book=toolsmith#letter-4-on-functions-and-the-single-job">Letter 4: On Functions and the Single Job</a></li><li><a href="../read.html?book=toolsmith#letter-5-on-wc-and-the-first-real-tool">Letter 5: On wc and the First Real Tool</a></li><li><a href="../read.html?book=toolsmith#letter-6-on-bytes-characters-and-the-two-counts">Letter 6: On Bytes, Characters and the Two Counts</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: Representation</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-7-on-binary-and-the-counting-stick">Letter 7: On Binary and the Counting Stick</a></li><li><a href="../read.html?book=toolsmith#letter-8-on-two-s-complement-and-the-debt-column">Letter 8: On Two's Complement and the Debt Column</a></li><li><a href="../read.html?book=toolsmith#letter-9-on-floating-point-and-the-tape-measure">Letter 9: On Floating Point and the Tape Measure</a></li><li><a href="../read.html?book=toolsmith#letter-10-on-layout-alignment-and-the-packed-lorry">Letter 10: On Layout, Alignment and the Packed Lorry</a></li><li><a href="../read.html?book=toolsmith#letter-11-on-endianness-and-the-direction-of-writing">Letter 11: On Endianness and the Direction of Writing</a></li><li><a href="../read.html?book=toolsmith#letter-12-on-the-record-and-the-binary-encoder">Letter 12: On the Record and the Binary Encoder</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: Memory and Ownership</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-13-on-the-stack-the-heap-and-the-bench-and-the-storeroom">Letter 13: On the Stack, the Heap and the Bench and the Storeroom</a></li><li><a href="../read.html?book=toolsmith#letter-14-on-pointers-in-c-and-the-borrowed-key">Letter 14: On Pointers in C and the Borrowed Key</a></li><li><a href="../read.html?book=toolsmith#letter-15-on-moves-copies-and-the-passed-hammer">Letter 15: On Moves, Copies and the Passed Hammer</a></li><li><a href="../read.html?book=toolsmith#letter-16-on-borrowing-and-the-lent-chisel">Letter 16: On Borrowing and the Lent Chisel</a></li><li><a href="../read.html?book=toolsmith#letter-17-on-the-arena-and-the-scrap-pile">Letter 17: On the Arena and the Scrap Pile</a></li><li><a href="../read.html?book=toolsmith#letter-18-on-drop-and-the-banking-of-the-fire">Letter 18: On Drop and the Banking of the Fire</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: Structure and State</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-19-on-structs-and-the-ledger-page">Letter 19: On Structs and the Ledger Page</a></li><li><a href="../read.html?book=toolsmith#letter-20-on-enums-and-the-kinds-of-entry">Letter 20: On Enums and the Kinds of Entry</a></li><li><a href="../read.html?book=toolsmith#letter-21-on-the-transaction-engine-and-the-treasurer-s-rules">Letter 21: On the Transaction Engine and the Treasurer's Rules</a></li><li><a href="../read.html?book=toolsmith#letter-22-on-closures-and-the-instruction-slip">Letter 22: On Closures and the Instruction Slip</a></li><li><a href="../read.html?book=toolsmith#letter-23-on-iterators-and-the-pipeline-of-smiths">Letter 23: On Iterators and the Pipeline of Smiths</a></li><li><a href="../read.html?book=toolsmith#letter-24-on-the-query-engine-and-the-secretary-s-questions">Letter 24: On the Query Engine and the Secretary's Questions</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: Abstraction That Earns Its Keep</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-25-on-traits-and-the-standard-fitting">Letter 25: On Traits and the Standard Fitting</a></li><li><a href="../read.html?book=toolsmith#letter-26-on-the-storage-engine-and-the-swappable-strongbox">Letter 26: On the Storage Engine and the Swappable Strongbox</a></li><li><a href="../read.html?book=toolsmith#letter-27-on-generics-and-the-mould">Letter 27: On Generics and the Mould</a></li><li><a href="../read.html?book=toolsmith#letter-28-on-collections-and-the-right-container">Letter 28: On Collections and the Right Container</a></li><li><a href="../read.html?book=toolsmith#letter-29-on-lifetimes-and-the-zero-copy-parser">Letter 29: On Lifetimes and the Zero-Copy Parser</a></li><li><a href="../read.html?book=toolsmith#letter-30-on-modules-tests-and-the-workshop-s-layout">Letter 30: On Modules, Tests and the Workshop's Layout</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: Honest Failure and the Operating System</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-31-on-errors-as-values-and-the-returned-order">Letter 31: On Errors as Values and the Returned Order</a></li><li><a href="../read.html?book=toolsmith#letter-32-on-panic-exit-codes-and-the-tool-that-tells-the-truth">Letter 32: On Panic, Exit Codes and the Tool That Tells the Truth</a></li><li><a href="../read.html?book=toolsmith#letter-33-on-files-descriptors-and-the-unix-contract">Letter 33: On Files, Descriptors and the Unix Contract</a></li><li><a href="../read.html?book=toolsmith#letter-34-on-the-miniature-filesystem-and-the-numbered-shelves">Letter 34: On the Miniature Filesystem and the Numbered Shelves</a></li><li><a href="../read.html?book=toolsmith#letter-35-on-the-write-ahead-log-and-the-power-cut">Letter 35: On the Write-Ahead Log and the Power Cut</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: Concurrency and the Network</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-36-on-threads-and-the-many-smiths">Letter 36: On Threads and the Many Smiths</a></li><li><a href="../read.html?book=toolsmith#letter-37-on-channels-and-the-job-board">Letter 37: On Channels and the Job Board</a></li><li><a href="../read.html?book=toolsmith#letter-38-on-locks-atomics-and-the-grinding-wheel">Letter 38: On Locks, Atomics and the Grinding Wheel</a></li><li><a href="../read.html?book=toolsmith#letter-39-on-sockets-and-the-ledger-server">Letter 39: On Sockets and the Ledger Server</a></li><li><a href="../read.html?book=toolsmith#letter-40-on-async-and-the-hand-built-executor">Letter 40: On Async and the Hand-Built Executor</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: The Language Inside the Language</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-41-on-the-lexer-and-the-sorting-of-scrap">Letter 41: On the Lexer and the Sorting of Scrap</a></li><li><a href="../read.html?book=toolsmith#letter-42-on-the-parser-and-the-shape-of-a-sentence">Letter 42: On the Parser and the Shape of a Sentence</a></li><li><a href="../read.html?book=toolsmith#letter-43-on-the-interpreter-and-the-rule-that-runs">Letter 43: On the Interpreter and the Rule That Runs</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IX: The Edge and the Whole</h3>
+      <ol><li><a href="../read.html?book=toolsmith#letter-44-on-unsafe-and-the-hot-metal">Letter 44: On Unsafe and the Hot Metal</a></li><li><a href="../read.html?book=toolsmith#letter-45-on-ffi-and-the-treaty-with-c">Letter 45: On FFI and the Treaty with C</a></li><li><a href="../read.html?book=toolsmith#letter-46-on-measurement-and-the-speed-of-the-tool">Letter 46: On Measurement and the Speed of the Tool</a></li><li><a href="../read.html?book=toolsmith#letter-47-on-replication-and-the-two-ledgers">Letter 47: On Replication and the Two Ledgers</a></li><li><a href="../read.html?book=toolsmith#letter-48-on-the-platform-and-the-whole-workshop">Letter 48: On the Platform and the Whole Workshop</a></li><li><a href="../read.html?book=toolsmith#epilogue-on-the-smith-who-makes-the-tools">Epilogue: On the Smith Who Makes the Tools</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="macros.html" style="--a:#8a63d2"><b>Rust Macros</b><span>Letters on the Word That Writes Words</span><small>33 letters</small></a><a class="bp-next-card" href="wasm.html" style="--a:#c9a96e"><b>WebAssembly</b><span>Letters on the Universal Machine</span><small>40 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module" src="../js/search.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

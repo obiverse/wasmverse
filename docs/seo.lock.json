@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "a552c95dcd7967a9",
-    "lastmod": "2026-12-06"
+    "hash": "f721e64c8a205199",
+    "lastmod": "2026-12-08"
   },
   "/books/wasm.html": {
     "hash": "745dd26e49e26bb7",
     "lastmod": "2026-12-06"
   },
   "/books/rust.html": {
-    "hash": "0cd5207a2f36e116",
-    "lastmod": "2026-12-06"
+    "hash": "de999caab88a6c3b",
+    "lastmod": "2026-12-08"
   },
   "/books/bitcoin.html": {
     "hash": "92bb19d2f71d72c1",
@@ -144,7 +144,7 @@
     "lastmod": "2026-12-06"
   },
   "/books/claude-ai.html": {
-    "hash": "08d0145cdd7fb795",
+    "hash": "4803a2da50db1a8f",
     "lastmod": "2026-12-06"
   },
   "/books/nine-scrolls.html": {
@@ -206,6 +206,10 @@
   "/books/macros.html": {
     "hash": "36ddc16f15f31d6e",
     "lastmod": "2026-12-06"
+  },
+  "/books/toolsmith.html": {
+    "hash": "45cd33c0751688d8",
+    "lastmod": "2026-12-08"
   },
   "/books/silicon.html": {
     "hash": "dc4112ec1691d3e0",

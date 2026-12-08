@@ -36,8 +36,8 @@
       "description": "Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has plagued computing for fifty years.",
       "category": "Technology",
       "next": [
-        "wasm",
-        "algorithms"
+        "toolsmith",
+        "wasm"
       ]
     },
     {
@@ -919,6 +919,25 @@
       "category": "Technology",
       "next": [
         "rust",
+        "wasm"
+      ]
+    },
+    {
+      "id": "toolsmith",
+      "title": "Letters on the Small Sharp Tool",
+      "subtitle": "A Treatise on Systems Programming in Rust, in the Tradition of Kernighan, Ritchie and Pike",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/toolsmith.md",
+      "symbol": "matemasie",
+      "accent": "#c0562f",
+      "letters": 48,
+      "parts": 9,
+      "topic": "Systems Programming in Rust",
+      "headline": "Learn Systems Programming in Rust by Building Real Tools",
+      "category": "Technology",
+      "description": "Rust taught the way Kernighan, Ritchie and Pike taught C and Go: the machine first, the reason before the rule, and a real tool built in every letter. C, Go and Rust side by side; bits, bytes, two's complement, layout and endianness before any abstraction; then ownership, enums, a transaction engine, iterators as Unix pipes, traits, a storage engine, a zero-copy parser, errors as values, files, a tiny filesystem, a write-ahead log that survives the power cut, threads, channels, a TCP ledger server, a hand-built async executor, a lexer, parser and interpreter, unsafe, FFI with C, measurement, replication, and the whole platform assembled. The smiths of Kamukunji, Nairobi, each making one thing well, are the Unix philosophy in steel; their savings chama is the running example. Std only; 48 exercises on the Rust Playground.",
+      "next": [
+        "macros",
         "wasm"
       ]
     },
