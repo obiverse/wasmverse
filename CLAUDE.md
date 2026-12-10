@@ -58,7 +58,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 - `### Letter N: On Title` — individual chapters
 - `## Epilogue: On Title` — closing chapter
 
-## Current Library (67 books, 2,348 letters)
+## Current Library (68 books, 2,397 letters)
 
 ### Archmage Wing (the Claude series: all 6 books, 260 letters)
 | Book | Letters | File |
@@ -72,7 +72,7 @@ The reader at `docs/read.html` parses markdown with these exact patterns:
 
 The series, in order: the Familiar (claude.ai for everyone) → the Software Factory (Claude Code) → the Moving Picture (animation and visual work) → the Written Word (writing and research) → the Business of One (the solo company) → the Archmage (evals, cost, orchestration, safety, products on the API). Every letter carries a secret practitioners know and a checklist exercise. Facts about Claude come from a verified fact sheet built from the official docs on the day of writing (scratchpad `familiar/FACTS.md` for book one, `factory/FACTS.md` for book two, `picture/FACTS.md` for book three, `word/FACTS.md` for book four, `business/FACTS.md` for book five, `archmage/FACTS.md` for book six); never assert a feature, limit or price the sheet marks unverified.
 
-### Technology Wing (24 books, 784 letters)
+### Technology Wing (25 books, 833 letters)
 | Book | Letters | File |
 |------|---------|------|
 | Letters on the Universal Machine (WebAssembly) | 40 | wasm.md |
@@ -96,6 +96,7 @@ The series, in order: the Familiar (claude.ai for everyone) → the Software Fac
 | Letters on the Living Database (Supabase & Full-Stack) | 46 | supabase.md |
 | Letters on the Word That Writes Words (Rust Macros) | 33 | macros.md |
 | Letters on the Small Sharp Tool (Rust systems programming, K&R and Pike style: a real tool built in every letter) | 48 | toolsmith.md |
+| Letters on the Gatekeeper (Caddy, deep enough to rebuild it in any language: module registry, reload, admin API, Caddyfile lexer to adapter, ACME, the proxy; Go exercises) | 49 | caddy.md |
 | Letters on the Sovereign Workshop (Payload CMS) | 40 | payload.md |
 | Letters on the Composition of Minds (Compound AI & Startups) | 40 | compound-ai.md |
 | Letters on the Thinking Sand (Chips & GPUs, from quartz to the data centre) | 47 | silicon.md |

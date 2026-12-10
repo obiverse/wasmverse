@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Caddy from First Principles, Well Enough to Rebuild It — The Letterverse</title>
+<!-- seo -->
+  <title>Learn Caddy from First Principles, Well Enough to Rebuild It — The Letterverse</title>
+  <meta name="description" content="Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language.">
+  <link rel="canonical" href="https://obiverse.github.io/wasmverse/books/caddy.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Letterverse">
+  <meta property="og:title" content="Learn Caddy from First Principles, Well Enough to Rebuild It">
+  <meta property="og:description" content="Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language.">
+  <meta property="og:url" content="https://obiverse.github.io/wasmverse/books/caddy.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://obiverse.github.io/wasmverse/og/caddy.jpg">
+  <meta property="og:image:alt" content="Caddy: Letters on the Gatekeeper, a book from the Letterverse">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learn Caddy from First Principles, Well Enough to Rebuild It">
+  <meta name="twitter:description" content="Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language.">
+  <meta name="twitter:image" content="https://obiverse.github.io/wasmverse/og/caddy.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://obiverse.github.io/#org","name":"OBIVERSE","legalName":"Obiverse LLC","url":"https://obiverse.github.io/","logo":"https://obiverse.github.io/icon-512.png","sameAs":["https://github.com/obiverse","https://play.google.com/store/apps/developer?id=Obiverse"]},{"@type":"WebSite","@id":"https://obiverse.github.io/wasmverse/#website","name":"The Letterverse","url":"https://obiverse.github.io/wasmverse/","inLanguage":"en","publisher":{"@id":"https://obiverse.github.io/#org"}},{"@type":"WebPage","@id":"https://obiverse.github.io/wasmverse/books/caddy.html#webpage","url":"https://obiverse.github.io/wasmverse/books/caddy.html","name":"Learn Caddy from First Principles, Well Enough to Rebuild It — The Letterverse","description":"Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language.","inLanguage":"en","isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://obiverse.github.io/wasmverse/og/caddy.jpg"},"breadcrumb":{"@id":"https://obiverse.github.io/wasmverse/books/caddy.html#breadcrumb"},"mainEntity":{"@id":"https://obiverse.github.io/wasmverse/books/caddy.html#book"},"about":[{"@id":"https://obiverse.github.io/wasmverse/books/caddy.html#book"}],"dateModified":"2026-12-10"},{"@type":"Book","@id":"https://obiverse.github.io/wasmverse/books/caddy.html#book","name":"Letters on the Gatekeeper","alternateName":"Caddy","description":"Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language. The bytes of HTTP and TLS first; then JSON as the one true config, the module registry, provisioning and graceful reload, the admin API, routes, matchers, middleware and placeholders, the Caddyfile from lexer to adapter, automatic HTTPS and the ACME ceremony, renewal, storage and locks, the internal CA, on-demand TLS, the reverse proxy with load balancing, health checks and retries, logs, production, plugins, and finally the whole design as a plain specification. The Asante court's okyeame, the royal linguist who speaks for the chief and carries the gold-topped staff, is the gatekeeper's isomorphism; the Bonwire kente weavers' cooperative is the running example. Written for Caddy 2.11; 49 Go exercises run in your browser.","url":"https://obiverse.github.io/wasmverse/books/caddy.html","image":"https://obiverse.github.io/wasmverse/og/caddy.jpg","inLanguage":"en","genre":"Technology","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@id":"https://obiverse.github.io/#org"},"publisher":{"@id":"https://obiverse.github.io/#org"},"isPartOf":{"@id":"https://obiverse.github.io/wasmverse/#website"}},{"@type":"BreadcrumbList","@id":"https://obiverse.github.io/wasmverse/books/caddy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"The Letterverse","item":"https://obiverse.github.io/wasmverse/"},{"@type":"ListItem","position":2,"name":"Caddy","item":"https://obiverse.github.io/wasmverse/books/caddy.html"}]}]}</script>
+  <!-- /seo -->
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/front.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/bookpage.css">
+<link rel="stylesheet" href="../css/search.css">
+</head>
+<body style="--a:#22b07d">
+<!-- Written by tools/books.mjs from manifest.json and caddy.md. Edit those, not this. -->
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-nav-brand" href="../">◈ LETTERVERSE</a>
+  <button class="nav-search" type="button" data-search-open aria-label="Search every letter (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><span>Search</span><kbd>/</kbd></button>
+  <a class="site-nav-link" href="../#library">Library</a>
+  <a class="site-nav-link" href="../community.html">Community</a>
+</nav>
+
+<main class="bp">
+  <section class="bp-hero">
+    <div class="bp-cover"><div class="book3d" style="--a:#22b07d" aria-hidden="true">
+    <div class="book3d-inner">
+      <div class="book3d-front">
+        <span class="book3d-sym"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="28" height="28"/><rect x="13" y="13" width="14" height="14"/><line x1="6" y1="6" x2="13" y2="13"/><line x1="34" y1="6" x2="27" y2="13"/><line x1="6" y1="34" x2="13" y2="27"/><line x1="34" y1="34" x2="27" y2="27"/><line x1="20" y1="6" x2="20" y2="13"/><line x1="20" y1="27" x2="20" y2="34"/><line x1="6" y1="20" x2="13" y2="20"/><line x1="27" y1="20" x2="34" y2="20"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></span>
+        <span class="book3d-topic">Caddy</span>
+        <span class="book3d-rule"></span>
+        <span class="book3d-title">Letters on the Gatekeeper</span>
+        <span class="book3d-mark">Letterverse</span>
+      </div>
+      <div class="book3d-pages"></div>
+      <div class="book3d-back"></div>
+    </div>
+    <div class="book3d-shadow"></div>
+  </div></div>
+    <div class="bp-text">
+      <p class="lv-eyebrow">The Technology wing &middot; The Letterverse</p>
+      <h1>Learn Caddy from First Principles, Well Enough to Rebuild It</h1>
+      <p class="bp-name">Letters on the Gatekeeper</p>
+      <p class="bp-sub">A Treatise on Caddy, the Web Server That Keeps Its Own Keys, in the Tradition of Kernighan, Ritchie, Thompson and Pike</p>
+      <p class="bp-desc">Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language. The bytes of HTTP and TLS first; then JSON as the one true config, the module registry, provisioning and graceful reload, the admin API, routes, matchers, middleware and placeholders, the Caddyfile from lexer to adapter, automatic HTTPS and the ACME ceremony, renewal, storage and locks, the internal CA, on-demand TLS, the reverse proxy with load balancing, health checks and retries, logs, production, plugins, and finally the whole design as a plain specification. The Asante court's okyeame, the royal linguist who speaks for the chief and carries the gold-topped staff, is the gatekeeper's isomorphism; the Bonwire kente weavers' cooperative is the running example. Written for Caddy 2.11; 49 Go exercises run in your browser.</p>
+      <p class="bp-facts"><b>49</b> letters <span>&middot;</span> <b>8</b> parts <span>&middot;</span> about 5 hours of reading <span>&middot;</span> free, and reads offline</p>
+      <div class="lv-ctas"><a class="lv-btn" href="../read.html?book=caddy#preface">Begin reading</a><a class="lv-btn-quiet" href="#contents">See the contents &darr;</a></div>
+      <p class="bp-manner">In the manner of Euler's Letters to a German Princess</p>
+    </div>
+  </section>
+
+  <section class="bp-open" aria-labelledby="bp-open-h">
+    <p class="lv-eyebrow">How it begins</p>
+    <h2 id="bp-open-h">Letter 1: On the Web Server and the Okyeame</h2>
+    <div class="bp-paper">
+      <p>Dear Reader,</p>
+      <p>Before we speak of Caddy, let us agree on what a web server is, because Caddy is one kind of web server and you cannot understand the kind until you understand the thing.</p>
+      <p>A web server is a program that waits. It asks the operating system for a numbered door on the machine, a port, and says: send me anyone who knocks here. Then it sits, doing nothing at all, until a knock comes. When one comes, it accepts the visitor, reads what the visitor says, decides on an answer, writes the answer back, and either waits for the next words from the same visitor or closes the door. That is the whole of it. Four verbs: listen, accept, read, answer. Everything else in this book, the certificates, the modules, the reverse proxy, the configuration API, is an elaboration of one of those four verbs.</p>
+      <p>Let us see them without any library hiding them. Here is a complete web server in Go, built directly on the operating system's sockets through Go's net package. Type it in, run it with go run main.go, and point a browser or curl at http://127.0.0.1:8080/cloth/adweneasa.</p>
+      <p>And here is what curl -si http://127.0.0.1:8080/cloth/adweneasa printed when I ran it:</p>
+      <a class="bp-go" href="../read.html?book=caddy#letter-1-on-the-web-server-and-the-okyeame">Read on &rarr;</a>
+    </div>
+  </section>
+
+  <section class="bp-toc" id="contents" aria-labelledby="bp-toc-h">
+    <p class="lv-eyebrow">The contents</p>
+    <h2 id="bp-toc-h">Every letter in this book</h2>
+    <div class="bp-part">
+      
+      <ol><li><a href="../read.html?book=caddy#preface">Preface</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part I: The Gate</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-1-on-the-web-server-and-the-okyeame">Letter 1: On the Web Server and the Okyeame</a></li><li><a href="../read.html?book=caddy#letter-2-on-http-and-the-shape-of-a-petition">Letter 2: On HTTP and the Shape of a Petition</a></li><li><a href="../read.html?book=caddy#letter-3-on-tls-and-the-linguist-s-staff">Letter 3: On TLS and the Linguist's Staff</a></li><li><a href="../read.html?book=caddy#letter-4-on-caddy-and-the-single-binary">Letter 4: On Caddy and the Single Binary</a></li><li><a href="../read.html?book=caddy#letter-5-on-the-first-caddyfile-and-the-few-lines-of-speech">Letter 5: On the First Caddyfile and the Few Lines of Speech</a></li><li><a href="../read.html?book=caddy#letter-6-on-json-and-the-court-s-written-law">Letter 6: On JSON and the Court's Written Law</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part II: The Court of Modules</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-7-on-modules-and-the-titled-offices">Letter 7: On Modules and the Titled Offices</a></li><li><a href="../read.html?book=caddy#letter-8-on-the-inline-key-and-the-sealed-letter">Letter 8: On the Inline Key and the Sealed Letter</a></li><li><a href="../read.html?book=caddy#letter-9-on-provisioning-and-the-oath-of-office">Letter 9: On Provisioning and the Oath of Office</a></li><li><a href="../read.html?book=caddy#letter-10-on-apps-and-the-durbar-of-departments">Letter 10: On Apps and the Durbar of Departments</a></li><li><a href="../read.html?book=caddy#letter-11-on-the-context-and-the-sweeping-of-the-courtyard">Letter 11: On the Context and the Sweeping of the Courtyard</a></li><li><a href="../read.html?book=caddy#letter-12-on-reload-and-the-linguist-changed-mid-durbar">Letter 12: On Reload and the Linguist Changed Mid-Durbar</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part III: The Inner Chamber</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-13-on-reading-the-source-and-the-map-of-the-palace">Letter 13: On Reading the Source and the Map of the Palace</a></li><li><a href="../read.html?book=caddy#letter-14-on-the-admin-endpoint-and-the-inner-chamber">Letter 14: On the Admin Endpoint and the Inner Chamber</a></li><li><a href="../read.html?book=caddy#letter-15-on-config-paths-and-the-map-of-the-court">Letter 15: On Config Paths and the Map of the Court</a></li><li><a href="../read.html?book=caddy#letter-16-on-id-and-the-elder-called-by-name">Letter 16: On @id and the Elder Called by Name</a></li><li><a href="../read.html?book=caddy#letter-17-on-persistence-and-the-remembered-word">Letter 17: On Persistence and the Remembered Word</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part IV: The HTTP App</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-18-on-servers-listeners-and-the-gates-of-the-compound">Letter 18: On Servers, Listeners and the Gates of the Compound</a></li><li><a href="../read.html?book=caddy#letter-19-on-routes-and-the-order-of-petitions">Letter 19: On Routes and the Order of Petitions</a></li><li><a href="../read.html?book=caddy#letter-20-on-middleware-and-the-chain-of-hands">Letter 20: On Middleware and the Chain of Hands</a></li><li><a href="../read.html?book=caddy#letter-21-on-matchers-and-the-questions-at-the-gate">Letter 21: On Matchers and the Questions at the Gate</a></li><li><a href="../read.html?book=caddy#letter-22-on-placeholders-and-the-replacer">Letter 22: On Placeholders and the Replacer</a></li><li><a href="../read.html?book=caddy#letter-23-on-directive-order-and-the-protocol-of-precedence">Letter 23: On Directive Order and the Protocol of Precedence</a></li><li><a href="../read.html?book=caddy#letter-24-on-the-storeroom-and-the-file-server">Letter 24: On the Storeroom and the File Server</a></li><li><a href="../read.html?book=caddy#letter-25-on-try-files-and-the-second-door">Letter 25: On try_files and the Second Door</a></li><li><a href="../read.html?book=caddy#letter-26-on-errors-encoding-and-the-second-hearing">Letter 26: On Errors, Encoding and the Second Hearing</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part V: The Spoken Order</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-27-on-the-lexer-and-the-cutting-of-words">Letter 27: On the Lexer and the Cutting of Words</a></li><li><a href="../read.html?book=caddy#letter-28-on-snippets-and-the-borrowed-proverb">Letter 28: On Snippets and the Borrowed Proverb</a></li><li><a href="../read.html?book=caddy#letter-29-on-the-dispenser-and-the-reading-of-arguments">Letter 29: On the Dispenser and the Reading of Arguments</a></li><li><a href="../read.html?book=caddy#letter-30-on-the-adapter-and-the-translation-into-law">Letter 30: On the Adapter and the Translation into Law</a></li><li><a href="../read.html?book=caddy#letter-31-on-named-matchers-and-the-short-speech">Letter 31: On Named Matchers and the Short Speech</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VI: The Staff That Renews Itself</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-32-on-automatic-https-and-the-unasked-gift">Letter 32: On Automatic HTTPS and the Unasked Gift</a></li><li><a href="../read.html?book=caddy#letter-33-on-acme-and-the-ceremony-of-the-staff">Letter 33: On ACME and the Ceremony of the Staff</a></li><li><a href="../read.html?book=caddy#letter-34-on-challenges-and-the-proof-at-the-door">Letter 34: On Challenges and the Proof at the Door</a></li><li><a href="../read.html?book=caddy#letter-35-on-renewal-and-the-staff-that-grows-old">Letter 35: On Renewal and the Staff That Grows Old</a></li><li><a href="../read.html?book=caddy#letter-36-on-storage-locks-and-the-shared-granary">Letter 36: On Storage, Locks and the Shared Granary</a></li><li><a href="../read.html?book=caddy#letter-37-on-the-internal-ca-and-the-household-s-own-seal">Letter 37: On the Internal CA and the Household's Own Seal</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VII: The Okyeame Who Relays</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-38-on-sni-and-the-choosing-of-the-staff">Letter 38: On SNI and the Choosing of the Staff</a></li><li><a href="../read.html?book=caddy#letter-39-on-on-demand-tls-and-the-stranger-at-the-gate">Letter 39: On On-Demand TLS and the Stranger at the Gate</a></li><li><a href="../read.html?book=caddy#letter-40-on-the-reverse-proxy-and-the-relayed-word">Letter 40: On the Reverse Proxy and the Relayed Word</a></li><li><a href="../read.html?book=caddy#letter-41-on-load-balancing-and-the-choice-of-elder">Letter 41: On Load Balancing and the Choice of Elder</a></li><li><a href="../read.html?book=caddy#letter-42-on-health-checks-and-the-elder-who-has-fallen-ill">Letter 42: On Health Checks and the Elder Who Has Fallen Ill</a></li><li><a href="../read.html?book=caddy#letter-43-on-retries-and-the-patient-messenger">Letter 43: On Retries and the Patient Messenger</a></li><li><a href="../read.html?book=caddy#letter-44-on-streaming-and-the-open-line">Letter 44: On Streaming and the Open Line</a></li><li><a href="../read.html?book=caddy#letter-45-on-dynamic-upstreams-and-the-census-of-elders">Letter 45: On Dynamic Upstreams and the Census of Elders</a></li></ol>
+    </div>
+    <div class="bp-part">
+      <h3>Part VIII: The Record, the New Office and the Rebuilding</h3>
+      <ol><li><a href="../read.html?book=caddy#letter-46-on-logs-metrics-and-the-griot-s-record">Letter 46: On Logs, Metrics and the Griot's Record</a></li><li><a href="../read.html?book=caddy#letter-47-on-production-and-the-running-compound">Letter 47: On Production and the Running Compound</a></li><li><a href="../read.html?book=caddy#letter-48-on-plugins-and-the-new-office">Letter 48: On Plugins and the New Office</a></li><li><a href="../read.html?book=caddy#letter-49-on-rebuilding-caddy-and-the-plain-specification">Letter 49: On Rebuilding Caddy and the Plain Specification</a></li><li><a href="../read.html?book=caddy#epilogue-on-the-gate-and-the-open-road">Epilogue: On the Gate and the Open Road</a></li></ol>
+    </div>
+  </section>
+
+  <section class="bp-next" aria-labelledby="bp-next-h">
+    <p class="lv-eyebrow">Where it leads</p>
+    <h2 id="bp-next-h">Read next</h2>
+    <div class="bp-next-grid"><a class="bp-next-card" href="go.html" style="--a:#00add8"><b>Go</b><span>Letters on Plain Speech</span><small>22 letters</small></a><a class="bp-next-card" href="fortress.html" style="--a:#8b4513"><b>Sovereign Infrastructure</b><span>Letters on the Fortress of the Self</span><small>36 letters</small></a></div>
+  </section>
+</main>
+
+<footer class="footer">The Letterverse &middot; <a href="../">the whole library</a> &middot; <a href="https://obiverse.github.io/">made by OBIVERSE</a></footer>
+
+<script type="module" src="../js/theme-global.js"></script>
+<script type="module" src="../js/search.js"></script>
+<script type="module">
+import { tiltCover } from '../js/book.js';
+tiltCover(document.querySelector('.bp-hero'));
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://obiverse.github.io/wasmverse/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://obiverse.github.io/wasmverse/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/wasm.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/rust.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/bitcoin.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -36,7 +36,7 @@
   <url><loc>https://obiverse.github.io/wasmverse/books/android.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/linux.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/design.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://obiverse.github.io/wasmverse/books/claude-ai.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obiverse.github.io/wasmverse/books/claude-ai.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/nine-scrolls.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/qibla.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/qibla-graphic.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -53,6 +53,7 @@
   <url><loc>https://obiverse.github.io/wasmverse/books/postgres.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/macros.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/toolsmith.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obiverse.github.io/wasmverse/books/caddy.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/silicon.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/familiar.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://obiverse.github.io/wasmverse/books/factory.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>

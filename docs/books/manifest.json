@@ -942,6 +942,25 @@
       ]
     },
     {
+      "id": "caddy",
+      "title": "Letters on the Gatekeeper",
+      "subtitle": "A Treatise on Caddy, the Web Server That Keeps Its Own Keys, in the Tradition of Kernighan, Ritchie, Thompson and Pike",
+      "manner": "In the manner of Euler's Letters to a German Princess",
+      "file": "books/caddy.md",
+      "symbol": "eban",
+      "accent": "#22b07d",
+      "letters": 49,
+      "parts": 8,
+      "topic": "Caddy",
+      "headline": "Learn Caddy from First Principles, Well Enough to Rebuild It",
+      "category": "Technology",
+      "description": "Caddy, the web server that gets and renews its own HTTPS certificates, taken apart until you could build it again in any language. The bytes of HTTP and TLS first; then JSON as the one true config, the module registry, provisioning and graceful reload, the admin API, routes, matchers, middleware and placeholders, the Caddyfile from lexer to adapter, automatic HTTPS and the ACME ceremony, renewal, storage and locks, the internal CA, on-demand TLS, the reverse proxy with load balancing, health checks and retries, logs, production, plugins, and finally the whole design as a plain specification. The Asante court's okyeame, the royal linguist who speaks for the chief and carries the gold-topped staff, is the gatekeeper's isomorphism; the Bonwire kente weavers' cooperative is the running example. Written for Caddy 2.11; 49 Go exercises run in your browser.",
+      "next": [
+        "go",
+        "fortress"
+      ]
+    },
+    {
       "id": "silicon",
       "title": "Letters on the Thinking Sand",
       "subtitle": "A Treatise on Chips and GPUs, from the Grain of Quartz to the Data Centre",

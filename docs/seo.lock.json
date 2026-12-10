@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "f721e64c8a205199",
-    "lastmod": "2026-12-08"
+    "hash": "f005e20f297780c8",
+    "lastmod": "2026-12-10"
   },
   "/books/wasm.html": {
     "hash": "745dd26e49e26bb7",
@@ -144,8 +144,8 @@
     "lastmod": "2026-12-06"
   },
   "/books/claude-ai.html": {
-    "hash": "4803a2da50db1a8f",
-    "lastmod": "2026-12-06"
+    "hash": "08d0145cdd7fb795",
+    "lastmod": "2026-12-10"
   },
   "/books/nine-scrolls.html": {
     "hash": "d040e19f9ccc1a3a",
@@ -210,6 +210,10 @@
   "/books/toolsmith.html": {
     "hash": "45cd33c0751688d8",
     "lastmod": "2026-12-08"
+  },
+  "/books/caddy.html": {
+    "hash": "ede41f04ec041c47",
+    "lastmod": "2026-12-10"
   },
   "/books/silicon.html": {
     "hash": "dc4112ec1691d3e0",
